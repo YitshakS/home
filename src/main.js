@@ -1,7 +1,7 @@
 // Entry point: which object classes exist and which features are switched on.
 // Add or remove a line here to add or remove a class / feature.
 import { App } from './core/App.js';
-import { setAssets } from './core/assets.js';
+import { setAssets, addAssets } from './core/assets.js';
 
 import './structure/Wall.js';
 import './structure/Room.js';
@@ -51,11 +51,21 @@ async function main() {
   await app.load(json('house-data'), json('items-data'));
   document.getElementById('loading')?.remove();
 
-  if (location.hash === '#selftest') { (await import('./selftest.js')).selftest(app); return; }
+  // the glTF models (downloaded ones) live in a side file next to index.html: load it, then build their items
+  const loadSide = () => new Promise((done) => {
+    const s = document.createElement('script');
+    s.src = 'deferred-assets.js';
+    s.onload = async () => { addAssets(window.__DEFERRED); await app.loadDeferred(); done(); };
+    s.onerror = () => { console.warn('deferred-assets.js not found next to index.html: the downloaded models are missing'); done(); };
+    document.head.appendChild(s);
+  });
+
+  if (location.hash === '#selftest') { await loadSide(); (await import('./selftest.js')).selftest(app); return; }
 
   // test hook: "#snap-<view>" renders one frame and freezes it as an image (for headless screenshots)
   const snap = /^#snap-?(\w*)/.exec(location.hash);
   if (snap) {
+    await loadSide();
     await new Promise((r) => setTimeout(r, 3000)); // let textures finish decoding
     if (snap[1] === 'plan') app.plugin('plan').open();
     else if (snap[1]) app.plugin('orbit').view(snap[1]);
@@ -68,6 +78,7 @@ async function main() {
   } else {
     app.start();
     app.plugin('plan').open(); // the default view is the 2D floor plan, first in the view list
+    requestAnimationFrame(() => requestAnimationFrame(loadSide)); // the house is on screen first, the downloaded models follow
   }
 }
 

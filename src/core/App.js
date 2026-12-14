@@ -63,7 +63,7 @@ export class App extends EventTarget {
   plugin(id) { return this.plugins.get(id); }
 
   onFrame(fn) { this.frameHooks.add(fn); return () => this.frameHooks.delete(fn); }
-  emit(name, detail) { this.dispatchEvent(new CustomEvent(name, { detail })); }
+  emit(name, detail) { if (name === 'change') this.invalidateMerge(); this.dispatchEvent(new CustomEvent(name, { detail })); }
   on(name, fn) { this.addEventListener(name, (e) => fn(e.detail)); }
 
   // ---------- data ----------
@@ -74,21 +74,39 @@ export class App extends EventTarget {
       ...house.rooms.map((r) => ({ ...r, type: 'room' })),
       ...house.walls.map((w) => ({ ...w, type: 'wall' })),
     ];
+    const later = (d) => /\.(glb|gltf)$/i.test(d.model || '') || d.type === 'armchair'; // these need the side file
+    this.pending = items.filter(later);
+    items = items.filter((d) => !later(d));
     const all = [...structure, ...items];
     const created = all.map((d) => this.createItem(d));
     // furniture first: walls need to know where the doors and windows are
     const order = (it) => (it.constructor.type === 'wall' ? 1 : 0);
     for (const it of created.sort((a, b) => order(a) - order(b))) await it.rebuild();
+    this.mergeStatic();
     this.emit('loaded');
+  }
+
+  // build the items that wait for the side file, one by one so the page stays responsive; walls are rebuilt afterwards (door and window openings)
+  async loadDeferred() {
+    const list = (this.pending || []).splice(0);
+    for (const d of list) {
+      await this.createItem(d).rebuild();
+      await new Promise((r) => setTimeout(r, 0));
+    }
+    for (const it of [...this.items.values()]) if (it.constructor.type === 'wall') await it.rebuild();
+    this.invalidateMerge(300);
   }
 
   // replace everything (used by undo); camera and panels stay as they are
   async reload(house, items) {
+    clearTimeout(this.mergeTimer);
+    this.dropMerge();
     for (const it of [...this.items.values()]) { it.clear(); this.world.remove(it.object); }
     this.items.clear();
     const sel = this.selected?.id;
     this.selected = null;
     await this.load(house, items);
+    await this.loadDeferred();
     this.select(sel ? this.items.get(sel) || null : null);
     this.emit('change', {});
   }
@@ -226,6 +244,83 @@ export class App extends EventTarget {
     this.camera.updateProjectionMatrix();
     this.emit('resize', { w, h });
   }
+
+  // ---------- render cache: merge the static meshes ----------
+  // The model parts are thousands of small meshes (one draw call each). For drawing, the static ones are merged into one mesh per material;
+  // the originals stay in the world (picking, editing, layers) but move to layer 1, which the camera does not draw.
+  // Anything that changes the scene drops the cache (invalidateMerge); it is rebuilt a moment later.
+  mergeStatic() {
+    this.dropMerge();
+    this.world.updateMatrixWorld(true);
+    const NO_MERGE = new Set(['person', 'vanity']);
+    const groups = new Map(), used = [], v = new THREE.Vector3(), nm = new THREE.Matrix3();
+    for (const it of this.items.values()) {
+      if (it.hinges?.length || it.lid || it.door || NO_MERGE.has(it.constructor.type)) continue;
+      it.object.traverse((o) => {
+        if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || Array.isArray(o.material)) return;
+        const g = o.geometry, m = o.material;
+        if (!g?.attributes.position || !g.attributes.normal || g.groups.length > 1) return;
+        if (m.transparent || m.opacity < 1 || m.vertexColors || m.aoMap || m.lightMap || m.alphaMap || m.displacementMap) return;
+        for (let q = o; q && q !== it.object.parent; q = q.parent) if (!q.visible) return;
+        const key = [m.type, m.color?.getHex(), m.map?.uuid, m.normalMap?.uuid, m.bumpMap?.uuid, m.roughnessMap?.uuid, m.metalnessMap?.uuid, m.emissive?.getHex(), m.emissiveIntensity, m.emissiveMap?.uuid,
+          m.roughness, m.metalness, m.side, m.envMap?.uuid, m.envMapIntensity, m.polygonOffset, m.polygonOffsetUnits, m.polygonOffsetFactor, m.alphaTest, m.wireframe, m.flatShading].join('|');
+        const pos = g.attributes.position, nor = g.attributes.normal, uv = g.attributes.uv, n = pos.count, mw = o.matrixWorld;
+        nm.getNormalMatrix(mw);
+        const P = new Float32Array(n * 3), N = new Float32Array(n * 3), U = new Float32Array(n * 2);
+        for (let i = 0; i < n; i++) {
+          v.fromBufferAttribute(pos, i).applyMatrix4(mw); P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z;
+          v.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize(); N[i * 3] = v.x; N[i * 3 + 1] = v.y; N[i * 3 + 2] = v.z;
+          if (uv) { U[i * 2] = uv.getX(i); U[i * 2 + 1] = uv.getY(i); }
+        }
+        const cnt = g.index ? g.index.count : n, I = new Uint32Array(cnt);
+        for (let i = 0; i < cnt; i++) I[i] = g.index ? g.index.getX(i) : i;
+        if (mw.determinant() < 0) for (let i = 0; i + 2 < cnt; i += 3) { const t = I[i + 1]; I[i + 1] = I[i + 2]; I[i + 2] = t; } // a mirrored part turns its triangles inside out
+        let grp = groups.get(key);
+        if (!grp) groups.set(key, (grp = { material: m, parts: [], verts: 0, idx: 0 }));
+        grp.parts.push({ P, N, U, I, n, at: grp.verts });
+        grp.verts += n; grp.idx += cnt;
+        used.push(o);
+      });
+    }
+    const root = new THREE.Group();
+    for (const grp of groups.values()) {
+      const P = new Float32Array(grp.verts * 3), N = new Float32Array(grp.verts * 3), U = new Float32Array(grp.verts * 2), I = new Uint32Array(grp.idx);
+      let ii = 0;
+      for (const p of grp.parts) {
+        P.set(p.P, p.at * 3); N.set(p.N, p.at * 3); U.set(p.U, p.at * 2);
+        for (let k = 0; k < p.I.length; k++) I[ii++] = p.I[k] + p.at;
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(P, 3));
+      geo.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+      geo.setAttribute('uv', new THREE.BufferAttribute(U, 2));
+      geo.setIndex(new THREE.BufferAttribute(I, 1));
+      const mesh = new THREE.Mesh(geo, grp.material);
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.frustumCulled = false;
+      root.add(mesh);
+    }
+    for (const o of used) o.layers.set(1);
+    this.merged = { root, used };
+    this.scene.add(root);
+   
+  }
+
+  dropMerge() {
+    if (!this.merged) return;
+    for (const o of this.merged.used) o.layers.set(0);
+    this.scene.remove(this.merged.root);
+    this.merged.root.traverse((o) => o.isMesh && o.geometry.dispose());
+    this.merged = null;
+   
+  }
+
+  invalidateMerge(ms = 2000) {
+    this.dropMerge();
+    clearTimeout(this.mergeTimer);
+    this.mergeTimer = setTimeout(() => this.mergeStatic(), ms);
+  }
+
 
   start() {
     const loop = () => {

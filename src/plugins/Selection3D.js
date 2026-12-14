@@ -9,6 +9,7 @@ export class Selection3D extends Plugin {
   install() {
     const app = this.app, el = app.renderer.domElement;
     this.ray = new THREE.Raycaster();
+    this.ray.layers.enableAll(); // parts replaced by merged meshes for drawing live on layer 1
     this.box = new THREE.BoxHelper(new THREE.Object3D(), 0xff7a00);
     this.box.visible = false;
     app.helpers.add(this.box);

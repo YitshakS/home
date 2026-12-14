@@ -13,6 +13,7 @@ export class DoorToggle extends Plugin {
   install() {
     const app = this.app, el = app.renderer.domElement;
     this.ray = new THREE.Raycaster();
+    this.ray.layers.enableAll();
     this.moving = new Set();
     let down = null;
     el.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });

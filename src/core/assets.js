@@ -3,6 +3,8 @@ let map = {};
 
 export function setAssets(m) { map = m || {}; }
 
+export function addAssets(m) { Object.assign(map, m); }
+
 export function assetText(path) {
   const v = map[path];
   if (v === undefined) throw new Error(`missing asset ${path}`);

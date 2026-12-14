@@ -14,7 +14,7 @@ const bundle = await esbuild.build({
 });
 
 // every file under assets/ : text files as text, images as data URLs
-const assets = {};
+const assets = {}, deferred = {}; // .glb files go to deferred-assets.js, loaded after the house is shown
 const types = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.bmp': 'image/bmp', '.glb': 'model/gltf-binary' };
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -22,7 +22,7 @@ const types = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png'
     if (e.isDirectory()) { walk(full); continue; }
     const key = path.relative(rel('assets'), full).split(path.sep).join('/');
     const ext = path.extname(e.name).toLowerCase();
-    assets[key] = types[ext] ? `data:${types[ext]};base64,${fs.readFileSync(full).toString('base64')}` : fs.readFileSync(full, 'utf8');
+    (ext === '.glb' ? deferred : assets)[key] = types[ext] ? `data:${types[ext]};base64,${fs.readFileSync(full).toString('base64')}` : fs.readFileSync(full, 'utf8');
   }
 })(rel('assets'));
 
@@ -38,4 +38,6 @@ const page = fs.readFileSync(rel('src', 'page.html'), 'utf8')
   .replace('__BUNDLE__', () => js);
 
 fs.writeFileSync(rel('index.html'), page);
+fs.writeFileSync(rel('deferred-assets.js'), 'window.__DEFERRED=' + JSON.stringify(deferred) + ';');
+console.log(`deferred-assets.js: ${(fs.statSync(rel('deferred-assets.js')).size / 1048576).toFixed(1)} MB, ${Object.keys(deferred).length} files`);
 console.log(`index.html: ${(page.length / 1048576).toFixed(1)} MB, ${items.length} items, ${Object.keys(assets).length} asset files`);

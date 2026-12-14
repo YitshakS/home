@@ -11,6 +11,7 @@ export class ControlPanel extends Plugin {
     app.panel = this;
     this.gui = new GUI({ title: 'הבית', width: 200 });
     this.gui.close(); // the panel starts collapsed
+    this.gui.onChange(() => app.invalidateMerge()); // any panel setting may change what is drawn
     this.gui.domElement.classList.add('rtl-gui');
     this.folders = new Map();
 
