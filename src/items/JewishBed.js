@@ -86,13 +86,14 @@ export class JewishBed extends Item {
     const squeeze = (ps) => {
       const matPart = ps.find((p) => p.kind === 'mattress');
       const matMap = mapFor(Math.max(Math.abs(matPart.geo.boundingBox.min.x), matPart.geo.boundingBox.max.x), 0);
+      const mb = matPart.geo.boundingBox, L = d.length ? d.length / (mb.max.z - mb.min.z) : 1;   // data.length: the mattress length to stretch the bed to (cm)
       return ps.map((p) => {
         const g = p.geo.clone(), bb = g.boundingBox;
         if (p.kind === 'pillow') {                   // keep its size: only move it to where its centre ends up
-          g.translate(matMap((bb.min.x + bb.max.x) / 2) - (bb.min.x + bb.max.x) / 2, 0, 0);
+          g.translate(matMap((bb.min.x + bb.max.x) / 2) - (bb.min.x + bb.max.x) / 2, 0, ((bb.min.z + bb.max.z) / 2) * (L - 1));
         } else {
           const map = mapFor(Math.max(Math.abs(bb.min.x), bb.max.x), RIGID[p.kind] ?? 10), pos = g.attributes.position;
-          for (let i = 0; i < pos.count; i++) pos.setX(i, map(pos.getX(i)));
+          for (let i = 0; i < pos.count; i++) { pos.setX(i, map(pos.getX(i))); pos.setZ(i, pos.getZ(i) * L); }
           pos.needsUpdate = true;
           g.computeVertexNormals();
         }
