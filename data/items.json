@@ -14937,16 +14937,38 @@
   "type": "jewish-bed",
   "name": "מיטה יהודית",
   "model": "models/3032/messy-bed.glb",
-  "x": 1765,
-  "y": 1049,
+  "x": 1881,
+  "y": 1115,
   "elevation": 0,
   "width": 194.3,
   "depth": 218,
   "height": 95,
-  "angle": 0,
+  "angle": 1.5707963267948966,
   "mattress": 80,
   "gap": 50,
   "group": "חדר א'",
   "leftModel": "models/3032/unfolded-bed-v1.glb"
+ },
+ {
+  "id": "00495439-7a28-460e-a985-4ff6251fba32",
+  "type": "model",
+  "name": "Small window",
+  "model": "models/3010/window-curtain.glb",
+  "x": 1988.5,
+  "y": 1115,
+  "elevation": 107.4,
+  "width": 140,
+  "depth": 28,
+  "height": 88.9,
+  "angle": 1.5707963267948966,
+  "opening": {
+   "wallThickness": 0.714286,
+   "wallDistance": 0,
+   "bothSides": true,
+   "width": 114.8,
+   "height": 79.1,
+   "bottom": 110
+  },
+  "group": "חדר א' - חלון"
  }
 ]
