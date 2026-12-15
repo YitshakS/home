@@ -6793,7 +6793,7 @@
   },
   "mirrored": false,
   "frame": {
-   "passage": 61,
+   "passage": 60,
    "jambEdge": 0.452
   },
   "swingMark": {
@@ -6894,25 +6894,40 @@
   }
  },
  {
-  "id": "e14712c7-3444-47b2-9825-1b5399590f65",
   "type": "model",
-  "name": "Door",
-  "model": "models/5/model.obj",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
   "x": 735,
   "y": 860,
   "elevation": 0,
   "width": 100,
-  "depth": 34,
-  "height": 210,
+  "depth": 10,
+  "height": 207,
   "angle": 1.5707964,
+  "group": "ממ\"ד - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": -90,
+   "axis": "y"
+  },
+  "mirrored": false,
+  "frame": {
+   "passage": 81,
+   "jambEdge": 0.452
+  },
   "opening": {
-   "wallThickness": 0.8823529,
-   "wallDistance": 0.0588235,
+   "wallThickness": 1,
+   "wallDistance": 0,
    "bothSides": true
   },
-  "group": "ממ\"ד - דלת",
   "hinge": 1,
-  "swing": -1
+  "swing": -1,
+  "planSwing": 81,
+  "id": "e14712c7-3444-47b2-9825-1b5399590f65"
  },
  {
   "id": "4a50725f-c89a-40d0-84f7-50396ff667d5",
@@ -7138,70 +7153,112 @@
   "group": "רכב"
  },
  {
-  "id": "9998ef92-9218-4f48-83fc-96726f1edeea",
   "type": "model",
-  "name": "Door",
-  "model": "models/5/model.obj",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
   "x": 1872,
   "y": 1300,
   "elevation": 0,
   "width": 80,
-  "depth": 34,
-  "height": 210,
+  "depth": 10,
+  "height": 207,
   "angle": 0,
+  "group": "חדר שירותים - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": -90,
+   "axis": "y"
+  },
+  "mirrored": false,
+  "frame": {
+   "passage": 60,
+   "jambEdge": 0.452
+  },
   "opening": {
-   "wallThickness": 0.5882353,
-   "wallDistance": 0.2058824,
+   "wallThickness": 1,
+   "wallDistance": 0,
    "bothSides": true
   },
-  "group": "חדר שירותים - דלת",
   "hinge": 1,
   "swing": -1,
-  "planSwing": 60
+  "planSwing": 60,
+  "id": "9998ef92-9218-4f48-83fc-96726f1edeea"
  },
  {
-  "id": "a422396d-85e5-437c-a013-b70bb5f8998a",
   "type": "model",
-  "name": "Door",
-  "model": "models/5/model.obj",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
   "x": 1752,
   "y": 1410,
   "elevation": 0,
   "width": 80,
-  "depth": 34,
-  "height": 210,
+  "depth": 10,
+  "height": 207,
   "angle": 1.5707964,
+  "group": "חדר שירותים - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": 90,
+   "axis": "y"
+  },
+  "mirrored": false,
+  "frame": {
+   "passage": 60,
+   "jambEdge": 0.452
+  },
   "opening": {
-   "wallThickness": 0.5882353,
-   "wallDistance": 0.2058824,
+   "wallThickness": 1,
+   "wallDistance": 0,
    "bothSides": true
   },
-  "group": "חדר שירותים - דלת",
   "hinge": 1,
   "swing": 1,
-  "planSwing": 60
+  "planSwing": 60,
+  "id": "a422396d-85e5-437c-a013-b70bb5f8998a"
  },
  {
-  "id": "781c3929-aa3e-4abf-b1aa-efb63c5e970f",
   "type": "model",
-  "name": "Door",
-  "model": "models/5/model.obj",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
   "x": 1862,
   "y": 1507,
   "elevation": 0,
   "width": 80,
-  "depth": 34,
-  "height": 210,
+  "depth": 10,
+  "height": 207,
   "angle": 0,
+  "group": "חדר שירותים - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": 90,
+   "axis": "y"
+  },
+  "mirrored": false,
+  "frame": {
+   "passage": 60,
+   "jambEdge": 0.452
+  },
   "opening": {
-   "wallThickness": 0.5882353,
-   "wallDistance": 0.2058824,
+   "wallThickness": 1,
+   "wallDistance": 0,
    "bothSides": true
   },
-  "group": "חדר שירותים - דלת",
   "hinge": 1,
   "swing": 1,
-  "planSwing": 60
+  "planSwing": 60,
+  "id": "781c3929-aa3e-4abf-b1aa-efb63c5e970f"
  },
  {
   "id": "682cbb38-6f5c-447b-ac47-47e5a2317ca3",
@@ -7311,7 +7368,7 @@
   },
   "mirrored": false,
   "frame": {
-   "passage": 61,
+   "passage": 60,
    "jambEdge": 0.452
   },
   "swingMark": {
@@ -14338,7 +14395,7 @@
   },
   "mirrored": true,
   "frame": {
-   "passage": 61,
+   "passage": 60,
    "jambEdge": 0.452
   }
  },
@@ -14852,41 +14909,43 @@
   "type": "model",
   "name": "מיטת קומותיים עץ",
   "model": "models/3030/wooden-bunk-bed.glb",
-  "x": 1864,
-  "y": 992.5,
+  "x": 1874,
+  "y": 1924.5,
   "elevation": 0,
   "width": 242,
   "depth": 95,
   "height": 179,
   "angle": 0,
-  "group": "חדר א'"
+  "group": "חדר ב'"
  },
  {
   "id": "a7382c92-537c-40ce-96ed-317983483eb8",
   "type": "model",
   "name": "מיטת קומותיים לבנה",
   "model": "models/3031/white-bunk-bed.glb",
-  "x": 1770,
-  "y": 1180,
+  "x": 1718,
+  "y": 1700,
   "elevation": 0,
   "width": 166,
   "depth": 200,
   "height": 199,
   "angle": 0,
-  "group": "חדר א'"
+  "group": "חדר ב'"
  },
  {
   "id": "d501e8c8-d740-4568-adc6-1c3307a798c4",
-  "type": "model",
-  "name": "מיטה Messy Bed",
+  "type": "jewish-bed",
+  "name": "מיטה יהודית",
   "model": "models/3032/messy-bed.glb",
-  "x": 1617,
+  "x": 1642.2,
   "y": 1176,
   "elevation": 0,
-  "width": 134,
+  "width": 194.3,
   "depth": 218,
   "height": 95,
   "angle": 0,
+  "mattress": 80,
+  "gap": 50,
   "group": "חדר א'"
  }
 ]

@@ -252,7 +252,7 @@ export class App extends EventTarget {
   mergeStatic() {
     this.dropMerge();
     this.world.updateMatrixWorld(true);
-    const NO_MERGE = new Set(['person', 'vanity']);
+    const NO_MERGE = new Set(['person', 'vanity', 'jewish-bed']);
     const groups = new Map(), used = [], v = new THREE.Vector3(), nm = new THREE.Matrix3();
     for (const it of this.items.values()) {
       if (it.hinges?.length || it.lid || it.door || NO_MERGE.has(it.constructor.type)) continue;

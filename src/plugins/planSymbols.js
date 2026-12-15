@@ -23,6 +23,17 @@ const RULES = [
 
 export function drawSymbol(ctx, it, toScreen, scale) {
   const d = it.data, name = d.name || '';
+  if (it.splitBed) { // a Jewish bed: two single beds side by side (the gap shows when it is pulled apart)
+    const [sx, sy] = toScreen([d.x, d.y]);
+    for (const h of it.halves()) {
+      ctx.save();
+      ctx.translate(sx, sy); ctx.rotate(d.angle || 0); ctx.scale(scale, scale); ctx.translate(h.cx, 0);
+      ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.fillStyle = FILL; ctx.lineWidth = 1 / scale;
+      bed('bed', ctx, h.w, d.depth, (px) => { ctx.lineWidth = px / scale; });
+      ctx.restore();
+    }
+    return true;
+  }
   const rule = RULES.find(([re]) => re.test(name)) || (d.type === 'bar-stool-v1' ? [0, stool] : d.type === 'wc-hung' ? [0, toilet] : d.type === 'armchair' ? [0, sofa] : null);
   if (!rule || !d.width || !d.depth) return false;
   if (rule[1] === null) return true;

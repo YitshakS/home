@@ -39,7 +39,7 @@ export class DoorToggle extends Plugin {
       if (hg) { hg.target = hg.target ? 0 : 1; this.moving.add(hg); return; }
       const it = o.userData?.item;
       if (it) {
-        if (it.mixer && it.toggle) it.toggle();
+        if ((it.mixer || it.splitBed) && it.toggle) it.toggle(); // a person (sit / stand) or a Jewish bed (join / separate)
         else if (DoorToggle.isDoor(it)) this.toggle(it);
         else if (it.lid && !this.person(it)) this.toggleLid(it); // a toilet with a person shown is moved by the person
         return;
