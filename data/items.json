@@ -14946,6 +14946,7 @@
   "angle": 0,
   "mattress": 80,
   "gap": 50,
-  "group": "חדר א'"
+  "group": "חדר א'",
+  "leftModel": "models/3032/unfolded-bed-v1.glb"
  }
 ]
