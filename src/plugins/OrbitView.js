@@ -124,7 +124,7 @@ export class OrbitView extends Plugin {
   views() {
     const c = this.app.houseCenter(), k = this.app.houseHalfSpan() / 1400; // the whole-house views back off when there is more than one lot
     return {
-      overview: { label: 'מבט כללי', pos: [c.x + 900 * k, 1300 * k, c.z + 1500 * k], target: [c.x, 0, c.z] },
+      overview: { label: 'מבט כללי (תלת מימד)', pos: [c.x, 2600 * k, c.z + 1], target: [c.x, 0, c.z] }, // straight down, north up: the same picture the plan starts with
       wc: { label: 'שירותי אורחים', pos: [1775, 160, 341], target: [1760, 120, 534], walk: { x: 1775, z: 341, yaw: Math.PI } },
       sofas: { label: 'השוואת ספות', pos: [1175, 650, -650], target: [1175, 0, -100] },
       top: { label: 'מלמעלה', pos: [c.x, 2600 * k, c.z + 1], target: [c.x, 0, c.z] },

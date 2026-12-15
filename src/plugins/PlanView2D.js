@@ -39,7 +39,7 @@ export class PlanView2D extends Plugin {
     const f = app.panel?.folder('תצוגה');
     if (f) {
       // first in the view list (the default view stays the 3D overview, which is second)
-      const c = f.add({ 'תוכנית קומה (שרטוט דו-ממדי)': () => this.open() }, 'תוכנית קומה (שרטוט דו-ממדי)');
+      const c = f.add({ 'תוכנית קומה (שרטוט דו מימד)': () => this.open() }, 'תוכנית קומה (שרטוט דו מימד)');
       f.$children.prepend(c.domElement);
       // choosing any other view leaves the plan, otherwise the change happens hidden behind it
       f.$children.addEventListener('click', (e) => { if (this.isOpen && !c.domElement.contains(e.target) && e.target.closest('.controller')) this.close(); });
