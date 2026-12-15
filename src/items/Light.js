@@ -27,6 +27,15 @@ export class Light extends Item {
     this.object.add(disc);
     const light = new THREE.PointLight(new THREE.Color(d.color), d.intensity, d.range, 2);
     light.position.y = -4;
+    // d.shadow: walls stop this lamp's light (a small enclosed room such as the guest WC); it costs an extra shadow pass, so only lamps that need it
+    if (d.shadow) {
+      light.castShadow = true;
+      light.shadow.mapSize.set(512, 512);
+      light.shadow.camera.near = 2;
+      light.shadow.camera.far = d.range;
+      light.shadow.bias = -0.002;
+      light.shadow.normalBias = 0.5;
+    }
     this.object.add(light);
   }
 
