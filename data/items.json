@@ -14846,5 +14846,47 @@
   "angle": 3.141592653589793,
   "group": "רכב",
   "gloss": true
+ },
+ {
+  "id": "7a88704f-0634-440c-9d1f-ef219dece07e",
+  "type": "model",
+  "name": "מיטת קומותיים עץ",
+  "model": "models/3030/wooden-bunk-bed.glb",
+  "x": 1885,
+  "y": 1007,
+  "elevation": 0,
+  "width": 200,
+  "depth": 124,
+  "height": 179,
+  "angle": 0,
+  "group": "חדר א'"
+ },
+ {
+  "id": "a7382c92-537c-40ce-96ed-317983483eb8",
+  "type": "model",
+  "name": "מיטת קומותיים לבנה",
+  "model": "models/3031/white-bunk-bed.glb",
+  "x": 1770,
+  "y": 1180,
+  "elevation": 0,
+  "width": 166,
+  "depth": 200,
+  "height": 199,
+  "angle": 0,
+  "group": "חדר א'"
+ },
+ {
+  "id": "d501e8c8-d740-4568-adc6-1c3307a798c4",
+  "type": "model",
+  "name": "מיטה Messy Bed",
+  "model": "models/3032/messy-bed.glb",
+  "x": 1617,
+  "y": 1176,
+  "elevation": 0,
+  "width": 134,
+  "depth": 218,
+  "height": 95,
+  "angle": 0,
+  "group": "חדר א'"
  }
 ]
