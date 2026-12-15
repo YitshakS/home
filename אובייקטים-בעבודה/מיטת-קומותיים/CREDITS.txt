@@ -2,3 +2,4 @@ Simple Bunk Bed
 Author: Blender3D
 Source: https://sketchfab.com/3d-models/simple-bunk-bed-9fb7c54715dd41b98b3dc67b367cf81d
 License: CC Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/)
+Note: simple-bunk-bed-fixed.glb = same model, materials converted from KHR_materials_pbrSpecularGlossiness to standard metallic-roughness (for Three.js 0.170). Original kept as simple-bunk-bed.glb.
