@@ -72,8 +72,10 @@ export class Armchair extends Item {
   set angleDeg(v) { this.data.angle = (v * Math.PI) / 180; }
 
   async build() {
-    const { geometry, material } = await chairGeometry();
+    const { geometry, material, size } = await chairGeometry();
     const m = new THREE.Mesh(geometry, material);
+    const d = this.data;                                        // width / depth / height resize the chair (the geometry itself is 131 x 98 x 112)
+    m.scale.set((d.width || size.x) / size.x, (d.height || size.y) / size.y, (d.depth || size.z) / size.z);
     m.userData.shared = true;                                   // the geometry is reused by every chair
     this.object.add(m);
   }

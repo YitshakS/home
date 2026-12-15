@@ -1,5 +1,6 @@
 import { Plugin } from '../core/Plugin.js';
 import { moveWall } from '../structure/editing.js';
+import { drawSymbol } from './planSymbols.js';
 
 // Floor plan drawn from the same data: rooms with areas, walls, doors/windows, furniture outlines,
 // dimension lines. Edit by dragging (furniture, walls, room corners), measure between any two points,
@@ -106,7 +107,7 @@ export class PlanView2D extends Plugin {
     }
     for (const it of app.furniture) {
       if (it.data.opening) continue;
-      poly(it.footprint(), 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
+      if (!drawSymbol(ctx, it, (p) => this.toScreen(p), S)) poly(it.footprint(), 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
     }
     for (const w of app.walls) poly(w.footprint(), '#3c3f42', null);
     for (const w of app.walls) this.drawOpenings(ctx, w);
