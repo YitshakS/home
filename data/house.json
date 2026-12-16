@@ -622,14 +622,15 @@
    "id": "209b66e1-8a33-4adc-863f-5b6f3b055894",
    "start": [
     -1510,
-    930
+    925
    ],
    "end": [
     -1510,
     2020
    ],
    "thickness": 10,
-   "height": 250
+   "height": 250,
+   "joinStart": "6d1bbcc7-e2e3-4334-a134-7f8f41d5c32e"
   },
   {
    "id": "25b9f2ac-1b2c-4e71-92eb-ca81d9c2c034",
@@ -838,6 +839,19 @@
    "end": [
     -1510,
     1795
+   ],
+   "thickness": 10,
+   "height": 250
+  },
+  {
+   "id": "6d1bbcc7-e2e3-4334-a134-7f8f41d5c32e",
+   "start": [
+    -1515,
+    925
+   ],
+   "end": [
+    -1365,
+    925
    ],
    "thickness": 10,
    "height": 250
