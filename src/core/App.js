@@ -93,7 +93,7 @@ export class App extends EventTarget {
   async loadDeferred() {
     const list = (this.pending || []).splice(0);
     for (const d of list) {
-      await this.createItem(d).rebuild();
+      try { await this.createItem(d).rebuild(); } catch (e) { console.error('could not build', d.name, e); } // one broken item must not stop the others
       await new Promise((r) => setTimeout(r, 0));
     }
     for (const it of [...this.items.values()]) if (it.constructor.type === 'wall') await it.rebuild();
@@ -103,7 +103,10 @@ export class App extends EventTarget {
   // build or remove the items of one lazy group; the side file lazy-<group>.js (its glTF models) is loaded the first time
   async setLazy(group, on) {
     const list = this.lazyData?.[group] || [];
-    if (on && !this.lazyOn.has(group)) {
+    const token = (this.lazyToken ||= {})[group] = {}; // a newer call (e.g. the check-box switched back) makes an older, still loading call stop
+    const cache = (this.lazyCache ||= {})[group] ||= new Map(); // switched off: the built items are kept here (out of the scene and the item list), so switching on again is instant
+    const remove = () => { for (const d of list) { const it = this.items.get(d.id); if (it) { this.world.remove(it.object); this.items.delete(it.id); cache.set(it.id, it); if (this.selected === it) this.select(null); } } };
+    if (on) {
       if (!window['__LAZY_' + group]) await new Promise((done) => {
         const s = document.createElement('script');
         s.src = 'lazy-' + group + '.js';
@@ -112,12 +115,20 @@ export class App extends EventTarget {
         document.head.appendChild(s);
       });
       if (window['__LAZY_' + group]) addAssets(window['__LAZY_' + group]);
+      if (this.lazyToken[group] !== token) return; // cancelled while the file was loading
       this.lazyOn.add(group);
-      for (const d of list) { if (!this.items.has(d.id)) await this.createItem(d).rebuild(); await new Promise((r) => setTimeout(r, 0)); }
+      for (const d of list) {
+        if (this.lazyToken[group] !== token) break;
+        const kept = cache.get(d.id);
+        if (kept) { cache.delete(d.id); this.items.set(kept.id, kept); this.world.add(kept.object); continue; } // already built: no waiting between items
+        if (!this.items.has(d.id)) await this.createItem(d).rebuild();
+        await new Promise((r) => setTimeout(r, 0)); // let the page draw between the items that are built now
+      }
+      if (this.lazyToken[group] !== token) { if (!this.lazyOn.has(group)) remove(); return; } // cancelled: drop the item that was being built; a newer "on" call finishes the job
       await this.rebuildWalls();
-    } else if (!on && this.lazyOn.has(group)) {
+    } else {
       this.lazyOn.delete(group);
-      for (const d of list) { const it = this.items.get(d.id); if (it) { it.clear(); this.world.remove(it.object); this.items.delete(it.id); if (this.selected === it) this.select(null); } }
+      remove();
       await this.rebuildWalls();
     }
     this.invalidateMerge(300);
@@ -130,6 +141,8 @@ export class App extends EventTarget {
     this.dropMerge();
     for (const it of [...this.items.values()]) { it.clear(); this.world.remove(it.object); }
     this.items.clear();
+    for (const m of Object.values(this.lazyCache || {})) for (const it of m.values()) it.clear(); // the kept (switched-off) lazy items go too
+    this.lazyCache = {};
     const sel = this.selected?.id;
     this.selected = null;
     const lazyWas = [...(this.lazyOn || [])];

@@ -16,8 +16,15 @@
   .lil-gui.root { direction: rtl; --width: 200px; }
   .lil-gui .controller { direction: rtl; }
   /* the layer check-boxes sit in two columns */
-  .lil-gui.two-col > .children { display: grid; grid-template-columns: 1fr 1fr; }
-  .lil-gui.two-col .controller { --name-width: 74%; }
+  .lil-gui.two-col > .children { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } /* two equal columns whatever the labels are */
+  .lil-gui.two-col .controller { --name-width: 74%; gap: 6px; } /* a little room between a label and its check-box */
+  /* a long label takes two lines (.wrap) */
+  .lil-gui.two-col .controller.wrap { height: auto; min-height: 24px; }
+  .lil-gui.two-col .controller.wrap .widget, .lil-gui.two-col .controller.left-pair .widget { flex: 0 0 18px; width: 18px; } /* the check-box keeps the same place as in the other rows */
+  /* a long label on one line: the label and its check-box sit together at the left end of the row */
+  .lil-gui.two-col .controller.left-pair { grid-column: 1 / -1; justify-content: flex-end; }
+  .lil-gui.two-col .controller.left-pair .name { width: auto; flex: 0 0 auto; white-space: nowrap; }
+  .lil-gui.two-col .controller.wrap .name { white-space: normal; line-height: 1.2; padding: 3px 0; width: calc(100% - 24px); flex: 0 1 auto; min-width: 0; }
   /* floor colours: a round radio button and the colour behind its label only */
   .lil-gui .controller.radio { justify-content: flex-start; gap: 6px; height: auto; min-height: 28px; padding: 2px 6px; }
   .lil-gui .controller.radio .name { flex: 0 0 auto; width: auto; color: #222; padding: 1px 7px; border-radius: 5px; white-space: pre-line; line-height: 1.25; }

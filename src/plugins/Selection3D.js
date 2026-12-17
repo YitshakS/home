@@ -37,8 +37,10 @@ export class Selection3D extends Plugin {
 
     const f = app.panel?.folder('מדידה');
     if (f) {
-      f.add(this, 'measuring').name('מדידה בתלת-ממד (2 קליקים)').onChange(() => { this.points = []; });
-      f.add({ 'נקה מדידות': () => this.clearMeasures() }, 'נקה מדידות');
+      f.domElement.classList.add('two-col');
+      const m = f.add(this, 'measuring').name('מדידה בתלת-ממד (2 קליקים)').onChange(() => { this.points = []; });
+      m.domElement.classList.add('left-pair'); // one line, at the left end of the row
+      f.add({ 'נקה מדידות': () => this.clearMeasures() }, 'נקה מדידות').domElement.style.gridColumn = '1 / -1';
       f.close();
     }
   }

@@ -54,3 +54,15 @@
 ## טויוטה קורולה
 "2014 Toyota Corolla E180 EU (with interior)" by Armored Wave, CC BY 4.0 — https://sketchfab.com/3d-models/2014-toyota-corolla-e180-eu-with-interior-36f95efb0585464cae43a25a3b3392e8
 (המרקמים הוקטנו ל-1024 והומרו ל-WebP, ונוספה מדבקה דהויה על מכסה המנוע. הקובץ: assets/models/3008/corolla.glb.)
+
+## אלטרנטיבות (מוסתרות כברירת מחדל)
+- "Air condition Daikin" by maxsbond.work, CC BY 4.0 — https://sketchfab.com/3d-models/air-condition-daikin-26b0f7c8472741f4b85b889cf3b1d870 (מזגן חדר א', assets/models/3033)
+- "Old Bed" by donnichols, CC BY 4.0 — https://sketchfab.com/3d-models/old-bed-210be84bcb5449f5a9f66a923c8ae307 (assets/models/3041)
+- "Simple Bunk Bed 3D Model" by sparshgupta, CC BY 4.0 — https://sketchfab.com/3d-models/simple-bunk-bed-3d-model-2cabd354ef2e4293ae817b01a8fdbf10 (מיטת הקומותיים הלבנה בחדר ב', assets/models/3031)
+- "Simple Bunk Bed" by Blender3D, CC BY 4.0 — https://sketchfab.com/3d-models/simple-bunk-bed-9fb7c54715dd41b98b3dc67b367cf81d (מיטת הקומותיים מעץ בחדר ב', assets/models/3030; חומרים הומרו ל-metallic-roughness, המקור נשאר בתיקיית העבודה)
+
+## ספות (Sketchfab, CC BY 4.0)
+- "Office Sofa -25MB" by Mehdi Shahsavan (assets/models/2001/office-sofa.glb)
+- "Modern Sofa" by Siba Santosh Das (assets/models/2002/modern-sofa.glb)
+- "Elm low poly sofa" by L_Krajewski (assets/models/2003/elm-low-poly-sofa.glb)
+- "Grey Sofa" by Raphael Escamilla (assets/models/2004/grey-sofa.glb)

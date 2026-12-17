@@ -39,13 +39,14 @@ export class ControlPanel extends Plugin {
     lf.add(layers, 'שלד').onChange((v) => app.world.traverse((o) => {
       if (!o.isMesh) return;
       for (const m of [].concat(o.material)) m.wireframe = v;
-    }));
+    })).domElement.style.gridColumn = '2'; // the left column (the grid runs right to left)
     // optional parts that are not built (and whose files are not read) until the box is ticked
     const af = this.folder('אלטרנטיבות');
     af.domElement.classList.add('two-col');
-    const extra = { 'מדרגות ושירותים': false, 'ספות': false };
-    for (const [label, group] of [['מדרגות ושירותים', 'stairs'], ['ספות', 'sofas']]) {
-      const ctrl = af.add(extra, label).onChange(async (v) => { ctrl.disable(); await app.setLazy(group, v); ctrl.enable(); });
+    const extra = { 'ספות': false, 'מיטות': false, 'דלתות': false, 'מדרגות ושירותים': false };
+    for (const [label, group] of [['ספות', 'sofas'], ['מיטות', 'beds'], ['דלתות', 'doors'], ['מדרגות ושירותים', 'stairs']]) {
+      const ctrl = af.add(extra, label).onChange((v) => app.setLazy(group, v));
+      if (group === 'stairs') { ctrl.domElement.classList.add('wrap'); ctrl.domElement.style.gridColumn = '2'; ctrl.domElement.style.gridRow = '2'; } // left column, next to the doors; the label takes two lines
     }
     lf.close();
     af.close();

@@ -21,6 +21,7 @@ export class Persistence extends Plugin {
     f.add({ 'שמור (index.html)': () => this.saveHTML() }, 'שמור (index.html)');
     f.add({ 'בטל פעולה אחרונה (Ctrl+Z)': () => this.undo() }, 'בטל פעולה אחרונה (Ctrl+Z)');
     f.add({ 'ייצוא נתונים (JSON)': () => this.exportJSON() }, 'ייצוא נתונים (JSON)');
+    f.close();
   }
 
   snapshot() {

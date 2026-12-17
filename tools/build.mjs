@@ -17,7 +17,18 @@ const bundle = await esbuild.build({
 const assets = {}, deferred = {}, lazyFiles = {}; // .glb files go to deferred-assets.js (loaded after the house is shown); lazyFiles[group] = glTF models used only by that lazy group (items with data.lazy), written to lazy-<group>.js
 // which glb is used by which kind of item: a glb used only by items of one lazy group leaves the main side file
 const itemsAll = JSON.parse(fs.readFileSync(rel('data', 'items.json'), 'utf8'));
-const glbGroup = (key) => { const g = new Set(itemsAll.filter((d) => d.model === key).map((d) => d.lazy || '')); return g.size === 1 && [...g][0] ? [...g][0] : ''; };
+const only = (list) => { const g = new Set(list.map((d) => d.lazy || '')); return g.size === 1 && [...g][0] ? [...g][0] : ''; };
+// a model file (glb or obj) goes to a lazy file when every item that uses it is lazy in the same group; its companion files (mtl, textures) follow the model files of their folder
+// model paths written in the source code (e.g. the Jewish bed loads unfolded-bed-v1 by path) are always needed: they never go to a lazy file
+const pinned = new Set();
+(function scan(dir) { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const f = path.join(dir, e.name); if (e.isDirectory()) scan(f); else if (e.name.endsWith('.js')) for (const m of fs.readFileSync(f, 'utf8').matchAll(/models\/\d+\/[\w.\-]+/g)) pinned.add(m[0]); } })(rel('src'));
+const glbGroup = (key) => {
+  if (pinned.has(key)) return '';
+  const own = itemsAll.filter((d) => JSON.stringify(d).includes('"' + key + '"')); // any field that names the file (model, leftModel...)
+  if (own.length) return only(own);
+  const m = /^(models\/[^/]+)\//.exec(key);
+  return m ? only(itemsAll.filter((d) => JSON.stringify(d).includes('"' + m[1] + '/'))) : '';
+};
 const types = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.bmp': 'image/bmp', '.glb': 'model/gltf-binary' };
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -25,7 +36,7 @@ const types = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png'
     if (e.isDirectory()) { walk(full); continue; }
     const key = path.relative(rel('assets'), full).split(path.sep).join('/');
     const ext = path.extname(e.name).toLowerCase();
-    (ext === '.glb' ? (glbGroup(key) ? (lazyFiles[glbGroup(key)] ||= {}) : deferred) : assets)[key] = types[ext] ? `data:${types[ext]};base64,${fs.readFileSync(full).toString('base64')}` : fs.readFileSync(full, 'utf8');
+    (glbGroup(key) ? (lazyFiles[glbGroup(key)] ||= {}) : ext === '.glb' ? deferred : assets)[key] = types[ext] ? `data:${types[ext]};base64,${fs.readFileSync(full).toString('base64')}` : fs.readFileSync(full, 'utf8');
   }
 })(rel('assets'));
 
