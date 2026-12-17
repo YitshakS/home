@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { registry } from './registry.js';
-import { assetURL } from './assets.js';
+import { assetURL, addAssets } from './assets.js';
 
 // Owns the renderer, the scene and the list of items. It only knows the Item and Plugin
 // interfaces; every concrete kind of object and every feature is registered from outside.
@@ -70,10 +70,13 @@ export class App extends EventTarget {
   async load(house, items) {
     this.house = house;
     if (!this.sun) this.buildEnvironment();
+    this.lazyData = {}; this.lazyOn = new Set();
+    const lazyAdd = (d) => { if (!d.lazy) return true; (this.lazyData[d.lazy] ||= []).push(d); return false; }; // data.lazy: not built until its panel check-box is ticked
     const structure = [
       ...house.rooms.map((r) => ({ ...r, type: 'room' })),
       ...house.walls.map((w) => ({ ...w, type: 'wall' })),
-    ];
+    ].filter(lazyAdd);
+    items = items.filter(lazyAdd); // lazy items ('stairs', 'sofas'...) are not built at all: a panel check-box loads them (and their side file) on demand
     const later = (d) => /\.(glb|gltf)$/i.test(d.model || '') || d.type === 'armchair'; // these need the side file
     this.pending = items.filter(later);
     items = items.filter((d) => !later(d));
@@ -97,6 +100,30 @@ export class App extends EventTarget {
     this.invalidateMerge(300);
   }
 
+  // build or remove the items of one lazy group; the side file lazy-<group>.js (its glTF models) is loaded the first time
+  async setLazy(group, on) {
+    const list = this.lazyData?.[group] || [];
+    if (on && !this.lazyOn.has(group)) {
+      if (!window['__LAZY_' + group]) await new Promise((done) => {
+        const s = document.createElement('script');
+        s.src = 'lazy-' + group + '.js';
+        s.onload = done;
+        s.onerror = () => { console.warn('lazy-' + group + '.js not found next to index.html'); done(); };
+        document.head.appendChild(s);
+      });
+      if (window['__LAZY_' + group]) addAssets(window['__LAZY_' + group]);
+      this.lazyOn.add(group);
+      for (const d of list) { if (!this.items.has(d.id)) await this.createItem(d).rebuild(); await new Promise((r) => setTimeout(r, 0)); }
+      await this.rebuildWalls();
+    } else if (!on && this.lazyOn.has(group)) {
+      this.lazyOn.delete(group);
+      for (const d of list) { const it = this.items.get(d.id); if (it) { it.clear(); this.world.remove(it.object); this.items.delete(it.id); if (this.selected === it) this.select(null); } }
+      await this.rebuildWalls();
+    }
+    this.invalidateMerge(300);
+    this.emit('change', {});
+  }
+
   // replace everything (used by undo); camera and panels stay as they are
   async reload(house, items) {
     clearTimeout(this.mergeTimer);
@@ -105,8 +132,10 @@ export class App extends EventTarget {
     this.items.clear();
     const sel = this.selected?.id;
     this.selected = null;
+    const lazyWas = [...(this.lazyOn || [])];
     await this.load(house, items);
     await this.loadDeferred();
+    for (const g of lazyWas) await this.setLazy(g, true);
     this.select(sel ? this.items.get(sel) || null : null);
     this.emit('change', {});
   }
@@ -164,6 +193,10 @@ export class App extends EventTarget {
       walls: this.walls.map((w) => strip(w.data)),
     };
     const items = [...this.items.values()].filter((i) => !structureTypes.includes(i.constructor.type)).map((i) => i.data);
+    for (const list of Object.values(this.lazyData || {})) for (const d of list) { // lazy items that are not built now are still part of the data
+      if (this.items.has(d.id)) continue;
+      if (d.type === 'wall') house.walls.push(strip(d)); else if (d.type === 'room') house.rooms.push(strip(d)); else items.push(d);
+    }
     return { house, items };
   }
 

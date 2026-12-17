@@ -40,12 +40,21 @@ export class ControlPanel extends Plugin {
       if (!o.isMesh) return;
       for (const m of [].concat(o.material)) m.wireframe = v;
     }));
+    // optional parts that are not built (and whose files are not read) until the box is ticked
+    const af = this.folder('אלטרנטיבות');
+    af.domElement.classList.add('two-col');
+    const extra = { 'מדרגות ושירותים': false, 'ספות': false };
+    for (const [label, group] of [['מדרגות ושירותים', 'stairs'], ['ספות', 'sofas']]) {
+      const ctrl = af.add(extra, label).onChange(async (v) => { ctrl.disable(); await app.setLazy(group, v); ctrl.enable(); });
+    }
     lf.close();
+    af.close();
 
     // floor colour category: shows one colour on every room (view only, the data keeps each room's own colour)
     const ff = this.folder('צבע רצפה');
     ff.domElement.classList.add('two-col');
     ff.domElement.classList.add('radio-folder');
+    ff.close();
     const FLOORS = ['#CFCFCA', '#D0C8BA', '#D3D3D3', '#D8D4CD', '#EAE6DF', '#EFE8D8']; // by value, small to large; the last is the default (the corridor's)
     const rooms = () => [...app.items.values()].filter((it) => it.constructor.type === 'room' && !it.data.floorTexture);
     const paint = (c) => {

@@ -6012,7 +6012,8 @@
   "height": 12.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "55c18603-d17d-4911-bfce-53892dc7f29e",
@@ -6027,7 +6028,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "0f6d1d50-ded2-46fe-961a-1c6904053e74",
@@ -6042,7 +6044,8 @@
   "height": 28.94,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "220f52d4-174a-46d4-8068-21a0b06e1d5f",
@@ -6057,7 +6060,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "a851ec94-2a70-4d6c-b4c8-a5c9ed59da09",
@@ -6072,7 +6076,8 @@
   "height": 45.41,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "23c53ddc-8974-43fa-a7fe-8055949da405",
@@ -6087,7 +6092,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "cf2a393d-006b-402e-a0dd-a849b3c7c892",
@@ -6102,7 +6108,8 @@
   "height": 61.88,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "a2bd25c9-8998-4981-bcb2-af860cbab51d",
@@ -6117,7 +6124,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "7a6dc331-9780-4e00-978e-7a9f1a563b2b",
@@ -6132,7 +6140,8 @@
   "height": 78.35,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "a5884796-d307-4fa8-a917-ff52f4433499",
@@ -6147,7 +6156,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "99b4218f-7474-4f0d-93ab-3cf548fb3a46",
@@ -6162,7 +6172,8 @@
   "height": 94.82,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "9fa2fcab-3f8f-496e-b24d-7104543ea039",
@@ -6177,7 +6188,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "b04c920c-5d90-463c-8877-bb8651acbdf1",
@@ -6192,7 +6204,8 @@
   "height": 111.29,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "be79cb90-b33a-4602-ae84-bee3a9530db4",
@@ -6207,7 +6220,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "516c98da-ed20-4a20-bed5-5cf66e00f5a3",
@@ -6222,7 +6236,8 @@
   "height": 127.76,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "5baabaca-24f1-4b98-8387-11e237c6c36c",
@@ -6237,7 +6252,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "43af0e88-342e-4dd2-95c4-b6e7797cceb7",
@@ -6252,7 +6268,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "14e86dfc-6f3d-4b8f-baaa-a350473e24fa",
@@ -6267,7 +6284,8 @@
   "height": 30.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "d1bd6abc-f259-466e-bf6f-310c51af4345",
@@ -6282,7 +6300,8 @@
   "height": 16.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "ad22c838-0eff-4889-9b13-aec6d9c74744",
@@ -6297,7 +6316,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "00014ac3-f2ef-40cd-bc52-6e73178ede11",
@@ -6312,7 +6332,8 @@
   "height": 30.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "dd983522-5b82-401d-84fc-d7ccb250c29f",
@@ -6327,7 +6348,8 @@
   "height": 16.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "f98ed253-7ee3-4ad4-86fd-565ef67913b5",
@@ -6342,7 +6364,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "3e1e8baa-7746-4ade-aa4e-c4109dee0758",
@@ -6357,7 +6380,8 @@
   "height": 30.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "19d138e3-e0f1-4cd9-bb8f-5868c6005b61",
@@ -6372,7 +6396,8 @@
   "height": 16.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "546e8738-6c31-4f12-9f94-33f92bed24d7",
@@ -6387,7 +6412,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "562e7017-66a6-4a75-8050-52905f48d9a0",
@@ -6402,7 +6428,8 @@
   "height": 30.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "a6b47c36-9714-4b61-a777-86e3ad25d514",
@@ -6417,7 +6444,8 @@
   "height": 16.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "6685e245-401a-4f14-810c-c240a56d81bc",
@@ -6432,7 +6460,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "0b0aa824-4537-4789-bf6d-6dae979d7f4b",
@@ -6447,7 +6476,8 @@
   "height": 30.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "ec3d1ac6-c1e9-4233-9b71-66fa8a91a7ce",
@@ -6462,7 +6492,8 @@
   "height": 16.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "f6c3d110-ca76-4824-9ae4-832de942428f",
@@ -6477,7 +6508,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "3a7dbca8-7d45-40fe-85e0-d6b3646d7996",
@@ -6492,7 +6524,8 @@
   "height": 30.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "3d1b70bc-84c2-4e71-99a4-d4a8c6944e82",
@@ -6507,7 +6540,8 @@
   "height": 16.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "f5668959-e18d-442b-b490-13e4f29dff09",
@@ -6522,7 +6556,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "97fbb4ca-c488-4fe2-a1cc-ceca031a48b8",
@@ -6537,7 +6572,8 @@
   "height": 30.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "31d2a86c-b65f-440e-a9e5-b44d8e8d7ac3",
@@ -6552,7 +6588,8 @@
   "height": 16.47,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "677326bc-e40a-4a69-bd40-2cb6c4fd4681",
@@ -6567,7 +6604,8 @@
   "height": 144.24,
   "angle": 0,
   "color": "#f2efe9",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "4acd37e7-27ad-4598-bdca-cea30f288383",
@@ -6582,7 +6620,8 @@
   "height": 4,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "89af4739-a9ed-462b-8937-6cb5ed190de3",
@@ -6597,7 +6636,8 @@
   "height": 179.65,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "4cb5641d-a656-450e-bec1-07dd3bcceb5e",
@@ -6612,7 +6652,8 @@
   "height": 196.12,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "831fb2d2-a210-45ad-b70b-2f45fc3c065b",
@@ -6627,7 +6668,8 @@
   "height": 212.59,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "c50d38b3-b793-4102-b038-cfaaa353c41a",
@@ -6642,7 +6684,8 @@
   "height": 229.06,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "300d4dec-ed36-43b2-869e-2977b05de29e",
@@ -6657,7 +6700,8 @@
   "height": 250,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "e07a996b-2141-4b91-afe6-208a6dbc9389",
@@ -6672,7 +6716,8 @@
   "height": 250,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "7ecf4669-d51c-40da-bfed-7e521c8c68b0",
@@ -6687,7 +6732,8 @@
   "height": 250,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "49f70d5a-dd87-4864-af87-7920cacf92b8",
@@ -6702,7 +6748,8 @@
   "height": 43,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "98af3f94-c029-4b19-9975-a4c1019f3f97",
@@ -6724,7 +6771,8 @@
     1.96
    ],
    "angle": 100
-  }
+  },
+  "lazy": "stairs"
  },
  {
   "id": "a7b4a2a0-8aa5-492f-a876-21a825e556ac",
@@ -6739,7 +6787,8 @@
   "intensity": 40000,
   "range": 260,
   "color": "#fff1d6",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "4ef3b8f9-fce8-41c7-b9f9-f6658c3c938b",
@@ -6753,7 +6802,8 @@
   "depth": 25,
   "height": 30,
   "angle": 3.141592653589793,
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "8093a633-8278-49ee-8c85-0a3821080ca7",
@@ -6767,7 +6817,8 @@
   "depth": 10.7,
   "height": 12.5,
   "angle": 3.141592653589793,
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "fcfdf7f9-6a68-44a3-befb-33e018d7a5df",
@@ -6804,7 +6855,8 @@
    "r": 60,
    "from": 3.141592653589793,
    "to": 4.71238898038469
-  }
+  },
+  "lazy": "stairs"
  },
  {
   "id": "578efc48-c186-465a-b772-52c8616ca0ba",
@@ -6819,7 +6871,8 @@
   "height": 130.24,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "2fa78448-191b-4d5b-90b8-b5497119e0ce",
@@ -6834,7 +6887,8 @@
   "height": 146.71,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "27f5cb83-0093-48df-965e-fa8518a9fb96",
@@ -6849,7 +6903,8 @@
   "height": 163.18,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "person-wc-1",
@@ -6873,7 +6928,8 @@
   },
   "sitting": false,
   "group": "שירותים מתחת למדרגות",
-  "toilet": "0a034272-4d73-48e7-9f81-4691e9f5a1de"
+  "toilet": "0a034272-4d73-48e7-9f81-4691e9f5a1de",
+  "lazy": "stairs"
  },
  {
   "id": "70d809dc-5e42-478a-aab7-c7e29b9a2bad",
@@ -7081,7 +7137,8 @@
   "height": 250,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "ffcbba14-8dd5-44d1-b6d9-09f9a223c909",
@@ -7096,7 +7153,8 @@
   "height": 250,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "f54a3839-ab2f-487e-b913-1565d30e2136",
@@ -7316,7 +7374,8 @@
     1.96
    ],
    "angle": 100
-  }
+  },
+  "lazy": "stairs"
  },
  {
   "id": "5a82d6db-f6b2-4a80-84c4-b32aa5cabb83",
@@ -7330,7 +7389,8 @@
   "depth": 25,
   "height": 30,
   "angle": 3.141592653589793,
-  "group": "שירותים מתחת למדרגות"
+  "group": "שירותים מתחת למדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "47065704-6046-46d5-86da-5da95289a9fb",
@@ -7344,7 +7404,8 @@
   "depth": 10.7,
   "height": 12.5,
   "angle": 1.5707963267948966,
-  "group": "שירותים מתחת למדרגות"
+  "group": "שירותים מתחת למדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "1203ece4-f6e0-4065-b09f-9259d8a1e06d",
@@ -7386,7 +7447,8 @@
    "wallThickness": 1,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "lazy": "stairs"
  },
  {
   "id": "32e0a889-7204-41ce-b9a6-34c35630508a",
@@ -7546,7 +7608,8 @@
   "depth": 89,
   "height": 113,
   "angle": 3.141592653589793,
-  "group": "השוואת ספות"
+  "group": "השוואת ספות",
+  "lazy": "sofas"
  },
  {
   "id": "738e11eb-4e6d-4b27-9290-8395eeb10d74",
@@ -7560,7 +7623,8 @@
   "depth": 90,
   "height": 78,
   "angle": 3.141592653589793,
-  "group": "השוואת ספות"
+  "group": "השוואת ספות",
+  "lazy": "sofas"
  },
  {
   "id": "8ab59652-95be-4d70-a296-cf32ba5a2f46",
@@ -7574,7 +7638,8 @@
   "depth": 90,
   "height": 82,
   "angle": 3.141592653589793,
-  "group": "השוואת ספות"
+  "group": "השוואת ספות",
+  "lazy": "sofas"
  },
  {
   "id": "96d5e34f-aaa0-4c8c-94fb-2d9db3b20138",
@@ -7587,7 +7652,8 @@
   "width": 58,
   "depth": 47,
   "height": 197,
-  "group": "נטילה"
+  "group": "נטילה",
+  "lazy": "stairs"
  },
  {
   "id": "b8317c8d-1865-47fc-b7bb-cb3a0a9eb7f3",
@@ -7602,7 +7668,8 @@
   "height": 13.5,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "37aa9383-f7a6-43da-ad89-154b2a82ed2f",
@@ -7617,7 +7684,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "c35786a3-9ba3-4c73-807e-9197bb91523e",
@@ -7632,7 +7700,8 @@
   "height": 30,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "a2913df7-db4a-4971-9c19-8ef7247309ca",
@@ -7647,7 +7716,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "3635e240-b084-4204-8ecf-fa03f0aab9dc",
@@ -7662,7 +7732,8 @@
   "height": 46.5,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "54882322-545e-42ef-afc5-5eb66be0be6f",
@@ -7677,7 +7748,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "2609c23f-b607-45c8-97c9-b6530776b0dc",
@@ -7692,7 +7764,8 @@
   "height": 63,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "58bb7fe9-085c-45d5-97e8-e5ffe6852f93",
@@ -7707,7 +7780,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "8a2e4d55-24f4-45c8-9539-e95fab29df23",
@@ -7722,7 +7796,8 @@
   "height": 79.5,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "81956569-a2b8-4a90-9b63-28ea59489666",
@@ -7737,7 +7812,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "09db5361-4501-4d54-be45-77fd34e77c0a",
@@ -7752,7 +7828,8 @@
   "height": 96,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "77831568-09ed-4e2c-a97a-01db057af732",
@@ -7767,7 +7844,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "e7ad6f82-64fa-45f0-b23a-9072154c75a1",
@@ -7782,7 +7860,8 @@
   "height": 112.5,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "c32869a7-a3b0-4928-96f6-6bf481a977e6",
@@ -7797,7 +7876,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "705a2f9a-3673-4de3-9dc7-7db26b760e8a",
@@ -7812,7 +7892,8 @@
   "height": 129,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "35a3e13f-0710-4cd7-a215-76e13e4d94d4",
@@ -7827,7 +7908,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "a47f107b-5fa5-473a-9369-41009c69546f",
@@ -7842,7 +7924,8 @@
   "height": 145.5,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "a29e0ccc-2f73-4bc4-94d1-24d225f44f51",
@@ -7857,7 +7940,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "d20079fc-fcd2-4721-898b-4a37c01585fd",
@@ -7872,7 +7956,8 @@
   "height": 162,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "6a687c1f-dfc0-4328-9ec2-9623591ce774",
@@ -7887,7 +7972,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "9d7ede1a-cfb4-4a25-92be-ab967aad1ef2",
@@ -7902,7 +7988,8 @@
   "height": 178.5,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "554beafa-5f5f-4285-b066-28c551c5e99d",
@@ -7917,7 +8004,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "c96f1947-255a-4c61-b1ba-bdfffe1e0b3d",
@@ -7932,7 +8020,8 @@
   "height": 195,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "0cca62ee-9cc1-4cad-93f8-cde11bd940e6",
@@ -7947,7 +8036,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "73ec0f7f-974c-4890-9df2-0c97bf2ea810",
@@ -7962,7 +8052,8 @@
   "height": 211.5,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "f17bef07-98dc-481c-a7af-48f7c7d9f94a",
@@ -7977,7 +8068,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "da1b5255-74a6-476a-af4d-b018b280e563",
@@ -7992,7 +8084,8 @@
   "height": 30.5,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "bceef786-4595-43af-8889-87d2f04a4feb",
@@ -8007,7 +8100,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "810ec292-eb9f-42f2-81ac-fc8daa770e93",
@@ -8022,7 +8116,8 @@
   "height": 16.2,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "e935235b-fac7-4b43-8d6c-a10bff55d285",
@@ -8037,7 +8132,8 @@
   "height": 30.5,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "88407aa8-472a-452f-b235-643b2ffcc80e",
@@ -8052,7 +8148,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "222f9666-cdbb-45d0-8208-dc4d480ec727",
@@ -8067,7 +8164,8 @@
   "height": 16.2,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "bf7bbbf0-5002-451f-af4a-a15cb6c42ed2",
@@ -8082,7 +8180,8 @@
   "height": 30.5,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "74a2e8c8-3acd-47ba-b533-ff87fbcb9065",
@@ -8097,7 +8196,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "bc045f42-6417-4fbb-af39-6b0e1172d596",
@@ -8112,7 +8212,8 @@
   "height": 16.2,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "0e4976d8-7120-4d3f-863c-209bf2e166ed",
@@ -8127,7 +8228,8 @@
   "height": 15,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "e296db0c-482d-495e-bb0d-6c9faf83dd99",
@@ -8142,7 +8244,8 @@
   "height": 3,
   "angle": 0,
   "color": "#b8895a",
-  "group": "מדרגות"
+  "group": "מדרגות",
+  "lazy": "stairs"
  },
  {
   "id": "4e98a0eb-391b-4f8d-a175-9a39585f2d89",
@@ -8157,7 +8260,8 @@
   "height": 213,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "77c6f8e9-4572-4a97-903e-ea25902e768a",
@@ -8172,7 +8276,8 @@
   "height": 213,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "3eb219e9-3ee3-4b56-9246-63cd3db39824",
@@ -8187,7 +8292,8 @@
   "height": 180,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "26879660-dc8e-4d87-8321-e7390eabe921",
@@ -8202,7 +8308,8 @@
   "height": 163.18,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "3b7344a1-276a-4bd4-80fc-870f5a1a346c",
@@ -8217,7 +8324,8 @@
   "height": 213,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "95e882c1-2a9d-4b53-bb54-fec5dff0c59b",
@@ -8232,7 +8340,8 @@
   "height": 6,
   "angle": 0,
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "26b9dead-537e-4cfc-b11e-806bec2c0364",
@@ -8254,7 +8363,8 @@
     1.96
    ],
    "angle": 100
-  }
+  },
+  "lazy": "stairs"
  },
  {
   "id": "b03cf3a9-8562-4f9b-b093-3e2801865b2c",
@@ -8270,7 +8380,8 @@
   "range": 260,
   "color": "#fff1d6",
   "group": "שירותי אורחים",
-  "shadow": true
+  "shadow": true,
+  "lazy": "stairs"
  },
  {
   "id": "a08b4db3-3f4a-4692-8614-3576edaab653",
@@ -8284,7 +8395,8 @@
   "depth": 25,
   "height": 30,
   "angle": 3.141592653589793,
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "4b8d9792-b94d-4ef2-87fe-1d43c4487a04",
@@ -8298,7 +8410,8 @@
   "depth": 10.7,
   "height": 12.5,
   "angle": 3.141592653589793,
-  "group": "שירותי אורחים"
+  "group": "שירותי אורחים",
+  "lazy": "stairs"
  },
  {
   "id": "980b1a2c-551b-4329-83cf-355cc64f1662",
@@ -8326,15 +8439,16 @@
   "frame": {
    "passage": 60,
    "jambEdge": 0.452
-  }
+  },
+  "lazy": "stairs"
  },
  {
   "id": "38eea830-7955-41d9-bb01-f5f17ab84f88",
   "type": "model",
   "name": "אסלה להשוואה - Sensia (בידה)",
   "model": "models/3001/sensia-wall-hung-toilet.glb",
-  "x": 2930,
-  "y": 285,
+  "x": 3100,
+  "y": 565,
   "elevation": 0,
   "width": 37,
   "depth": 58,
@@ -8348,14 +8462,15 @@
     1.96
    ],
    "angle": 100
-  }
+  },
+  "lazy": "stairs"
  },
  {
   "id": "60d9ea8e-d841-4f14-9619-82230802933e",
   "type": "wc-hung",
   "name": "אסלה להשוואה - דגם שלי",
-  "x": 3030,
-  "y": 285,
+  "x": 3200,
+  "y": 565,
   "elevation": 0,
   "angle": 0,
   "width": 36,
@@ -8365,39 +8480,16 @@
    "angle": 100,
    "axis": "x"
   },
-  "group": "השוואת אסלות"
- },
- {
-  "id": "7bd3c664-3de8-401a-8991-2ce7e37523b9",
-  "type": "label",
-  "name": "תווית - Sensia (בידה)",
-  "text": "Sensia (בידה)",
-  "x": 2930,
-  "y": 285,
-  "elevation": 95,
-  "width": 110,
-  "height": 22,
-  "group": "השוואת אסלות"
- },
- {
-  "id": "f0b1c075-fb33-4018-98ce-82345436f43b",
-  "type": "label",
-  "name": "תווית - הדגם שלי",
-  "text": "הדגם שלי",
-  "x": 3030,
-  "y": 285,
-  "elevation": 95,
-  "width": 110,
-  "height": 22,
-  "group": "השוואת אסלות"
+  "group": "השוואת אסלות",
+  "lazy": "stairs"
  },
  {
   "id": "b4ad3e4f-cfbd-45e1-ae76-54480046952f",
   "type": "model",
   "name": "אסלה להשוואה - Toilet hang round (Sweet Home 3D)",
   "model": "models/3005/toilet_hang_round.obj",
-  "x": 3130,
-  "y": 285,
+  "x": 3300,
+  "y": 565,
   "elevation": 0,
   "width": 36,
   "depth": 52.5,
@@ -8433,19 +8525,8 @@
     "angle": -100
    }
   ],
-  "smooth": true
- },
- {
-  "id": "6607539e-1fc5-4946-a517-67729433753f",
-  "type": "label",
-  "name": "תווית - Toilet hang round",
-  "text": "Hang round (SH3D)",
-  "x": 3130,
-  "y": 285,
-  "elevation": 105,
-  "width": 120,
-  "height": 22,
-  "group": "השוואת אסלות"
+  "smooth": true,
+  "lazy": "stairs"
  },
  {
   "id": "306a38ec-498c-4a16-beef-94bb3e71481d",
@@ -8469,7 +8550,8 @@
   },
   "sitting": false,
   "group": "שירותי אורחים",
-  "toilet": "26b9dead-537e-4cfc-b11e-806bec2c0364"
+  "toilet": "26b9dead-537e-4cfc-b11e-806bec2c0364",
+  "lazy": "stairs"
  },
  {
   "id": "9ae0dafb-87ab-42e0-8f7d-33c4d2311958",
@@ -8483,7 +8565,8 @@
   "depth": 60,
   "height": 47.9,
   "angle": 3.141592653589793,
-  "group": "נטילה"
+  "group": "נטילה",
+  "lazy": "stairs"
  },
  {
   "id": "cb4017a2-e2ec-4c7f-abe5-1324eda561d7",

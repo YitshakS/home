@@ -14,7 +14,10 @@ const bundle = await esbuild.build({
 });
 
 // every file under assets/ : text files as text, images as data URLs
-const assets = {}, deferred = {}; // .glb files go to deferred-assets.js, loaded after the house is shown
+const assets = {}, deferred = {}, lazyFiles = {}; // .glb files go to deferred-assets.js (loaded after the house is shown); lazyFiles[group] = glTF models used only by that lazy group (items with data.lazy), written to lazy-<group>.js
+// which glb is used by which kind of item: a glb used only by items of one lazy group leaves the main side file
+const itemsAll = JSON.parse(fs.readFileSync(rel('data', 'items.json'), 'utf8'));
+const glbGroup = (key) => { const g = new Set(itemsAll.filter((d) => d.model === key).map((d) => d.lazy || '')); return g.size === 1 && [...g][0] ? [...g][0] : ''; };
 const types = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.bmp': 'image/bmp', '.glb': 'model/gltf-binary' };
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -22,7 +25,7 @@ const types = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png'
     if (e.isDirectory()) { walk(full); continue; }
     const key = path.relative(rel('assets'), full).split(path.sep).join('/');
     const ext = path.extname(e.name).toLowerCase();
-    (ext === '.glb' ? deferred : assets)[key] = types[ext] ? `data:${types[ext]};base64,${fs.readFileSync(full).toString('base64')}` : fs.readFileSync(full, 'utf8');
+    (ext === '.glb' ? (glbGroup(key) ? (lazyFiles[glbGroup(key)] ||= {}) : deferred) : assets)[key] = types[ext] ? `data:${types[ext]};base64,${fs.readFileSync(full).toString('base64')}` : fs.readFileSync(full, 'utf8');
   }
 })(rel('assets'));
 
@@ -39,5 +42,9 @@ const page = fs.readFileSync(rel('src', 'page.html'), 'utf8')
 
 fs.writeFileSync(rel('index.html'), page);
 fs.writeFileSync(rel('deferred-assets.js'), 'window.__DEFERRED=' + JSON.stringify(deferred) + ';');
+for (const [g, files] of Object.entries(lazyFiles)) {
+  fs.writeFileSync(rel('lazy-' + g + '.js'), 'window.__LAZY_' + g + '=' + JSON.stringify(files) + ';');
+  console.log(`lazy-${g}.js: ${(fs.statSync(rel('lazy-' + g + '.js')).size / 1048576).toFixed(1)} MB, ${Object.keys(files).length} files`);
+}
 console.log(`deferred-assets.js: ${(fs.statSync(rel('deferred-assets.js')).size / 1048576).toFixed(1)} MB, ${Object.keys(deferred).length} files`);
 console.log(`index.html: ${(page.length / 1048576).toFixed(1)} MB, ${items.length} items, ${Object.keys(assets).length} asset files`);

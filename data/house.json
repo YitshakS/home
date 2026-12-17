@@ -505,7 +505,8 @@
     930
    ],
    "thickness": 10,
-   "height": 250
+   "height": 250,
+   "lazy": "stairs"
   },
   {
    "id": "3139837c-3c5c-44af-b36e-38090da5102a",
@@ -518,7 +519,8 @@
     814
    ],
    "thickness": 10,
-   "height": 250
+   "height": 250,
+   "lazy": "stairs"
   },
   {
    "id": "a349ebd1-d739-4cc4-bda6-75fd9d7a68a8",
