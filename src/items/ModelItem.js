@@ -131,7 +131,7 @@ export class ModelItem extends Item {
       const hz = d.depth / 2, m = hz - d.squeeze.keep, f = (2 * m - d.squeeze.by) / (2 * m);
       zmap = (z) => { const a = Math.abs(z), r = a <= m ? a * f : m * f + (a - m); return z < 0 ? -r : r; };
     }
-    // data.hinges = [{names:[group names], pivot:[x,y,z] in the model's own coordinates, axis:'x', angle: degrees}]: the named parts of the model turn about the pivot when clicked
+    // data.hinges = [{names:[group names], pivot:[x,y,z] in the model's own coordinates, axis:'x', angle: degrees} or {names, pivot, slide:[dx,dy,dz] cm}]: the named parts of the model turn about the pivot (or slide) when clicked
     const hingeGroups = [];
     this.hinges = [];
     for (const h of d.hinges || []) {
@@ -139,6 +139,8 @@ export class ModelItem extends Item {
       grp.position.copy(new THREE.Vector3(...h.pivot).applyMatrix4(fit));
       this.object.add(grp);
       const hg = { group: grp, names: new Set(h.names), axis: h.axis || 'x', angle: h.angle ?? 90, c: 0, target: 0, isHinge: true };
+      // h.slide = [dx,dy,dz] cm (the item's own axes): the part slides this far instead of turning (a sliding shower door)
+      if (h.slide) { hg.slide = h.slide; hg.base = grp.position.clone(); }
       grp.userData.hinge = hg;
       this.hinges.push(hg);
       hingeGroups.push(hg);

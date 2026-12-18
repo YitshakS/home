@@ -86,7 +86,9 @@ export class DoorToggle extends Plugin {
       if (it.isHinge) {
         const st = dt / this.duration;
         it.c = it.target > it.c ? Math.min(it.target, it.c + st) : Math.max(it.target, it.c - st);
-        it.group.rotation[it.axis] = (it.angle * Math.PI / 180) * (it.c * it.c * (3 - 2 * it.c));
+        const e = it.c * it.c * (3 - 2 * it.c);
+        if (it.slide) it.group.position.set(it.base.x + it.slide[0] * e, it.base.y + it.slide[1] * e, it.base.z + it.slide[2] * e);
+        else it.group.rotation[it.axis] = (it.angle * Math.PI / 180) * e;
         if (it.c === it.target) this.moving.delete(it);
         continue;
       }

@@ -66,3 +66,7 @@
 - "Modern Sofa" by Siba Santosh Das (assets/models/2002/modern-sofa.glb)
 - "Elm low poly sofa" by L_Krajewski (assets/models/2003/elm-low-poly-sofa.glb)
 - "Grey Sofa" by Raphael Escamilla (assets/models/2004/grey-sofa.glb)
+
+## מקלחון
+- "Shower Cabin" by Heliona, CC BY 4.0 — https://sketchfab.com/3d-models/shower-cabin-e2c6a8dd490e4e4398378e1f6c9121a8 (assets/models/3044; כוונון: הבסיס, הזכוכית והקירות הוקטנו ל-90×90×200, וראש המקלחת הוזז בהתאם)
+- "Drum washing machine" by DailyArt, CC BY-NC 4.0 (שימוש לא מסחרי בלבד) — https://sketchfab.com/3d-models/drum-washing-machine-cc7c4ed57dc44576a42e85ca02ce8263 (assets/models/3045; נמתח ל-60×85×60)

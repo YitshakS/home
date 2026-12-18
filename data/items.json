@@ -9824,5 +9824,97 @@
   "angle": 0,
   "group": "מיטות",
   "lazy": "beds"
+ },
+ {
+  "id": "71fb0722-216a-47a1-bae9-0cec9e5ece71",
+  "type": "model",
+  "name": "מקלחון 90x90",
+  "model": "models/3044/shower-cabin.glb",
+  "x": 1945,
+  "y": 1452,
+  "elevation": 0,
+  "width": 90,
+  "depth": 90,
+  "height": 200,
+  "angle": 1.5707963267948966,
+  "hinges": [
+   {
+    "names": [
+     "slide_glass",
+     "slide_handle"
+    ],
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slide": [
+     40.6,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "8ff70416-0c54-4f3a-93fc-8bb034815680",
+  "type": "model",
+  "name": "מכונת כביסה",
+  "model": "models/3045/drum-washing-machine.glb",
+  "x": 1802,
+  "y": 1340,
+  "elevation": 0,
+  "width": 60,
+  "depth": 60,
+  "height": 85,
+  "angle": -1.5707963267948966,
+  "hinges": [
+   {
+    "names": [
+     "Object_5",
+     "Object_7"
+    ],
+    "pivot": [
+     -0.26,
+     0,
+     0.28
+    ],
+    "axis": "y",
+    "angle": -100
+   }
+  ]
+ },
+ {
+  "id": "2f41a356-c3a9-473f-8555-6236bb24a528",
+  "type": "model",
+  "name": "אסלה תלויה",
+  "model": "models/3001/sensia-wall-hung-toilet.glb",
+  "x": 1948,
+  "y": 1358.5,
+  "elevation": 4,
+  "width": 37,
+  "depth": 56,
+  "height": 40,
+  "angle": -1.5707963267948966,
+  "lid": {
+   "pivot": [
+    0,
+    -3.821,
+    1.96
+   ],
+   "angle": 100
+  }
+ },
+ {
+  "id": "ee44bb3a-78c2-4e17-9a90-2a08c859db63",
+  "type": "vanity",
+  "name": "ארון נטילה עם כיור",
+  "x": 1792,
+  "y": 1474.5,
+  "elevation": 0,
+  "angle": 3.141592653589793,
+  "width": 55.6,
+  "depth": 47,
+  "height": 197
  }
 ]

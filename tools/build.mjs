@@ -32,7 +32,7 @@ const glbGroup = (key) => {
 // the always-needed glb models are split by kind into a few side files (by the models/<number>/ folder); anything not listed goes to 'misc'
 const DEFERRED_GROUPS = {
   doors: ['3004', '3020', '3010'],        // interior door, front door, window curtain
-  wc: ['3001', '3002', '3003', '3007'],   // toilet, trash can, toilet paper, towel rack
+  wc: ['3001', '3002', '3003', '3007', '3044', '3045'],   // toilet, trash can, toilet paper, towel rack, shower cabin
   beds: ['3030', '3031', '3032'],         // bunk beds, the Jewish bed
 };
 const deferredGroup = (key) => { const n = /^models\/(\d+)\//.exec(key)?.[1]; return Object.keys(DEFERRED_GROUPS).find((g) => DEFERRED_GROUPS[g].includes(n)) || 'misc'; };
