@@ -7264,7 +7264,7 @@
   },
   "mirrored": false,
   "frame": {
-   "passage": 60,
+   "passage": 70,
    "jambEdge": 0.452
   },
   "opening": {
@@ -7300,7 +7300,7 @@
   },
   "mirrored": false,
   "frame": {
-   "passage": 60,
+   "passage": 70,
    "jambEdge": 0.452
   },
   "opening": {
@@ -7336,7 +7336,7 @@
   },
   "mirrored": false,
   "frame": {
-   "passage": 60,
+   "passage": 70,
    "jambEdge": 0.452
   },
   "opening": {
@@ -9916,5 +9916,41 @@
   "width": 55.6,
   "depth": 47,
   "height": 197
+ },
+ {
+  "type": "model",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
+  "x": 1690,
+  "y": 1507,
+  "elevation": 0,
+  "width": 80,
+  "depth": 10,
+  "height": 207,
+  "angle": 0,
+  "group": "חדר ב - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": -90,
+   "axis": "y"
+  },
+  "mirrored": true,
+  "frame": {
+   "passage": 70,
+   "jambEdge": 0.452
+  },
+  "opening": {
+   "wallThickness": 1,
+   "wallDistance": 0,
+   "bothSides": true
+  },
+  "hinge": -1,
+  "swing": 1,
+  "planSwing": 60,
+  "id": "8d16fd3e-baf2-4e8d-95b3-92cb430db1b4"
  }
 ]
