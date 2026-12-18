@@ -14,7 +14,7 @@ const bundle = await esbuild.build({
 });
 
 // every file under assets/ : text files as text, images as data URLs
-const assets = {}, deferred = {}, lazyFiles = {}; // .glb files go to deferred-assets.js (loaded after the house is shown); lazyFiles[group] = glTF models used only by that lazy group (items with data.lazy), written to lazy-<group>.js
+const assets = {}, deferred = {}, lazyFiles = {}; // .glb files go to the deferred-<group>.js files (loaded after the house is shown, in parallel; each must stay well under GitHub's 100 MB file limit); lazyFiles[group] = glTF models used only by that lazy group (items with data.lazy), written to lazy-<group>.js
 // which glb is used by which kind of item: a glb used only by items of one lazy group leaves the main side file
 const itemsAll = JSON.parse(fs.readFileSync(rel('data', 'items.json'), 'utf8'));
 const only = (list) => { const g = new Set(list.map((d) => d.lazy || '')); return g.size === 1 && [...g][0] ? [...g][0] : ''; };
@@ -29,6 +29,13 @@ const glbGroup = (key) => {
   const m = /^(models\/[^/]+)\//.exec(key);
   return m ? only(itemsAll.filter((d) => JSON.stringify(d).includes('"' + m[1] + '/'))) : '';
 };
+// the always-needed glb models are split by kind into a few side files (by the models/<number>/ folder); anything not listed goes to 'misc'
+const DEFERRED_GROUPS = {
+  doors: ['3004', '3020', '3010'],        // interior door, front door, window curtain
+  wc: ['3001', '3002', '3003', '3007'],   // toilet, trash can, toilet paper, towel rack
+  beds: ['3030', '3031', '3032'],         // bunk beds, the Jewish bed
+};
+const deferredGroup = (key) => { const n = /^models\/(\d+)\//.exec(key)?.[1]; return Object.keys(DEFERRED_GROUPS).find((g) => DEFERRED_GROUPS[g].includes(n)) || 'misc'; };
 const types = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif', '.bmp': 'image/bmp', '.glb': 'model/gltf-binary' };
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -36,7 +43,7 @@ const types = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png'
     if (e.isDirectory()) { walk(full); continue; }
     const key = path.relative(rel('assets'), full).split(path.sep).join('/');
     const ext = path.extname(e.name).toLowerCase();
-    (glbGroup(key) ? (lazyFiles[glbGroup(key)] ||= {}) : ext === '.glb' ? deferred : assets)[key] = types[ext] ? `data:${types[ext]};base64,${fs.readFileSync(full).toString('base64')}` : fs.readFileSync(full, 'utf8');
+    (glbGroup(key) ? (lazyFiles[glbGroup(key)] ||= {}) : ext === '.glb' ? (deferred[deferredGroup(key)] ||= {}) : assets)[key] = types[ext] ? `data:${types[ext]};base64,${fs.readFileSync(full).toString('base64')}` : fs.readFileSync(full, 'utf8');
   }
 })(rel('assets'));
 
@@ -49,13 +56,16 @@ const page = fs.readFileSync(rel('src', 'page.html'), 'utf8')
   .replace('__HOUSE__', () => safe(JSON.stringify(house)))
   .replace('__ITEMS__', () => safe(JSON.stringify(items)))
   .replace('__ASSETS__', () => safe(JSON.stringify(assets)))
-  .replace('__BUNDLE__', () => js);
+  .replace('__BUNDLE__', () => 'window.__DEFERRED_FILES=' + JSON.stringify(Object.keys(deferred)) + ';' + js);
 
 fs.writeFileSync(rel('index.html'), page);
-fs.writeFileSync(rel('deferred-assets.js'), 'window.__DEFERRED=' + JSON.stringify(deferred) + ';');
+for (const old of fs.readdirSync(ROOT)) if (/^deferred-.*\.js$/.test(old)) fs.unlinkSync(rel(old)); // drop files of groups that no longer exist
+for (const [g, files] of Object.entries(deferred)) {
+  fs.writeFileSync(rel('deferred-' + g + '.js'), 'window.__DEFERRED_' + g + '=' + JSON.stringify(files) + ';');
+  console.log(`deferred-${g}.js: ${(fs.statSync(rel('deferred-' + g + '.js')).size / 1048576).toFixed(1)} MB, ${Object.keys(files).length} files`);
+}
 for (const [g, files] of Object.entries(lazyFiles)) {
   fs.writeFileSync(rel('lazy-' + g + '.js'), 'window.__LAZY_' + g + '=' + JSON.stringify(files) + ';');
   console.log(`lazy-${g}.js: ${(fs.statSync(rel('lazy-' + g + '.js')).size / 1048576).toFixed(1)} MB, ${Object.keys(files).length} files`);
 }
-console.log(`deferred-assets.js: ${(fs.statSync(rel('deferred-assets.js')).size / 1048576).toFixed(1)} MB, ${Object.keys(deferred).length} files`);
 console.log(`index.html: ${(page.length / 1048576).toFixed(1)} MB, ${items.length} items, ${Object.keys(assets).length} asset files`);

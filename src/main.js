@@ -53,13 +53,18 @@ async function main() {
   document.getElementById('loading')?.remove();
 
   // the glTF models (downloaded ones) live in a side file next to index.html: load it, then build their items
-  const loadSide = () => new Promise((done) => {
-    const s = document.createElement('script');
-    s.src = 'deferred-assets.js';
-    s.onload = async () => { addAssets(window.__DEFERRED); await app.loadDeferred(); done(); };
-    s.onerror = () => { console.warn('deferred-assets.js not found next to index.html: the downloaded models are missing'); done(); };
-    document.head.appendChild(s);
-  });
+  // (several side files, loaded in parallel: deferred-<group>.js, listed in the page by the build)
+  const loadSide = async () => {
+    const files = (window.__DEFERRED_FILES || []);
+    await Promise.all(files.map((name) => new Promise((done) => {
+      const s = document.createElement('script');
+      s.src = 'deferred-' + name + '.js';
+      s.onload = () => { addAssets(window['__DEFERRED_' + name]); done(); };
+      s.onerror = () => { console.warn('deferred-' + name + '.js not found next to index.html: some downloaded models are missing'); done(); };
+      document.head.appendChild(s);
+    })));
+    await app.loadDeferred();
+  };
 
   if (location.hash === '#selftest') { await loadSide(); (await import('./selftest.js')).selftest(app); return; }
 
