@@ -79,6 +79,7 @@ export class App extends EventTarget {
     items = items.filter(lazyAdd); // lazy items ('stairs', 'sofas'...) are not built at all: a panel check-box loads them (and their side file) on demand
     const later = (d) => /\.(glb|gltf)$/i.test(d.model || '') || d.type === 'armchair'; // these need the side file
     this.pending = items.filter(later);
+    this.pendingPlan = [...this.pending]; // the 2D plan shows these as plain rectangles until their models are built
     items = items.filter((d) => !later(d));
     const all = [...structure, ...items];
     const created = all.map((d) => this.createItem(d));

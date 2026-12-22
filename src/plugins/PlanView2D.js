@@ -98,16 +98,32 @@ export class PlanView2D extends Plugin {
     for (const lot of app.lots) poly(lot.points, '#eef6e8', '#5c8f45', 1.5);
     for (const r of app.rooms) {
       poly(r.data.points, app.floorOverride || r.data.floorColor, null);
-      if (!r.data.name) continue;
-      const b = r.bounds(), c = this.toScreen([(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2]);
-      const fs = Math.max(9, Math.min(15, S * 22));
-      text(r.data.name, [c[0], c[1] - fs], fs, '#1d2b36', true);
-      text(`${(r.area() / 10000).toFixed(2)} מ"ר`, c, fs * 0.85, '#33464f');
-      text(`${r.roomWidth.toFixed(0)} × ${r.roomDepth.toFixed(0)}`, [c[0], c[1] + fs], fs * 0.8, '#55666e', false, 'ltr');
     }
     for (const it of app.furniture) {
       if (it.data.opening) continue;
       if (!drawSymbol(ctx, it, (p) => this.toScreen(p), S)) poly(it.footprint(), 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
+    }
+    // items whose models are still loading (data only): a plain outline, replaced by the real symbol once built
+    let waiting = false;
+    for (const d of app.pendingPlan || []) {
+      if (d.opening || app.items.has(d.id)) continue;
+      waiting = true;
+      const { x = 0, y = 0, width = 0, depth = 0, angle = 0 } = d, c = Math.cos(angle), s = Math.sin(angle);
+      poly([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + (u * width / 2) * c - (v * depth / 2) * s, y + (u * width / 2) * s + (v * depth / 2) * c]), 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
+    }
+    if (waiting && !forPrint && !this.waitTimer) this.waitTimer = setTimeout(() => { this.waitTimer = null; if (this.isOpen) this.draw(); }, 700);
+    // room names, areas and sizes are drawn after the furniture, so they stay on top of it
+    for (const r of app.rooms) {
+      if (!r.data.name) continue;
+      const b = r.bounds(), c = this.toScreen([(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2]);
+      const fs = Math.max(9, Math.min(15, S * 22));
+      // "חדר 3.5×4.5 (א)" is shown as "חדר 1" (the letter becomes a number), then "3.5x4.5 (15.75 מ"ר)"
+      const m = /^חדר\s*[\d.]+\s*[×xX]\s*[\d.]+\s*\(([א-י])\)/.exec(r.data.name);
+      const title = m ? `חדר ${'אבגדהוזחטי'.indexOf(m[1]) + 1}` : r.data.name;
+      const mt = (cm) => +(cm / 100).toFixed(2), [d0, d1] = [r.roomWidth, r.roomDepth].sort((p, q) => p - q);
+      text(title, [c[0], c[1] - fs * 1.1], fs, '#1d2b36', true);
+      text(`${mt(d0)}x${mt(d1)}`, c, fs * 0.85, '#33464f', false, 'ltr');
+      text(`${(r.area() / 10000).toFixed(2)} מ"ר`, [c[0], c[1] + fs * 1.1], fs * 0.85, '#33464f');
     }
     for (const w of app.walls) poly(w.footprint(), '#3c3f42', null);
     for (const w of app.walls) this.drawOpenings(ctx, w);
