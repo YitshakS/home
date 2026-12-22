@@ -5,7 +5,7 @@
   "name": "Double window",
   "model": "models/7/model.obj",
   "x": 1995.4999,
-  "y": 775.5,
+  "y": 757.5,
   "elevation": 120,
   "width": 60,
   "depth": 34.00075,
@@ -8973,26 +8973,11 @@
   "name": "שירותים - קיר מערבי",
   "model": "models/12/_____________-____.obj",
   "x": 1885,
-  "y": 785.5,
+  "y": 755,
   "elevation": 0,
   "width": 10,
-  "depth": 151,
+  "depth": 90,
   "height": 216.5,
-  "angle": 0,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים"
- },
- {
-  "id": "472816c0-dd93-4ed8-b0ca-b2e3ee189eb4",
-  "type": "model",
-  "name": "שירותים - קיר דרומי",
-  "model": "models/12/_____________-____.obj",
-  "x": 1935,
-  "y": 845,
-  "elevation": 0,
-  "width": 110,
-  "depth": 8,
-  "height": 180,
   "angle": 0,
   "color": "#ece9e2",
   "group": "שירותי אורחים"
@@ -9000,14 +8985,14 @@
  {
   "id": "b8e4dad1-c74f-495d-9b54-ca4b27fba553",
   "type": "model",
-  "name": "שירותים - קיר דרומי (מסגרת המיכל)",
+  "name": "שירותים - קיר מסגרת המיכל",
   "model": "models/12/_____________-____.obj",
-  "x": 1935,
-  "y": 855,
+  "x": 1978,
+  "y": 757.5,
   "elevation": 0,
-  "width": 110,
-  "depth": 12,
-  "height": 163.18,
+  "width": 20,
+  "depth": 60,
+  "height": 120,
   "angle": 0,
   "color": "#ece9e2",
   "group": "שירותי אורחים"
@@ -9048,12 +9033,12 @@
   "name": "אסלה תלויה",
   "model": "models/3001/sensia-wall-hung-toilet.glb",
   "x": 1940,
-  "y": 813,
+  "y": 757.5,
   "elevation": 4,
   "width": 37,
   "depth": 56,
   "height": 40,
-  "angle": 0,
+  "angle": -1.5707963267948966,
   "group": "שירותי אורחים",
   "lid": {
    "pivot": [
@@ -9069,7 +9054,7 @@
   "type": "light",
   "name": "מנורה - שירותי אורחים",
   "x": 1940,
-  "y": 770,
+  "y": 757.5,
   "elevation": 211.5,
   "width": 18,
   "depth": 30,
@@ -9085,13 +9070,13 @@
   "type": "model",
   "name": "פח אשפה",
   "model": "models/3002/trash-can.glb",
-  "x": 1972,
-  "y": 828,
+  "x": 1945,
+  "y": 725.5,
   "elevation": 0,
   "width": 21,
   "depth": 25,
   "height": 30,
-  "angle": 3.141592653589793,
+  "angle": 1.5707963267948966,
   "group": "שירותי אורחים"
  },
  {
@@ -9099,8 +9084,8 @@
   "type": "model",
   "name": "נייר טואלט",
   "model": "models/3003/toilet-paper-holder.glb",
-  "x": 1985.25,
-  "y": 782,
+  "x": 1963.25,
+  "y": 726.5,
   "elevation": 68,
   "width": 9.5,
   "depth": 10.7,
@@ -9696,10 +9681,10 @@
   "type": "person",
   "name": "אדם (בדיקת מרווחים)",
   "model": "models/3006/cool_man.glb",
-  "x": 1940,
-  "y": 817,
+  "x": 1944,
+  "y": 757.5,
   "elevation": 0,
-  "angle": -3.141592653589793,
+  "angle": 1.5707963267948966,
   "height": 175,
   "sitLift": -4,
   "stand": {
@@ -9889,7 +9874,7 @@
   "type": "model",
   "name": "אסלה תלויה",
   "model": "models/3001/sensia-wall-hung-toilet.glb",
-  "x": 1948,
+  "x": 1942,
   "y": 1358.5,
   "elevation": 4,
   "width": 37,
@@ -9952,5 +9937,187 @@
   "swing": 1,
   "planSwing": 60,
   "id": "8d16fd3e-baf2-4e8d-95b3-92cb430db1b4"
+ },
+ {
+  "id": "623204f4-d751-4bd7-8c49-c089fb810c6b",
+  "type": "model",
+  "name": "שירותים - קיר מסגרת המיכל",
+  "model": "models/12/_____________-____.obj",
+  "x": 1980,
+  "y": 1358.5,
+  "elevation": 0,
+  "width": 20,
+  "depth": 60,
+  "height": 120,
+  "angle": 0,
+  "color": "#ece9e2"
+ },
+ {
+  "id": "289e9bdd-697e-4a85-829a-b1efe7a60437",
+  "type": "model",
+  "name": "אסלה תלויה",
+  "model": "models/3001/sensia-wall-hung-toilet.glb",
+  "x": 1942,
+  "y": 858,
+  "elevation": 4,
+  "width": 37,
+  "depth": 56,
+  "height": 40,
+  "angle": -3.141592653589793,
+  "lid": {
+   "pivot": [
+    0,
+    -3.821,
+    1.96
+   ],
+   "angle": 100
+  }
+ },
+ {
+  "id": "9620dee6-bc6e-4d8f-9dcf-601cc20edf2b",
+  "type": "model",
+  "name": "שירותים - קיר מסגרת המיכל",
+  "model": "models/12/_____________-____.obj",
+  "x": 1942,
+  "y": 820,
+  "elevation": 0,
+  "width": 60,
+  "depth": 20,
+  "height": 120,
+  "angle": 0,
+  "color": "#ece9e2"
+ },
+ {
+  "id": "8af89865-2f44-4a21-9446-b5a0c37ffdb9",
+  "type": "model",
+  "name": "שירותים - קיר דרומי (המשך קיר גרם המדרגות)",
+  "model": "models/12/_____________-____.obj",
+  "x": 1935,
+  "y": 805,
+  "elevation": 0,
+  "width": 110,
+  "depth": 10,
+  "height": 216.5,
+  "angle": 0,
+  "color": "#ece9e2",
+  "group": "שירותי אורחים"
+ },
+ {
+  "id": "bb4840b8-73d1-4bc9-9659-e11cf8e59c76",
+  "type": "model",
+  "name": "Double window",
+  "model": "models/7/model.obj",
+  "x": 1995.4999,
+  "y": 865,
+  "elevation": 120,
+  "width": 60,
+  "depth": 34.00075,
+  "height": 60,
+  "angle": 1.5707964,
+  "opening": {
+   "wallThickness": 0.7352941,
+   "wallDistance": 0,
+   "bothSides": true
+  }
+ },
+ {
+  "id": "e30fd227-352a-4d96-9d71-38483d2aa5f4",
+  "type": "model",
+  "name": "דלת שירותי הורים",
+  "model": "models/3004/interior-door.glb",
+  "x": 1935,
+  "y": 930,
+  "elevation": 0,
+  "width": 80,
+  "depth": 10,
+  "height": 207,
+  "angle": 3.141592653589793,
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": 90,
+   "axis": "y"
+  },
+  "mirrored": true,
+  "frame": {
+   "passage": 60,
+   "jambEdge": 0.452
+  }
+ },
+ {
+  "id": "4d27d36f-9b33-4dec-ad6d-d81b5e03a46f",
+  "type": "model",
+  "name": "שירותי הורים - קיר דרומי (מערב)",
+  "model": "models/12/_____________-____.obj",
+  "x": 1887.5,
+  "y": 930,
+  "elevation": 0,
+  "width": 15,
+  "depth": 20,
+  "height": 250,
+  "angle": 0,
+  "color": "#ece9e2"
+ },
+ {
+  "id": "b8d88862-cb48-47ce-af8c-f8fa8e2be036",
+  "type": "model",
+  "name": "שירותי הורים - קיר דרומי (מזרח)",
+  "model": "models/12/_____________-____.obj",
+  "x": 1982.5,
+  "y": 930,
+  "elevation": 0,
+  "width": 15,
+  "depth": 20,
+  "height": 250,
+  "angle": 0,
+  "color": "#ece9e2"
+ },
+ {
+  "id": "d3842263-7109-49cd-b468-7abb910c3f38",
+  "type": "model",
+  "name": "שירותי הורים - משקוף",
+  "model": "models/12/_____________-____.obj",
+  "x": 1935,
+  "y": 930,
+  "elevation": 207,
+  "width": 80,
+  "depth": 20,
+  "height": 43,
+  "angle": 0,
+  "color": "#ece9e2"
+ },
+ {
+  "id": "92291272-209d-4fb2-8b84-891a528119c3",
+  "type": "model",
+  "name": "מקלחון 90x90 - שירותי הורים",
+  "model": "models/3044/shower-cabin.glb",
+  "x": 1852,
+  "y": 855,
+  "elevation": 0,
+  "width": 90,
+  "depth": 90,
+  "height": 168,
+  "angle": -1.5707963267948966,
+  "hinges": [
+   {
+    "names": [
+     "slide_glass",
+     "slide_handle"
+    ],
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slide": [
+     40.6,
+     0,
+     0
+    ]
+   }
+  ]
  }
 ]

@@ -99,14 +99,16 @@ export class PlanView2D extends Plugin {
     for (const r of app.rooms) {
       poly(r.data.points, app.floorOverride || r.data.floorColor, null);
     }
+    // not drawn on the plan: people (clearance test), ceiling lights, bins and toilet-paper holders
+    const noPlan = (d) => d.type === 'person' || d.type === 'light' || d.name === 'פח אשפה' || d.name === 'נייר טואלט';
     for (const it of app.furniture) {
-      if (it.data.opening) continue;
+      if (it.data.opening || noPlan(it.data)) continue;
       if (!drawSymbol(ctx, it, (p) => this.toScreen(p), S)) poly(it.footprint(), 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
     }
     // items whose models are still loading (data only): a plain outline, replaced by the real symbol once built
     let waiting = false;
     for (const d of app.pendingPlan || []) {
-      if (d.opening || app.items.has(d.id)) continue;
+      if (d.opening || noPlan(d) || app.items.has(d.id)) continue;
       waiting = true;
       const { x = 0, y = 0, width = 0, depth = 0, angle = 0 } = d, c = Math.cos(angle), s = Math.sin(angle);
       poly([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + (u * width / 2) * c - (v * depth / 2) * s, y + (u * width / 2) * s + (v * depth / 2) * c]), 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);

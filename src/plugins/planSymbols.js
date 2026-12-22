@@ -39,7 +39,8 @@ export function drawSymbol(ctx, it, toScreen, scale) {
   if (rule[1] === null) return true;
   const [sx, sy] = toScreen([d.x, d.y]);
   ctx.save();
-  ctx.translate(sx, sy); ctx.rotate(d.angle || 0); ctx.scale(scale, scale);
+  // this toilet model has its cistern / back at +y (the symbol convention is -y), so its symbol is turned half a circle
+  ctx.translate(sx, sy); ctx.rotate((d.angle || 0) + (/sensia-wall-hung-toilet/.test(d.model || '') ? Math.PI : 0)); ctx.scale(scale, scale);
   ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.fillStyle = FILL;
   const line = (px) => { ctx.lineWidth = px / scale; };
   line(1);
