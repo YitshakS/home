@@ -93,10 +93,10 @@ export class App extends EventTarget {
   // build the items that wait for the side file, one by one so the page stays responsive; walls are rebuilt afterwards (door and window openings)
   async loadDeferred() {
     const list = (this.pending || []).splice(0);
-    for (const d of list) {
+    // all at once: the models load (fetch, decode) in parallel, and each distinct model is read only once (cached)
+    await Promise.all(list.map(async (d) => {
       try { await this.createItem(d).rebuild(); } catch (e) { console.error('could not build', d.name, e); } // one broken item must not stop the others
-      await new Promise((r) => setTimeout(r, 0));
-    }
+    }));
     for (const it of [...this.items.values()]) if (it.constructor.type === 'wall') await it.rebuild();
     this.invalidateMerge(300);
   }
