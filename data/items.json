@@ -10357,5 +10357,185 @@
   "angle": 0,
   "color": "#ece9e2",
   "mirrored": true
+ },
+ {
+  "type": "model",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
+  "x": 1320,
+  "y": 1507,
+  "elevation": 0,
+  "width": 80,
+  "depth": 10,
+  "height": 207,
+  "angle": 0,
+  "group": "חדר ג - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": -90,
+   "axis": "y"
+  },
+  "mirrored": true,
+  "frame": {
+   "passage": 70,
+   "jambEdge": 0.452
+  },
+  "opening": {
+   "wallThickness": 1,
+   "wallDistance": 0,
+   "bothSides": true
+  },
+  "hinge": -1,
+  "swing": 1,
+  "planSwing": 60,
+  "id": "2ebee67b-0c0b-4fb8-9689-d402316ba5a3"
+ },
+ {
+  "type": "model",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
+  "x": 1000,
+  "y": 1507,
+  "elevation": 0,
+  "width": 80,
+  "depth": 10,
+  "height": 207,
+  "angle": 0,
+  "group": "חדר ד - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": 90,
+   "axis": "y"
+  },
+  "mirrored": false,
+  "frame": {
+   "passage": 70,
+   "jambEdge": 0.452
+  },
+  "opening": {
+   "wallThickness": 1,
+   "wallDistance": 0,
+   "bothSides": true
+  },
+  "hinge": 1,
+  "swing": 1,
+  "planSwing": 60,
+  "id": "bc231921-b52e-4fa3-9eaa-0012289dde25"
+ },
+ {
+  "type": "model",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
+  "x": 1530,
+  "y": 1000,
+  "elevation": 0,
+  "width": 80,
+  "depth": 10,
+  "height": 207,
+  "angle": 1.5707963267948966,
+  "group": "חדר א - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": 90,
+   "axis": "y"
+  },
+  "mirrored": true,
+  "frame": {
+   "passage": 70,
+   "jambEdge": 0.452
+  },
+  "opening": {
+   "wallThickness": 1,
+   "wallDistance": 0,
+   "bothSides": true
+  },
+  "hinge": -1,
+  "swing": -1,
+  "planSwing": 60,
+  "id": "a2d6ceda-bce4-4ac3-b039-5f7da9465db4"
+ },
+ {
+  "type": "model",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
+  "x": 630,
+  "y": 1507,
+  "elevation": 0,
+  "width": 80,
+  "depth": 10,
+  "height": 207,
+  "angle": 0,
+  "group": "חדר ה - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": 90,
+   "axis": "y"
+  },
+  "mirrored": false,
+  "frame": {
+   "passage": 70,
+   "jambEdge": 0.452
+  },
+  "opening": {
+   "wallThickness": 1,
+   "wallDistance": 0,
+   "bothSides": true
+  },
+  "hinge": 1,
+  "swing": 1,
+  "planSwing": 60,
+  "id": "35f1384b-48b8-46e0-87d2-6896dc79184a"
+ },
+ {
+  "type": "model",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
+  "x": 730,
+  "y": 1300,
+  "elevation": 0,
+  "width": 80,
+  "depth": 10,
+  "height": 207,
+  "angle": 0,
+  "group": "חדר ו - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": -90,
+   "axis": "y"
+  },
+  "mirrored": false,
+  "frame": {
+   "passage": 70,
+   "jambEdge": 0.452
+  },
+  "opening": {
+   "wallThickness": 1,
+   "wallDistance": 0,
+   "bothSides": true
+  },
+  "hinge": 1,
+  "swing": -1,
+  "planSwing": 60,
+  "id": "42f351e6-5057-4850-8eba-bcb324f9a743"
  }
 ]
