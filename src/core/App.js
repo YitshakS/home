@@ -372,6 +372,7 @@ export class App extends EventTarget {
   start() {
     const loop = () => {
       requestAnimationFrame(loop);
+      if (this.plugin('plan')?.isOpen) return; // the 2D plan covers the whole window: do not draw the (heavy) 3D scene behind it
       this.renderFrame();
     };
     loop();
