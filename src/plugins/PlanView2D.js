@@ -150,7 +150,7 @@ export class PlanView2D extends Plugin {
         ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
         ctx.beginPath(); ctx.moveTo(hx + r * Math.cos(k.swing.from), hy + r * Math.sin(k.swing.from)); ctx.arc(hx, hy, r, k.swing.from, k.swing.to, !!k.swing.ccw); ctx.stroke();
         ctx.setLineDash(k.dash ? [4, 3] : []); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + r * Math.cos(k.swing.to), hy + r * Math.sin(k.swing.to)); ctx.stroke(); ctx.restore();
-      } else if (k.line) {
+      } else if (k.line && !k.over) {
         const [a0, b0] = this.toScreen(k.line[0]), [a1, b1] = this.toScreen(k.line[1]);
         ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = k.thick ? k.thick * S : 4; ctx.lineCap = k.thick ? 'butt' : 'round'; if (k.dash) ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.moveTo(a0, b0); ctx.lineTo(a1, b1); ctx.stroke(); ctx.restore();
         if (k.label) text(k.label, [(a0 + a1) / 2 + (k.dx || 0), (b0 + b1) / 2 + (k.dy ?? 12)], fs, col, true);
@@ -174,6 +174,16 @@ export class PlanView2D extends Plugin {
       text(o.name, [c[0], c[1] - fs * 1.1], fs, '#8a4f12', true);
       text(`${(Math.max(...xs) - Math.min(...xs)).toFixed(0)}x${(Math.max(...ys) - Math.min(...ys)).toFixed(0)}`, c, fs * 0.85, '#8a4f12', false, 'ltr');
       text(`${((Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)) / 10000).toFixed(2)} מ"ר`, [c[0], c[1] + fs * 1.1], fs * 0.85, '#8a4f12');
+    }
+
+    // sketch lines with "over" recolour that part of the option outline: the same dashes, in the line's colour
+    for (const k of app.house.sketch || []) {
+      if (!k.over || !k.line) continue;
+      const [a0, b0] = this.toScreen(k.line[0]), [a1, b1] = this.toScreen(k.line[1]);
+      ctx.save(); ctx.beginPath(); ctx.rect(Math.min(a0, a1), Math.min(b0, b1) - 3, Math.abs(a1 - a0) || 6, Math.abs(b1 - b0) + 6); ctx.clip();
+      ctx.setLineDash([10, 7]);
+      for (const o of app.house.options || []) poly(o.points, null, k.color, 2);
+      ctx.restore();
     }
 
     // items with data.planColor are drawn as a filled footprint in the plan only (3D keeps the item's own color)
