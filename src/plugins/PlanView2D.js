@@ -119,12 +119,12 @@ export class PlanView2D extends Plugin {
       if (!r.data.name) continue;
       const b = r.bounds(), c = this.toScreen([(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2]);
       const fs = Math.max(9, Math.min(15, S * 22));
-      // "חדר 3.5×4.5 (א)" is shown as "חדר 1" (the letter becomes a number), then "3.5x4.5 (15.75 מ"ר)"
+      // "חדר 3.5×4.5 (א)" is shown as "חדר 1" (the letter becomes a number), then its size (east-west x north-south) and area
       const m = /^חדר\s*[\d.]+\s*[×xX]\s*[\d.]+\s*\(([א-י])\)/.exec(r.data.name);
       const title = m ? `חדר ${'אבגדהוזחטי'.indexOf(m[1]) + 1}` : r.data.name;
-      const mt = (cm) => +(cm / 100).toFixed(2), [d0, d1] = [r.roomWidth, r.roomDepth].sort((p, q) => p - q);
+      const cm = (v) => Math.round(v), [d0, d1] = [r.roomWidth, r.roomDepth]; // east-west x north-south
       text(title, [c[0], c[1] - fs * 1.1], fs, '#1d2b36', true);
-      text(`${mt(d0)}x${mt(d1)}`, c, fs * 0.85, '#33464f', false, 'ltr');
+      text(`${cm(d0)}x${cm(d1)}`, c, fs * 0.85, '#33464f', false, 'ltr');
       text(`${(r.area() / 10000).toFixed(2)} מ"ר`, [c[0], c[1] + fs * 1.1], fs * 0.85, '#33464f');
     }
     for (const w of app.walls) poly(w.footprint(), '#3c3f42', '#3c3f42', 1); // the thin outline closes the hairline gaps where two walls meet
@@ -171,8 +171,9 @@ export class PlanView2D extends Plugin {
       const xs = o.points.map((q) => q[0]), ys = o.points.map((q) => q[1]);
       const c = this.toScreen([(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]);
       const fs = Math.max(9, Math.min(14, S * 20));
-      text(o.name, [c[0], c[1] - fs * 0.6], fs, '#8a4f12', true);
-      text(`${(Math.max(...xs) - Math.min(...xs)).toFixed(0)} × ${(Math.max(...ys) - Math.min(...ys)).toFixed(0)}`, [c[0], c[1] + fs * 0.8], fs * 0.85, '#8a4f12', false, 'ltr');
+      text(o.name, [c[0], c[1] - fs * 1.1], fs, '#8a4f12', true);
+      text(`${(Math.max(...xs) - Math.min(...xs)).toFixed(0)}x${(Math.max(...ys) - Math.min(...ys)).toFixed(0)}`, c, fs * 0.85, '#8a4f12', false, 'ltr');
+      text(`${((Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)) / 10000).toFixed(2)} מ"ר`, [c[0], c[1] + fs * 1.1], fs * 0.85, '#8a4f12');
     }
 
     // items with data.planColor are drawn as a filled footprint in the plan only (3D keeps the item's own color)
