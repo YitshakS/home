@@ -127,7 +127,7 @@ export class PlanView2D extends Plugin {
       text(`${mt(d0)}x${mt(d1)}`, c, fs * 0.85, '#33464f', false, 'ltr');
       text(`${(r.area() / 10000).toFixed(2)} מ"ר`, [c[0], c[1] + fs * 1.1], fs * 0.85, '#33464f');
     }
-    for (const w of app.walls) poly(w.footprint(), '#3c3f42', null);
+    for (const w of app.walls) poly(w.footprint(), '#3c3f42', '#3c3f42', 1); // the thin outline closes the hairline gaps where two walls meet
     for (const w of app.walls) this.drawOpenings(ctx, w);
     // sketch (data.house.sketch = [{rect:[x0,y0,x1,y1], label, color} | {line:[[x,y],[x,y]], label, color}]): a proposal drawn over the plan, not built
     for (const k of app.house.sketch || []) {

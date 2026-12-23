@@ -10119,5 +10119,243 @@
     ]
    }
   ]
+ },
+ {
+  "type": "model",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
+  "x": 448,
+  "y": 1300,
+  "elevation": 0,
+  "width": 80,
+  "depth": 10,
+  "height": 207,
+  "angle": 0,
+  "group": "חדר שירותים - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": 90,
+   "axis": "y"
+  },
+  "mirrored": true,
+  "frame": {
+   "passage": 70,
+   "jambEdge": 0.452
+  },
+  "opening": {
+   "wallThickness": 1,
+   "wallDistance": 0,
+   "bothSides": true
+  },
+  "hinge": -1,
+  "swing": -1,
+  "planSwing": 60,
+  "id": "2e38ddb0-9bbb-4ed7-99c4-1952d7437771"
+ },
+ {
+  "type": "model",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
+  "x": 568,
+  "y": 1410,
+  "elevation": 0,
+  "width": 80,
+  "depth": 10,
+  "height": 207,
+  "angle": -1.5707964,
+  "group": "חדר שירותים - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": -90,
+   "axis": "y"
+  },
+  "mirrored": true,
+  "frame": {
+   "passage": 70,
+   "jambEdge": 0.452
+  },
+  "opening": {
+   "wallThickness": 1,
+   "wallDistance": 0,
+   "bothSides": true
+  },
+  "hinge": -1,
+  "swing": 1,
+  "planSwing": 60,
+  "id": "b884f5d2-c333-4b71-822b-4ecdf6980d0c"
+ },
+ {
+  "type": "model",
+  "name": "דלת פנימית",
+  "model": "models/3004/interior-door.glb",
+  "x": 458,
+  "y": 1507,
+  "elevation": 0,
+  "width": 80,
+  "depth": 10,
+  "height": 207,
+  "angle": 0,
+  "group": "חדר שירותים - דלת",
+  "lid": {
+   "pivot": [
+    0.4619,
+    0,
+    -1.052
+   ],
+   "angle": -90,
+   "axis": "y"
+  },
+  "mirrored": true,
+  "frame": {
+   "passage": 70,
+   "jambEdge": 0.452
+  },
+  "opening": {
+   "wallThickness": 1,
+   "wallDistance": 0,
+   "bothSides": true
+  },
+  "hinge": -1,
+  "swing": 1,
+  "planSwing": 60,
+  "id": "6f914a0c-cf0f-45d8-94e8-47213f2c8595"
+ },
+ {
+  "id": "0072cf01-cf89-44c1-be0c-ebe98bfabe84",
+  "type": "model",
+  "name": "Double window",
+  "model": "models/7/model.obj",
+  "x": 320,
+  "y": 1358.5,
+  "elevation": 120,
+  "width": 80,
+  "depth": 34.00075,
+  "height": 60,
+  "angle": -1.5707964,
+  "opening": {
+   "wallThickness": 0.5882,
+   "wallDistance": 0.2059,
+   "bothSides": true
+  },
+  "group": "חדר שירותים - חלון",
+  "mirrored": true
+ },
+ {
+  "id": "afddd770-36e3-49d4-afcd-7f89682ccb5f",
+  "type": "model",
+  "name": "מקלחון 90x90",
+  "model": "models/3044/shower-cabin.glb",
+  "x": 375,
+  "y": 1452,
+  "elevation": 0,
+  "width": 90,
+  "depth": 90,
+  "height": 200,
+  "angle": -1.5707963267948966,
+  "hinges": [
+   {
+    "names": [
+     "slide_glass",
+     "slide_handle"
+    ],
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "slide": [
+     -40.6,
+     0,
+     0
+    ]
+   }
+  ],
+  "mirrored": true
+ },
+ {
+  "id": "e5a3cc7e-e0c9-488b-9cbc-327175db2296",
+  "type": "model",
+  "name": "מכונת כביסה",
+  "model": "models/3045/drum-washing-machine.glb",
+  "x": 518,
+  "y": 1340,
+  "elevation": 0,
+  "width": 60,
+  "depth": 60,
+  "height": 85,
+  "angle": 1.5707963267948966,
+  "hinges": [
+   {
+    "names": [
+     "Object_5",
+     "Object_7"
+    ],
+    "pivot": [
+     -0.26,
+     0,
+     0.28
+    ],
+    "axis": "y",
+    "angle": 100
+   }
+  ],
+  "mirrored": true
+ },
+ {
+  "id": "e7b31bb7-d104-4e04-a3c1-1a6db704be18",
+  "type": "model",
+  "name": "אסלה תלויה",
+  "model": "models/3001/sensia-wall-hung-toilet.glb",
+  "x": 378,
+  "y": 1358.5,
+  "elevation": 4,
+  "width": 37,
+  "depth": 56,
+  "height": 40,
+  "angle": 1.5707963267948966,
+  "lid": {
+   "pivot": [
+    0,
+    -3.821,
+    1.96
+   ],
+   "angle": 100
+  },
+  "mirrored": true
+ },
+ {
+  "id": "35e3f8f2-a711-45a9-8fe5-6d92ffbf8a5d",
+  "type": "vanity",
+  "name": "ארון נטילה עם כיור",
+  "x": 528,
+  "y": 1474.5,
+  "elevation": 0,
+  "angle": 3.141592653589793,
+  "width": 55.6,
+  "depth": 47,
+  "height": 197
+ },
+ {
+  "id": "e1d44b4d-b085-4d53-8c25-0de4e4f0ea2b",
+  "type": "model",
+  "name": "שירותים - קיר מסגרת המיכל",
+  "model": "models/12/_____________-____.obj",
+  "x": 340,
+  "y": 1358.5,
+  "elevation": 0,
+  "width": 20,
+  "depth": 60,
+  "height": 120,
+  "angle": 0,
+  "color": "#ece9e2",
+  "mirrored": true
  }
 ]
