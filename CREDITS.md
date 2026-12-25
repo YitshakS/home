@@ -59,6 +59,7 @@
 - "Air condition Daikin" by maxsbond.work, CC BY 4.0 — https://sketchfab.com/3d-models/air-condition-daikin-26b0f7c8472741f4b85b889cf3b1d870 (מזגן חדר א', assets/models/3033)
 - "Old Bed" by donnichols, CC BY 4.0 — https://sketchfab.com/3d-models/old-bed-210be84bcb5449f5a9f66a923c8ae307 (assets/models/3041)
 - "Simple Bunk Bed 3D Model" by sparshgupta, CC BY 4.0 — https://sketchfab.com/3d-models/simple-bunk-bed-3d-model-2cabd354ef2e4293ae817b01a8fdbf10 (מיטת הקומותיים הלבנה בחדר ב', assets/models/3031)
+- "מיטה תחתונה" ו"מיטה עליונה" (assets/models/3050): שני חלקים שנחתכו מ-"Simple Bunk Bed 3D Model" של sparshgupta, CC BY 4.0, בלי הסולם (שינוי מהמקור).
 - "Simple Bunk Bed" by Blender3D, CC BY 4.0 — https://sketchfab.com/3d-models/simple-bunk-bed-9fb7c54715dd41b98b3dc67b367cf81d (מיטת הקומותיים מעץ בחדר ב', assets/models/3030; חומרים הומרו ל-metallic-roughness, המקור נשאר בתיקיית העבודה)
 
 ## ספות (Sketchfab, CC BY 4.0)
