@@ -1,7 +1,7 @@
 // Entry point: which object classes exist and which features are switched on.
 // Add or remove a line here to add or remove a class / feature.
 import { App } from './core/App.js';
-import { setAssets, addAssets } from './core/assets.js';
+import { setAssets, addAssets, loadScript } from './core/assets.js';
 
 import './structure/Wall.js';
 import './structure/Room.js';
@@ -52,17 +52,14 @@ async function main() {
   await app.load(json('house-data'), json('items-data'));
   document.getElementById('loading')?.remove();
 
-  // the glTF models (downloaded ones) live in a side file next to index.html: load it, then build their items
-  // (several side files, loaded in parallel: deferred-<group>.js, listed in the page by the build)
+  // the glTF models (downloaded ones) live in side files, bundles/deferred-<group>.js (listed in the page by the build):
+  // load them in parallel, then build their items
   const loadSide = async () => {
     const files = (window.__DEFERRED_FILES || []);
-    await Promise.all(files.map((name) => new Promise((done) => {
-      const s = document.createElement('script');
-      s.src = 'deferred-' + name + '.js';
-      s.onload = () => { addAssets(window['__DEFERRED_' + name]); done(); };
-      s.onerror = () => { console.warn('deferred-' + name + '.js not found next to index.html: some downloaded models are missing'); done(); };
-      document.head.appendChild(s);
-    })));
+    await Promise.all(files.map(async (name) => {
+      if (await loadScript('bundles/deferred-' + name + '.js')) addAssets(window['__DEFERRED_' + name]);
+      else console.warn('bundles/deferred-' + name + '.js not found: some downloaded models are missing');
+    }));
     await app.loadDeferred();
   };
 

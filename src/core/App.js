@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { registry } from './registry.js';
-import { assetURL, addAssets } from './assets.js';
+import { assetURL, addAssets, loadScript } from './assets.js';
 
 // Owns the renderer, the scene and the list of items. It only knows the Item and Plugin
 // interfaces; every concrete kind of object and every feature is registered from outside.
@@ -101,20 +101,14 @@ export class App extends EventTarget {
     this.invalidateMerge(300);
   }
 
-  // build or remove the items of one lazy group; the side file lazy-<group>.js (its glTF models) is loaded the first time
+  // build or remove the items of one lazy group; the side file bundles/lazy-<group>.js (its glTF models) is loaded the first time
   async setLazy(group, on) {
     const list = this.lazyData?.[group] || [];
     const token = (this.lazyToken ||= {})[group] = {}; // a newer call (e.g. the check-box switched back) makes an older, still loading call stop
     const cache = (this.lazyCache ||= {})[group] ||= new Map(); // switched off: the built items are kept here (out of the scene and the item list), so switching on again is instant
     const remove = () => { for (const d of list) { const it = this.items.get(d.id); if (it) { this.world.remove(it.object); this.items.delete(it.id); cache.set(it.id, it); if (this.selected === it) this.select(null); } } };
     if (on) {
-      if (!window['__LAZY_' + group]) await new Promise((done) => {
-        const s = document.createElement('script');
-        s.src = 'lazy-' + group + '.js';
-        s.onload = done;
-        s.onerror = () => { console.warn('lazy-' + group + '.js not found next to index.html'); done(); };
-        document.head.appendChild(s);
-      });
+      if (!window['__LAZY_' + group] && !(await loadScript('bundles/lazy-' + group + '.js'))) console.warn('bundles/lazy-' + group + '.js not found');
       if (window['__LAZY_' + group]) addAssets(window['__LAZY_' + group]);
       if (this.lazyToken[group] !== token) return; // cancelled while the file was loading
       this.lazyOn.add(group);
@@ -266,21 +260,23 @@ export class App extends EventTarget {
   // the main lot and any further lots (house.extraLots: [{name, points}])
   get lots() { return [this.house.lot, ...(this.house.extraLots || [])]; }
 
+  // the rectangle around all the walls (plan coordinates, cm)
+  wallBounds() {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const w of this.house.walls) for (const [x, y] of [w.start, w.end]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    return { x0, x1, y0, y1 };
+  }
+
   // half the span of the walls (cm) plus a margin: how far from the centre the sun's shadows must reach
   houseHalfSpan() {
     if (!this.house) return 1400;
-    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-    for (const w of this.house.walls) for (const [x, y] of [w.start, w.end]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const { x0, x1, y0, y1 } = this.wallBounds();
     return Math.max(1400, Math.max(x1 - x0, y1 - y0) / 2 + 300);
   }
 
   houseCenter() {
     if (!this.house) return new THREE.Vector3();
-    const ws = this.house.walls;
-    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-    for (const w of ws) for (const [x, y] of [w.start, w.end]) {
-      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
-    }
+    const { x0, x1, y0, y1 } = this.wallBounds();
     return new THREE.Vector3((x0 + x1) / 2, 0, (y0 + y1) / 2);
   }
 
@@ -350,7 +346,6 @@ export class App extends EventTarget {
     for (const o of used) o.layers.set(1);
     this.merged = { root, used };
     this.scene.add(root);
-   
   }
 
   dropMerge() {
@@ -359,7 +354,6 @@ export class App extends EventTarget {
     this.scene.remove(this.merged.root);
     this.merged.root.traverse((o) => o.isMesh && o.geometry.dispose());
     this.merged = null;
-   
   }
 
   invalidateMerge(ms = 2000) {
@@ -367,7 +361,6 @@ export class App extends EventTarget {
     clearTimeout(this.mergeTimer);
     this.mergeTimer = setTimeout(() => this.mergeStatic(), ms);
   }
-
 
   start() {
     const loop = () => {

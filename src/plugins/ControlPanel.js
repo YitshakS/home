@@ -20,11 +20,13 @@ export class ControlPanel extends Plugin {
     const walk = app.plugin('walk');
     // the walking entry is second in the list; it starts in the middle of the living room
     const entries = orbit ? Object.entries(orbit.views()) : [];
+    const walkLabel = 'הליכה בבית (Esc ליציאה)';
+    const addWalk = () => walk && views.add({ [walkLabel]: () => walk.enter({ x: 1090, z: 575, yaw: -Math.PI / 2 }) }, walkLabel);
     entries.forEach(([k, v], i) => {
       views.add({ [v.label]: () => orbit.view(k) }, v.label);
-      if (i === 0 && walk) views.add({ 'הליכה בבית (Esc ליציאה)': () => walk.enter({ x: 1090, z: 575, yaw: -Math.PI / 2 }) }, 'הליכה בבית (Esc ליציאה)');
+      if (i === 0) addWalk();
     });
-    if (!entries.length && walk) views.add({ 'הליכה בבית (Esc ליציאה)': () => walk.enter({ x: 1090, z: 575, yaw: -Math.PI / 2 }) }, 'הליכה בבית (Esc ליציאה)');
+    if (!entries.length) addWalk();
 
     const layers = { רהיטים: true, אנשים: true, קירות: true, חדרים: true, צללים: true, 'קווי מגרש': true, שלד: false };
     const lf = this.folder('שכבות');
@@ -43,10 +45,12 @@ export class ControlPanel extends Plugin {
     // optional parts that are not built (and whose files are not read) until the box is ticked
     const af = this.folder('אלטרנטיבות');
     af.domElement.classList.add('two-col');
-    const extra = { 'ספות': false, 'מיטות': false, 'דלתות': false, 'מדרגות ושירותים': false };
-    for (const [label, group] of [['ספות', 'sofas'], ['מיטות', 'beds'], ['דלתות', 'doors'], ['מדרגות ושירותים', 'stairs']]) {
+    const extras = [['ספות', 'sofas'], ['מיטות', 'beds'], ['דלתות', 'doors'], ['מדרגות ושירותים', 'stairs'], ['שולחנות מחשב', 'desks']];
+    const extra = Object.fromEntries(extras.map(([label]) => [label, false]));
+    for (const [label, group] of extras) {
       const ctrl = af.add(extra, label).onChange((v) => app.setLazy(group, v));
-      if (group === 'stairs') { ctrl.domElement.classList.add('wrap'); ctrl.domElement.style.gridColumn = '2'; ctrl.domElement.style.gridRow = '2'; } // left column, next to the doors; the label takes two lines
+      if (group === 'stairs' || group === 'desks') ctrl.domElement.classList.add('wrap'); // a long label takes two lines
+      if (group === 'stairs') { ctrl.domElement.style.gridColumn = '2'; ctrl.domElement.style.gridRow = '2'; } // left column, next to the doors
     }
     lf.close();
     af.close();

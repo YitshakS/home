@@ -17,4 +17,11 @@ export function assetURL(path) {
   return map[clean] ?? path;
 }
 
-export function hasAsset(path) { return path in map; }
+// add a side file (a script next to the page); resolves to false when it is not there
+export const loadScript = (src) => new Promise((done) => {
+  const s = document.createElement('script');
+  s.src = src;
+  s.onload = () => done(true);
+  s.onerror = () => done(false);
+  document.head.appendChild(s);
+});

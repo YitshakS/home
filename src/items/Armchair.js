@@ -8,7 +8,7 @@ import { assetURL } from '../core/assets.js';
 // kept, and a mirror image of that piece is joined at the cut, so the chair has two real arms and the seam is invisible.
 // Same shape, fabric and proportions as the sofa; about 131 cm wide.
 // At angle 0 it faces +z (south); the sofa itself uses angle PI to face north.
-const SOFA = 'models/2002/modern-sofa.glb';
+const SOFA = 'models/glb/modern-sofa.glb';
 const CUT = -0.4515;                                          // where the sofa is cut (x, in its own units, 2.214 wide): the left end is kept and mirrored here, giving a chair about 131 cm wide
 let cached = null;
 
