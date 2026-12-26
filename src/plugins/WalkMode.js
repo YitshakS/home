@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Plugin } from '../core/Plugin.js';
 
-// Walk through the house at eye height. The mouse cursor stays visible: left-drag moves, right-drag turns,
+// Walk through the house at eye height. The mouse cursor stays visible: left-drag turns, right-drag moves,
 // the wheel or W/A/S/D / arrows move you, Esc leaves. Walls stop you, door openings let you through.
 export class WalkMode extends Plugin {
   static id = 'walk';
@@ -30,8 +30,8 @@ export class WalkMode extends Plugin {
     }, true);
     addEventListener('keyup', (e) => this.keys.delete(e.code), true);
 
-    // left button + drag: the picture follows the pointer (sideways, and up/down = eye height), keeping the angle;
-    // right button + drag: stay in place and turn toward the drag
+    // the same hands as the orbit view and other 3D sites: left button + drag looks around (stay in place and turn);
+    // right or middle button + drag moves (sideways, and up/down = eye height), keeping the angle
     let drag = null;
     const pts = new Map(); // fingers on a touch screen
     const measure = () => { const a = [...pts.values()]; return { cx: (a[0].x + a[1].x) / 2, cy: (a[0].y + a[1].y) / 2, d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) }; };
@@ -45,17 +45,18 @@ export class WalkMode extends Plugin {
         try { el.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
         return;
       }
-      if (e.button !== 0 && e.button !== 2) return;
+      if (e.button > 2) return;
+      e.preventDefault(); // no auto-scroll on the middle button
       drag = { x: e.clientX, y: e.clientY, id: e.pointerId, b: e.button };
       el.setPointerCapture(e.pointerId);
-      el.style.cursor = e.button === 0 ? 'move' : 'grabbing';
+      el.style.cursor = e.button === 0 ? 'grabbing' : 'move';
     });
     el.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch' && pts.has(e.pointerId)) {
         const q = pts.get(e.pointerId), dx = e.clientX - q.x, dy = e.clientY - q.y;
         q.x = e.clientX; q.y = e.clientY;
-        if (pts.size === 1) this.drag(0, dx, dy); // one finger: move
-        else if (pts.size === 2 && two && !pending) { // two fingers: drag = turn, pinch = walk forward / back
+        if (pts.size === 1) this.drag(0, dx, dy); // one finger: turn
+        else if (pts.size === 2 && two && !pending) { // two fingers: drag = move, pinch = walk forward / back
           // both fingers move in separate events: act once per frame, on both, so a parallel drag is not mistaken for a pinch
           pending = true;
           requestAnimationFrame(() => {
@@ -113,10 +114,10 @@ export class WalkMode extends Plugin {
     });
   }
 
-  // b 0 (left button / one finger): the picture follows the pointer, sideways and up/down = eye height;
-  // b 2 (right button / two fingers): stay in place and turn, the picture follows the pointer
+  // b 0 (left button / one finger): stay in place and turn, the picture follows the pointer;
+  // any other (right or middle button / two fingers): the picture follows the pointer, sideways and up/down = eye height
   drag(b, dx, dy) {
-    if (b === 2) { this.look(this.yaw + dx * 0.004, this.pitch + dy * 0.004); return; }
+    if (b === 0) { this.look(this.yaw + dx * 0.004, this.pitch + dy * 0.004); return; }
     this.walk(0, -dx * this.dragStep);
     if (dy) this.setEye(Math.max(0, Math.min(+this.heightInput.max, this.eye + dy * this.dragStep)));
   }
@@ -136,7 +137,7 @@ export class WalkMode extends Plugin {
 
   showHint() {
     this.hint.hidden = !this.active;
-    this.hint.innerHTML = 'קליק שמאלי וגרירה – הזזה · קליק ימני וגרירה – סיבוב · גלגלת או W A S D – קדימה ואחורה · <button>יציאה מהליכה</button>';
+    this.hint.innerHTML = 'קליק שמאלי וגרירה – סיבוב · קליק ימני וגרירה – הזזה · גלגלת או W A S D – קדימה ואחורה · <button>יציאה מהליכה</button>';
     this.hint.querySelector('button')?.addEventListener('click', () => this.exit());
   }
 

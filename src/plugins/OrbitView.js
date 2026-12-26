@@ -12,58 +12,32 @@ export class OrbitView extends Plugin {
     this.controls.enableDamping = true;
     this.controls.maxPolarAngle = Math.PI * 0.495;
     this.controls.screenSpacePanning = true;
-    // left button / one finger + drag: the picture follows the pointer (same distance and angle);
-    // right button / two fingers + drag: stay in place and turn, the picture follows the pointer; pinch or the wheel: zoom;
-    // middle button + drag: orbit around the point being looked at
-    this.controls.mouseButtons = { LEFT: -1, MIDDLE: THREE.MOUSE.ROTATE, RIGHT: -1 };
-    this.controls.touches = { ONE: -1, TWO: -1 };
+    // the same controls as the Sketchfab viewer: left button / one finger + drag: orbit around the point being looked at;
+    // right or middle button (or Shift / Ctrl + left) / two fingers + drag: move; the wheel or pinch: zoom; the movement glides on after release;
+    // double click: come closer to the clicked point (on the sky: back to the overview)
+    this.controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.PAN };
+    this.controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
     const el = app.renderer.domElement;
-    let drag = null, two = null, pending = false;
-    const pts = new Map();
-    const measure = () => { const a = [...pts.values()]; return { cx: (a[0].x + a[1].x) / 2, cy: (a[0].y + a[1].y) / 2, d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) }; };
     el.addEventListener('contextmenu', (e) => e.preventDefault());
-    el.addEventListener('pointerdown', (e) => {
+    el.addEventListener('dblclick', (e) => {
+      const select = app.plugin('select3d');
+      if (!this.controls.enabled || !select || select.measuring) return;
+      const hit = select.pick(e);
+      if (hit) this.focus(hit.point); else this.view('overview');
+    });
+    el.addEventListener('pointerdown', () => { this.flight = null; this.zoomLeft = 0; }); // the user takes over
+    // the wheel zooms softly: the notches are collected here and applied over the next frames (see onFrame).
+    // Capture phase, so the built-in stepped zoom of the orbit controls does not run as well
+    this.zoomLeft = 0; // natural logarithm of the distance factor still to apply
+    el.addEventListener('wheel', (e) => {
       if (!this.controls.enabled) return;
-      if (e.pointerType === 'touch') {
-        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        two = pts.size === 2 ? measure() : null;
-        try { el.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
-        return;
-      }
-      if (e.button !== 0 && e.button !== 2) return;
-      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, b: e.button };
-      el.setPointerCapture(e.pointerId);
-    });
-    el.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch' && pts.has(e.pointerId)) {
-        const q = pts.get(e.pointerId), dx = e.clientX - q.x, dy = e.clientY - q.y;
-        q.x = e.clientX; q.y = e.clientY;
-        if (pts.size === 1) this.pan(dx, dy);
-        else if (pts.size === 2 && two && !pending) {
-          // both fingers move in separate events: act once per frame, on both, so a parallel drag is not mistaken for a pinch
-          pending = true;
-          requestAnimationFrame(() => {
-            pending = false;
-            if (pts.size !== 2 || !two) return;
-            const m = measure();
-            if (Math.abs(m.d - two.d) > 0.5) this.zoom(two.d / m.d);
-            this.turn(m.cx - two.cx, m.cy - two.cy);
-            two = m;
-          });
-        }
-        return;
-      }
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      drag.x = e.clientX; drag.y = e.clientY;
-      if (drag.b === 0) this.pan(dx, dy); else this.turn(dx, dy);
-    });
-    const end = (e) => {
-      if (pts.delete(e.pointerId)) two = pts.size === 2 ? measure() : null;
-      if (drag && e.pointerId === drag.id) drag = null;
-    };
-    el.addEventListener('pointerup', end);
-    el.addEventListener('pointercancel', end);
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      this.flight = null;
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1; // lines / pages -> pixels
+      this.zoomLeft += e.deltaY * unit * (e.ctrlKey ? 10 : 1) * 0.0007; // ctrlKey: a pinch on a touch pad
+    }, { capture: true, passive: false });
+
     // vertical slider, as in walking mode: the camera height (cm); moving it lifts or lowers the camera and its target together.
     // The scale is squared so that the low heights (a person's eye level) get the finer steps; it is hidden in walking mode and in the 2D plan.
     const box = (this.heightBox = document.createElement('div'));
@@ -87,37 +61,44 @@ export class OrbitView extends Plugin {
       box.hidden = !on;
       if (on && !sliding) { slider.value = vOf(app.camera.position.y); label.textContent = Math.round(app.camera.position.y) + ' ס"מ'; }
     });
-    app.onFrame(() => this.controls.enabled && this.controls.update());
+    let last = performance.now();
+    app.onFrame(() => {
+      const now = performance.now(), dt = Math.min(0.25, (now - last) / 1000);
+      last = now;
+      if (!this.controls.enabled) return;
+      this.fly(now);
+      this.softZoom(dt);
+      // the glide lasts the same time on a fast and on a slow computer
+      this.controls.dampingFactor = 1 - Math.pow(0.85, dt * 60);
+      this.controls.update();
+    });
     app.on('loaded', () => { if (!this.started) { this.started = true; this.view('overview'); } });
   }
 
-  // move the camera and its target together, in the screen plane, so that the picture follows the pointer
-  pan(dx, dy) {
-    const cam = this.app.camera, t = this.controls.target, el = this.app.renderer.domElement;
-    cam.updateMatrixWorld();
-    const k = (2 * cam.position.distanceTo(t) * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))) / el.clientHeight;
-    const v = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0).multiplyScalar(-dx * k)
-      .addScaledVector(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), dy * k);
-    cam.position.add(v);
-    t.add(v);
-  }
-
-  // move the camera toward / away from the point being looked at (factor < 1 = closer)
-  zoom(factor) {
+  // apply a part of the zoom that the wheel asked for
+  softZoom(dt) {
+    if (!this.zoomLeft) return;
+    let step = this.zoomLeft * (1 - Math.pow(0.8, dt * 60));
+    if (Math.abs(this.zoomLeft - step) < 0.001) step = this.zoomLeft;
+    this.zoomLeft -= step;
     const cam = this.app.camera, t = this.controls.target;
-    const off = cam.position.clone().sub(t).multiplyScalar(factor);
-    cam.position.copy(t).add(off);
+    cam.position.sub(t).multiplyScalar(Math.exp(step)).add(t);
   }
 
-  // turn the view about the camera's own position; the picture follows the pointer (the camera stays where it is)
-  turn(dx, dy) {
-    const cam = this.app.camera, t = this.controls.target, up = new THREE.Vector3(0, 1, 0);
-    const d = t.clone().sub(cam.position), len = d.length();
-    d.applyAxisAngle(up, dx * 0.004);
-    const pitched = d.clone().applyAxisAngle(d.clone().cross(up).normalize(), dy * 0.004);
-    // keep looking a little downward (the orbit controls do not allow a level view) and never over the top
-    if (pitched.y / len <= -0.0157 && Math.abs(pitched.y / len) < 0.99999) d.copy(pitched);
-    t.copy(cam.position).add(d.setLength(len));
+  // glide to half the distance, looking at the given point
+  focus(point) {
+    const cam = this.app.camera, t = this.controls.target;
+    const to = point.clone().add(cam.position.clone().sub(t).multiplyScalar(0.5));
+    this.flight = { start: performance.now(), pos: cam.position.clone(), target: t.clone(), toPos: to, toTarget: point.clone() };
+  }
+
+  fly(now) {
+    const f = this.flight;
+    if (!f) return;
+    const k = Math.min(1, (now - f.start) / 400), ease = 1 - Math.pow(1 - k, 3);
+    this.app.camera.position.lerpVectors(f.pos, f.toPos, ease);
+    this.controls.target.lerpVectors(f.target, f.toTarget, ease);
+    if (k === 1) this.flight = null;
   }
 
   // viewpoints relative to the middle of the house (cm)
@@ -129,6 +110,8 @@ export class OrbitView extends Plugin {
   }
 
   view(name) {
+    this.flight = null;
+    this.zoomLeft = 0;
     const v = this.views()[name];
     if (!v) return;
     // a viewpoint with .walk opens in walking mode (eye-height slider) at that spot
