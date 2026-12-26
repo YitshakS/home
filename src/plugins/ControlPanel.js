@@ -11,7 +11,8 @@ export class ControlPanel extends Plugin {
     app.panel = this;
     this.gui = new GUI({ title: 'הבית', width: 200 });
     this.gui.close(); // the panel starts collapsed
-    this.gui.onChange(() => app.invalidateMerge()); // any panel setting may change what is drawn
+    // any panel setting may change what is drawn; the alternatives merge by themselves when they are ready (App.setLazy)
+    this.gui.onChange(({ controller }) => { if (!controller.domElement.closest('.alternatives')) app.invalidateMerge(); });
     this.gui.domElement.classList.add('rtl-gui');
     this.folders = new Map();
 
@@ -44,13 +45,14 @@ export class ControlPanel extends Plugin {
     })).domElement.style.gridColumn = '2'; // the left column (the grid runs right to left)
     // optional parts that are not built (and whose files are not read) until the box is ticked
     const af = this.folder('אלטרנטיבות');
-    af.domElement.classList.add('two-col');
+    af.domElement.classList.add('two-col', 'alternatives');
     const extras = [['ספות', 'sofas'], ['מיטות', 'beds'], ['דלתות', 'doors'], ['מדרגות ושירותים', 'stairs'], ['שולחנות מחשב', 'desks']];
     const extra = Object.fromEntries(extras.map(([label]) => [label, false]));
     for (const [label, group] of extras) {
       const ctrl = af.add(extra, label).onChange((v) => app.setLazy(group, v));
       if (group === 'stairs' || group === 'desks') ctrl.domElement.classList.add('wrap'); // a long label takes two lines
-      if (group === 'stairs') { ctrl.domElement.style.gridColumn = '2'; ctrl.domElement.style.gridRow = '2'; } // left column, next to the doors
+      // both two-line labels sit in the left column: stairs next to the doors, desks right under it
+      if (group === 'stairs' || group === 'desks') { ctrl.domElement.style.gridColumn = '2'; ctrl.domElement.style.gridRow = group === 'stairs' ? '2' : '3'; }
     }
     lf.close();
     af.close();

@@ -115,9 +115,8 @@ export class App extends EventTarget {
       for (const d of list) {
         if (this.lazyToken[group] !== token) break;
         const kept = cache.get(d.id);
-        if (kept) { cache.delete(d.id); this.items.set(kept.id, kept); this.world.add(kept.object); continue; } // already built: no waiting between items
+        if (kept) { cache.delete(d.id); this.items.set(kept.id, kept); this.world.add(kept.object); continue; } // already built
         if (!this.items.has(d.id)) await this.createItem(d).rebuild();
-        await new Promise((r) => setTimeout(r, 0)); // let the page draw between the items that are built now
       }
       if (this.lazyToken[group] !== token) { if (!this.lazyOn.has(group)) remove(); return; } // cancelled: drop the item that was being built; a newer "on" call finishes the job
       await this.rebuildWalls();
@@ -126,8 +125,10 @@ export class App extends EventTarget {
       remove();
       await this.rebuildWalls();
     }
-    this.invalidateMerge(300);
     this.emit('change', {});
+    // merge at once: a frame drawn without the merged meshes takes many seconds
+    clearTimeout(this.mergeTimer);
+    this.mergeStatic();
   }
 
   // replace everything (used by undo); camera and panels stay as they are
