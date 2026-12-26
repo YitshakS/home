@@ -42,6 +42,7 @@ export class OrbitView extends Plugin {
     // The scale is squared so that the low heights (a person's eye level) get the finer steps; it is hidden in walking mode and in the 2D plan.
     const box = (this.heightBox = document.createElement('div'));
     box.className = 'walk-height';
+    if (matchMedia('(max-width: 700px)').matches) box.classList.add('collapsed'); // on a phone the slider starts folded
     box.hidden = true;
     box.innerHTML = '<span>גובה מצלמה</span><span class="mx">3000</span><input type="range" min="0" max="1000" step="1" orient="vertical"><span>0</span><b></b>';
     box.firstElementChild.addEventListener('click', () => box.classList.toggle('collapsed')); // the title folds the box
@@ -104,8 +105,18 @@ export class OrbitView extends Plugin {
   // viewpoints relative to the middle of the house (cm)
   views() {
     const c = this.app.houseCenter(), k = this.app.houseHalfSpan() / 1400; // the whole-house views back off when there is more than one lot
+    let x = c.x, z = c.z, y = 2600 * k;
+    // a tall narrow screen (a phone held upright): back off until the whole width of the lots fits
+    const cam = this.app.camera;
+    if (cam.aspect < 1 && this.app.house) { // the panel also asks for the labels before the house is loaded
+      const pts = this.app.lots.flatMap((l) => l.points), xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]);
+      const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...zs) - Math.min(...zs);
+      x = (Math.min(...xs) + Math.max(...xs)) / 2;
+      z = (Math.min(...zs) + Math.max(...zs)) / 2;
+      y = Math.max(y, (Math.max(h, w / cam.aspect) * 1.05) / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2))));
+    }
     return {
-      overview: { label: 'מבט כללי (תלת מימד)', pos: [c.x, 2600 * k, c.z + 1], target: [c.x, 0, c.z] }, // straight down, north up: the same picture the plan starts with
+      overview: { label: 'מבט כללי (תלת מימד)', pos: [x, y, z + 1], target: [x, 0, z] }, // straight down, north up: the same picture the plan starts with
     };
   }
 

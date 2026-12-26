@@ -54,7 +54,9 @@ export class PlanView2D extends Plugin {
     this.wrap.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === m));
     this.hint.textContent = m === 'measure'
       ? 'גרור בין שתי נקודות כדי למדוד (נצמד לפינות). '
-      : 'לחץ לבחירה, גרור להזזה. חצים: הזזה בס"מ (Shift = 10). Delete: מחיקת רהיט. גלגלת: זום, גרירה ימנית: הזזת התצוגה.';
+      : matchMedia('(pointer: coarse)').matches
+        ? 'הקשה לבחירה, גרירת פריט נבחר להזזתו. אצבע אחת: הזזת התצוגה, שתי אצבעות: זום.'
+        : 'לחץ לבחירה, גרור להזזה. חצים: הזזה בס"מ (Shift = 10). Delete: מחיקת רהיט. גלגלת: זום, גרירה ימנית: הזזת התצוגה.';
     this.draw();
   }
 
@@ -312,6 +314,10 @@ export class PlanView2D extends Plugin {
   bindPointer() {
     const c = this.canvas;
     let drag = null;
+    // touch screens: one finger pans (or moves the item that is already selected), two fingers pinch to zoom and pan
+    const fingers = new Map();
+    const two = () => { const [a, b] = [...fingers.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
+    const lift = (e) => fingers.delete(e.pointerId);
     c.addEventListener('contextmenu', (e) => e.preventDefault());
     c.addEventListener('wheel', (e) => {
       e.preventDefault();
@@ -323,6 +329,14 @@ export class PlanView2D extends Plugin {
     c.addEventListener('pointerdown', (e) => {
       c.setPointerCapture(e.pointerId);
       const p = this.toPlan(e.offsetX, e.offsetY);
+      const touch = e.pointerType === 'touch';
+      if (touch) {
+        fingers.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+        if (fingers.size > 1) {
+          if (!drag?.moved) drag = { kind: 'pinch', last: two() }; // a second finger while nothing was moved yet
+          return;
+        }
+      }
       if (e.button === 2 || e.button === 1) { drag = { kind: 'pan', sx: e.offsetX, sy: e.offsetY, ox: this.ox, oy: this.oy }; return; }
       if (this.mode === 'measure') { const a = this.snap(p); this.measure = { a, b: a }; drag = { kind: 'measure' }; this.draw(); return; }
       const sel = this.app.selected;
@@ -331,13 +345,28 @@ export class PlanView2D extends Plugin {
         if (i >= 0) { drag = { kind: 'vertex', room: sel, i }; return; }
       }
       const it = this.hit(p);
+      // a finger on anything that is not selected yet drags the view; a tap (no movement) selects it on release
+      if (touch && (!it || it !== sel || it.constructor.type === 'room')) { drag = { kind: 'pan', sx: e.offsetX, sy: e.offsetY, ox: this.ox, oy: this.oy, tap: { it } }; return; }
       this.app.select(it);
       if (!it) return;
       if (it.constructor.type === 'wall') drag = { kind: 'wall', it, start: p, done: 0 };
       else if (it.constructor.type !== 'room') drag = { kind: 'item', it, start: p, x: it.data.x, y: it.data.y };
     });
     c.addEventListener('pointermove', async (e) => {
+      if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
       if (!drag) return;
+      if (drag.kind === 'pinch') {
+        if (fingers.size < 2) return;
+        const m = two(), [px, py] = this.toPlan(drag.last.x, drag.last.y);
+        this.scale *= m.d / drag.last.d;
+        this.ox = m.x - px * this.scale; this.oy = m.y - py * this.scale;
+        drag.last = m; this.draw();
+        return;
+      }
+      if (drag.tap) {
+        if (Math.hypot(e.offsetX - drag.sx, e.offsetY - drag.sy) < 8) return; // a finger is never perfectly still
+        drag.tap = null;
+      }
       const p = this.toPlan(e.offsetX, e.offsetY), snap = (v) => Math.round(v * 2) / 2;
       if (drag.kind === 'pan') { this.ox = drag.ox + e.offsetX - drag.sx; this.oy = drag.oy + e.offsetY - drag.sy; this.draw(); }
       else if (drag.kind === 'measure') { this.measure.b = this.snap(p); this.draw(); }
@@ -359,8 +388,11 @@ export class PlanView2D extends Plugin {
         this.draw();
       }
     });
-    c.addEventListener('pointerup', async () => {
+    c.addEventListener('pointercancel', (e) => { lift(e); drag = null; });
+    c.addEventListener('pointerup', async (e) => {
+      lift(e);
       const d = drag; drag = null;
+      if (d?.tap) this.app.select(d.tap.it);
       if (!d?.moved) return;
       if (d.kind === 'item') await this.app.update(d.it, { rebuild: false });
       if (d.kind === 'vertex') await this.app.update(d.room);

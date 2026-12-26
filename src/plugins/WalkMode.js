@@ -98,6 +98,7 @@ export class WalkMode extends Plugin {
     this.heightBox = document.createElement('div');
     this.heightBox.className = 'walk-height';
     this.heightBox.hidden = true;
+    if (matchMedia('(max-width: 700px)').matches) this.heightBox.classList.add('collapsed'); // on a phone the slider starts folded
     this.heightBox.innerHTML = '<span>גובה עיניים</span><span class="mx">250</span><input type="range" min="0" max="250" step="5" orient="vertical"><span>0</span><b></b>';
     this.heightBox.firstElementChild.addEventListener('click', () => this.heightBox.classList.toggle('collapsed')); // the title folds the box
     this.heightInput = this.heightBox.querySelector('input');
@@ -137,7 +138,10 @@ export class WalkMode extends Plugin {
 
   showHint() {
     this.hint.hidden = !this.active;
-    this.hint.innerHTML = 'קליק שמאלי וגרירה – סיבוב · קליק ימני וגרירה – הזזה · גלגלת או W A S D – קדימה ואחורה · <button>יציאה מהליכה</button>';
+    const how = matchMedia('(pointer: coarse)').matches
+      ? 'אצבע אחת – סיבוב · שתי אצבעות – הזזה · צביטה – קדימה ואחורה'
+      : 'קליק שמאלי וגרירה – סיבוב · קליק ימני וגרירה – הזזה · גלגלת או W A S D – קדימה ואחורה';
+    this.hint.innerHTML = how + ' · <button>יציאה מהליכה</button>';
     this.hint.querySelector('button')?.addEventListener('click', () => this.exit());
   }
 
