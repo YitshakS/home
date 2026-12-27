@@ -14778,6 +14778,28 @@
     ]
    ],
    "tag": "mid"
+  },
+  {
+   "rect": [
+    1818,
+    1340,
+    1918,
+    1470
+   ],
+   "label": "שירותים\nמקלחת\n⁦228×187⁩",
+   "color": "transparent",
+   "plain": true
+  },
+  {
+   "rect": [
+    400,
+    1340,
+    500,
+    1470
+   ],
+   "label": "שירותים\nמקלחת\n⁦228×187⁩",
+   "color": "transparent",
+   "plain": true
   }
  ],
  "extraLots": [
