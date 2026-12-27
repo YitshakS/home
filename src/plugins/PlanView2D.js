@@ -62,7 +62,8 @@ export class PlanView2D extends Plugin {
 
   // ---------- view transform ----------
   fit() {
-    const pts = this.app.lots.flatMap((l) => l.points);
+    // a lot that exists only in the 2D sketch (rect with lot: true) is part of the view too
+    const pts = [...this.app.lots.flatMap((l) => l.points), ...(this.app.house.sketch || []).filter((k) => k.lot).flatMap((k) => [[k.rect[0], k.rect[1]], [k.rect[2], k.rect[3]]])];
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     const w = this.canvas.clientWidth || innerWidth, h = this.canvas.clientHeight || innerHeight - 44;
     const bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
@@ -147,7 +148,7 @@ export class PlanView2D extends Plugin {
           const ls = String(k.label).split('\n');
           ls.forEach((t, i) => text(t, [(a0 + a1) / 2, (b0 + b1) / 2 + (i - (ls.length - 1) / 2) * fs * 1.2], fs, '#1d2b36', false));
         }
-      } else if (k.swing) {
+      } else if (k.swing && !/^mid/.test(k.tag || '')) {
         const [hx, hy] = this.toScreen(k.swing.hinge), r = k.swing.r * S;
         ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
         ctx.beginPath(); ctx.moveTo(hx + r * Math.cos(k.swing.from), hy + r * Math.sin(k.swing.from)); ctx.arc(hx, hy, r, k.swing.from, k.swing.to, !!k.swing.ccw); ctx.stroke();
@@ -166,6 +167,8 @@ export class PlanView2D extends Plugin {
         if (k.label) text(k.label, [(a0 + a1) / 2 + (k.dx || 0), (b0 + b1) / 2 + (k.dy ?? 12)], fs, col, true);
       }
     }
+    // doors of the sketched houses, after all their walls: drawn like the built doors (opening, leaf and quarter swing)
+    for (const k of app.house.sketch || []) if (k.swing && /^mid/.test(k.tag || '')) this.drawSketchDoor(ctx, k);
     // marks (data.house.marks = [{label, from:[x,y], to:[x,y], color}]): a thick coloured line with a label, e.g. a planned entrance
     for (const m of app.house.marks || []) {
       const [x0, y0] = this.toScreen(m.from), [x1, y1] = this.toScreen(m.to);
@@ -292,6 +295,26 @@ export class PlanView2D extends Plugin {
         ctx.strokeStyle = '#7d8790'; ctx.stroke();
       }
     }
+  }
+
+  // swing: {hinge, r, from, to}; one of from / to lies along the wall (closed leaf), the other is where the door opens
+  drawSketchDoor(ctx, { swing: { hinge: [x, y], r, from, to }, tag }) {
+    const unit = (a) => [Math.round(Math.cos(a)), Math.round(Math.sin(a))];
+    const wallAlong = (a) => {
+      const [ux, uy] = unit(a), mx = x + (ux * r) / 2, my = y + (uy * r) / 2, i = ux ? 1 : 0; // i: the axis that is constant along the wall
+      return (this.app.house.sketch || []).find((w) => w.tag === tag && w.line && w.thick >= 15 && Math.abs(w.line[0][i] - w.line[1][i]) < 1 &&
+        Math.abs(w.line[0][i] - [mx, my][i]) <= 12 && [mx, my][1 - i] >= Math.min(w.line[0][1 - i], w.line[1][1 - i]) && [mx, my][1 - i] <= Math.max(w.line[0][1 - i], w.line[1][1 - i]));
+    };
+    const fromWall = wallAlong(from), wall = fromWall || wallAlong(to);
+    const [closed, open] = fromWall || !wall ? [from, to] : [to, from];
+    const h = (wall ? wall.thick : 20) / 2, [ux, uy] = unit(closed), [vx, vy] = unit(open);
+    const p = (u, v) => this.toScreen([x + ux * u + vx * v, y + uy * u + vy * v]);
+    const path = (pts) => { ctx.beginPath(); pts.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.closePath(); };
+    ctx.save(); ctx.setLineDash([]); ctx.lineWidth = 1;
+    if (wall) { path([p(0, -h), p(r, -h), p(r, h), p(0, h)]); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#3c3f42'; ctx.stroke(); }
+    const [hx, hy] = p(0, h), a1 = Math.atan2(uy, ux), a2 = Math.atan2(vy, vx);
+    ctx.beginPath(); ctx.moveTo(hx, hy); ctx.arc(hx, hy, r * this.scale, a1, a2, ux * vy - uy * vx < 0); ctx.closePath();
+    ctx.strokeStyle = '#7d8790'; ctx.stroke(); ctx.restore();
   }
 
   drawDimension(ctx, a, b, offset, color, bold) {

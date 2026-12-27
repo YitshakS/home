@@ -6842,7 +6842,7 @@
   "x": 3365,
   "y": 705,
   "elevation": 0,
-  "width": 80,
+  "width": 70,
   "depth": 10,
   "height": 207,
   "angle": 0,
@@ -6866,7 +6866,7 @@
     1855.5,
     660
    ],
-   "r": 60,
+   "r": 70,
    "from": 3.141592653589793,
    "to": 4.71238898038469
   },
@@ -7248,7 +7248,7 @@
   "x": 1872,
   "y": 1300,
   "elevation": 0,
-  "width": 80,
+  "width": 70,
   "depth": 10,
   "height": 207,
   "angle": 0,
@@ -7264,7 +7264,7 @@
   },
   "mirrored": false,
   "frame": {
-   "passage": 70,
+   "passage": 60,
    "jambEdge": 0.452
   },
   "opening": {
@@ -7274,7 +7274,7 @@
   },
   "hinge": 1,
   "swing": -1,
-  "planSwing": 60,
+  "planSwing": 70,
   "id": "9998ef92-9218-4f48-83fc-96726f1edeea"
  },
  {
@@ -7284,7 +7284,7 @@
   "x": 1752,
   "y": 1410,
   "elevation": 0,
-  "width": 80,
+  "width": 70,
   "depth": 10,
   "height": 207,
   "angle": 1.5707964,
@@ -7300,7 +7300,7 @@
   },
   "mirrored": false,
   "frame": {
-   "passage": 70,
+   "passage": 60,
    "jambEdge": 0.452
   },
   "opening": {
@@ -7310,7 +7310,7 @@
   },
   "hinge": 1,
   "swing": 1,
-  "planSwing": 60,
+  "planSwing": 70,
   "id": "a422396d-85e5-437c-a013-b70bb5f8998a"
  },
  {
@@ -7320,7 +7320,7 @@
   "x": 1862,
   "y": 1507,
   "elevation": 0,
-  "width": 80,
+  "width": 70,
   "depth": 10,
   "height": 207,
   "angle": 0,
@@ -7336,7 +7336,7 @@
   },
   "mirrored": false,
   "frame": {
-   "passage": 70,
+   "passage": 60,
    "jambEdge": 0.452
   },
   "opening": {
@@ -7346,7 +7346,7 @@
   },
   "hinge": 1,
   "swing": 1,
-  "planSwing": 60,
+  "planSwing": 70,
   "id": "781c3929-aa3e-4abf-b1aa-efb63c5e970f"
  },
  {
@@ -7429,7 +7429,7 @@
   "x": 3015,
   "y": 930,
   "elevation": 0,
-  "width": 80,
+  "width": 70,
   "depth": 10,
   "height": 207,
   "angle": 3.141592653589793,
@@ -7453,7 +7453,7 @@
     1444.5,
     885
    ],
-   "r": 60,
+   "r": 70,
    "from": 0,
    "to": 1.5707963267948966
   },
@@ -8435,7 +8435,7 @@
   "x": 2800,
   "y": 705,
   "elevation": 0,
-  "width": 80,
+  "width": 70,
   "depth": 10,
   "height": 207,
   "angle": 0,
@@ -8590,7 +8590,7 @@
   "x": -4688.3335,
   "y": 1078,
   "elevation": 0,
-  "width": 91.5,
+  "width": 80,
   "depth": 19.334084,
   "height": 208.5,
   "angle": 1.5707963267948966,
@@ -8608,7 +8608,7 @@
   "x": -4688.3335,
   "y": 1428,
   "elevation": 0,
-  "width": 91.5,
+  "width": 80,
   "depth": 19.334084,
   "height": 208.5,
   "angle": 1.5707963267948966,
@@ -8626,7 +8626,7 @@
   "x": -4688.3335,
   "y": 1673,
   "elevation": 0,
-  "width": 91.5,
+  "width": 80,
   "depth": 19.334084,
   "height": 208.5,
   "angle": 1.5707963267948966,
@@ -8644,7 +8644,7 @@
   "x": -4378.3335,
   "y": 1078,
   "elevation": 0,
-  "width": 91.5,
+  "width": 80,
   "depth": 19.334084,
   "height": 208.5,
   "angle": 1.5707963267948966,
@@ -8662,7 +8662,7 @@
   "x": -4378.3335,
   "y": 1428,
   "elevation": 0,
-  "width": 91.5,
+  "width": 80,
   "depth": 19.334084,
   "height": 208.5,
   "angle": 1.5707963267948966,
@@ -8680,7 +8680,7 @@
   "x": -4378.3335,
   "y": 1673,
   "elevation": 0,
-  "width": 91.5,
+  "width": 80,
   "depth": 19.334084,
   "height": 208.5,
   "angle": 1.5707963267948966,
@@ -8698,7 +8698,7 @@
   "x": -4610,
   "y": 1746.3335,
   "elevation": 0,
-  "width": 91.5,
+  "width": 70,
   "depth": 19.334084,
   "height": 208.5,
   "angle": 0,
@@ -8716,7 +8716,7 @@
   "x": -4450,
   "y": 1746.3335,
   "elevation": 0,
-  "width": 91.5,
+  "width": 70,
   "depth": 19.334084,
   "height": 208.5,
   "angle": 0,
@@ -8734,7 +8734,7 @@
   "x": -4533.3335,
   "y": 993,
   "elevation": 0,
-  "width": 91.5,
+  "width": 80,
   "depth": 19.334084,
   "height": 208.5,
   "angle": 1.5707963267948966,
@@ -8752,7 +8752,7 @@
   "x": -5153.3335,
   "y": 1183,
   "elevation": 0,
-  "width": 91.5,
+  "width": 80,
   "depth": 19.334084,
   "height": 208.5,
   "angle": 1.5707963267948966,
@@ -8770,7 +8770,7 @@
   "x": -3913.3335,
   "y": 1153,
   "elevation": 0,
-  "width": 91.5,
+  "width": 80,
   "depth": 19.334084,
   "height": 208.5,
   "angle": 1.5707963267948966,
@@ -9103,7 +9103,7 @@
   "x": 1930,
   "y": 705,
   "elevation": 0,
-  "width": 80,
+  "width": 70,
   "depth": 10,
   "height": 207,
   "angle": 0,
@@ -9948,7 +9948,7 @@
   },
   "hinge": -1,
   "swing": 1,
-  "planSwing": 60,
+  "planSwing": 80,
   "id": "8d16fd3e-baf2-4e8d-95b3-92cb430db1b4"
  },
  {
@@ -10041,7 +10041,7 @@
   "x": 1935,
   "y": 930,
   "elevation": 0,
-  "width": 80,
+  "width": 70,
   "depth": 10,
   "height": 207,
   "angle": 3.141592653589793,
@@ -10140,7 +10140,7 @@
   "x": 448,
   "y": 1300,
   "elevation": 0,
-  "width": 80,
+  "width": 70,
   "depth": 10,
   "height": 207,
   "angle": 0,
@@ -10156,7 +10156,7 @@
   },
   "mirrored": true,
   "frame": {
-   "passage": 70,
+   "passage": 60,
    "jambEdge": 0.452
   },
   "opening": {
@@ -10166,7 +10166,7 @@
   },
   "hinge": -1,
   "swing": -1,
-  "planSwing": 60,
+  "planSwing": 70,
   "id": "2e38ddb0-9bbb-4ed7-99c4-1952d7437771"
  },
  {
@@ -10176,7 +10176,7 @@
   "x": 568,
   "y": 1410,
   "elevation": 0,
-  "width": 80,
+  "width": 70,
   "depth": 10,
   "height": 207,
   "angle": -1.5707964,
@@ -10192,7 +10192,7 @@
   },
   "mirrored": true,
   "frame": {
-   "passage": 70,
+   "passage": 60,
    "jambEdge": 0.452
   },
   "opening": {
@@ -10202,7 +10202,7 @@
   },
   "hinge": -1,
   "swing": 1,
-  "planSwing": 60,
+  "planSwing": 70,
   "id": "b884f5d2-c333-4b71-822b-4ecdf6980d0c"
  },
  {
@@ -10212,7 +10212,7 @@
   "x": 458,
   "y": 1507,
   "elevation": 0,
-  "width": 80,
+  "width": 70,
   "depth": 10,
   "height": 207,
   "angle": 0,
@@ -10228,7 +10228,7 @@
   },
   "mirrored": true,
   "frame": {
-   "passage": 70,
+   "passage": 60,
    "jambEdge": 0.452
   },
   "opening": {
@@ -10238,7 +10238,7 @@
   },
   "hinge": -1,
   "swing": 1,
-  "planSwing": 60,
+  "planSwing": 70,
   "id": "6f914a0c-cf0f-45d8-94e8-47213f2c8595"
  },
  {
@@ -10404,7 +10404,7 @@
   },
   "hinge": 1,
   "swing": 1,
-  "planSwing": 60,
+  "planSwing": 80,
   "id": "2ebee67b-0c0b-4fb8-9689-d402316ba5a3"
  },
  {
@@ -10440,7 +10440,7 @@
   },
   "hinge": -1,
   "swing": 1,
-  "planSwing": 60,
+  "planSwing": 80,
   "id": "bc231921-b52e-4fa3-9eaa-0012289dde25"
  },
  {
@@ -10476,7 +10476,7 @@
   },
   "hinge": -1,
   "swing": -1,
-  "planSwing": 60,
+  "planSwing": 80,
   "id": "a2d6ceda-bce4-4ac3-b039-5f7da9465db4"
  },
  {
@@ -10512,7 +10512,7 @@
   },
   "hinge": 1,
   "swing": 1,
-  "planSwing": 60,
+  "planSwing": 80,
   "id": "35f1384b-48b8-46e0-87d2-6896dc79184a"
  },
  {
@@ -10548,7 +10548,7 @@
   },
   "hinge": 1,
   "swing": -1,
-  "planSwing": 60,
+  "planSwing": 80,
   "id": "42f351e6-5057-4850-8eba-bcb324f9a743"
  },
  {
