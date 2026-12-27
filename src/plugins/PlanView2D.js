@@ -1,6 +1,7 @@
 import { Plugin } from '../core/Plugin.js';
 import { moveWall } from '../structure/editing.js';
 import { drawSymbol } from './planSymbols.js';
+import { assetURL } from '../core/assets.js';
 
 // Floor plan drawn from the same data: rooms with areas, walls, doors/windows, furniture outlines,
 // dimension lines. Edit by dragging (furniture, walls, room corners), measure between any two points,
@@ -136,7 +137,16 @@ export class PlanView2D extends Plugin {
     for (const k of app.house.sketch || []) {
       const col = k.color || '#8d99a6';
       const fs = Math.max(7, Math.min(11, S * 15));
-      if (k.rect) {
+      if (k.image) {
+        // a picture of a plan laid on the lot at its real size; multiply keeps its white paper from hiding the ground
+        const im = (this.pictures ||= {})[k.image.src] ||= Object.assign(new Image(), { onload: () => this.draw(), src: assetURL(k.image.src) });
+        if (im.complete && im.naturalWidth) {
+          const [a0, b0] = this.toScreen([k.image.rect[0], k.image.rect[1]]), [a1, b1] = this.toScreen([k.image.rect[2], k.image.rect[3]]);
+          ctx.save(); ctx.globalCompositeOperation = 'multiply'; // rect is the picture before turning; rotate (degrees, clockwise) turns it around its middle
+    ctx.translate((a0 + a1) / 2, (b0 + b1) / 2); ctx.rotate((k.image.rotate || 0) * Math.PI / 180);
+    ctx.drawImage(im, (a0 - a1) / 2, (b0 - b1) / 2, a1 - a0, b1 - b0); ctx.restore();
+        }
+      } else if (k.rect) {
         const [a0, b0] = this.toScreen([k.rect[0], k.rect[1]]), [a1, b1] = this.toScreen([k.rect[2], k.rect[3]]);
         ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = col; ctx.fillRect(a0, b0, a1 - a0, b1 - b0); ctx.globalAlpha = 1;
         ctx.strokeStyle = '#4b5560'; ctx.lineWidth = 1; if (!k.plain) ctx.strokeRect(a0, b0, a1 - a0, b1 - b0); ctx.restore();
