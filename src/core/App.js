@@ -236,10 +236,10 @@ export class App extends EventTarget {
       const t = new THREE.TextureLoader().load(assetURL(tex.image));
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.colorSpace = THREE.SRGBColorSpace;
-      t.repeat.set(8000 / tex.width, 8000 / tex.height);
+      t.repeat.set(16000 / tex.width, 16000 / tex.height);
       mat.map = t;
     }
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), mat);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(16000, 16000), mat);
     ground.rotation.x = -Math.PI / 2;
     ground.position.set(c.x, -1, c.z);
     ground.receiveShadow = true;

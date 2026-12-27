@@ -138,7 +138,7 @@ export class PlanView2D extends Plugin {
       if (k.rect) {
         const [a0, b0] = this.toScreen([k.rect[0], k.rect[1]]), [a1, b1] = this.toScreen([k.rect[2], k.rect[3]]);
         ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = col; ctx.fillRect(a0, b0, a1 - a0, b1 - b0); ctx.globalAlpha = 1;
-        ctx.strokeStyle = '#4b5560'; ctx.lineWidth = 1; ctx.strokeRect(a0, b0, a1 - a0, b1 - b0); ctx.restore();
+        ctx.strokeStyle = '#4b5560'; ctx.lineWidth = 1; if (!k.plain) ctx.strokeRect(a0, b0, a1 - a0, b1 - b0); ctx.restore();
         if (k.label && k.sub) {
           text(k.label, [(a0 + a1) / 2, (b0 + b1) / 2 - fs * 0.6], fs, '#1d2b36', false);
           text(k.sub, [(a0 + a1) / 2, (b0 + b1) / 2 + fs * 0.6], fs, k.subColor || '#e03131', true, 'ltr');
@@ -152,6 +152,14 @@ export class PlanView2D extends Plugin {
         ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
         ctx.beginPath(); ctx.moveTo(hx + r * Math.cos(k.swing.from), hy + r * Math.sin(k.swing.from)); ctx.arc(hx, hy, r, k.swing.from, k.swing.to, !!k.swing.ccw); ctx.stroke();
         ctx.setLineDash(k.dash ? [4, 3] : []); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + r * Math.cos(k.swing.to), hy + r * Math.sin(k.swing.to)); ctx.stroke(); ctx.restore();
+      } else if (k.window) {
+        // architect's window symbol: the wall is opened, with the frame's two faces and the glass line between them
+        const [[a0, b0], [a1, b1]] = k.window.map((q) => this.toScreen(q)), len = Math.hypot(a1 - a0, b1 - b0), t = 20 * S;
+        ctx.save(); ctx.translate(a0, b0); ctx.rotate(Math.atan2(b1 - b0, a1 - a0));
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, -t / 2, len, t); ctx.strokeStyle = '#1d2226'; ctx.lineWidth = 1; ctx.strokeRect(0, -t / 2, len, t);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(len, 0); ctx.stroke(); ctx.restore();
+      } else if (k.mirror) {
+        this.drawMirror(ctx, k.mirror, noPlan, poly);
       } else if (k.line && !k.over) {
         const [a0, b0] = this.toScreen(k.line[0]), [a1, b1] = this.toScreen(k.line[1]);
         ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = k.thick ? k.thick * S : 4; ctx.lineCap = k.thick ? 'butt' : 'round'; if (k.dash) ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.moveTo(a0, b0); ctx.lineTo(a1, b1); ctx.stroke(); ctx.restore();
@@ -232,6 +240,26 @@ export class PlanView2D extends Plugin {
       this.drawDimension(ctx, a, b, 0, '#d0021b', true);
       const [sx, sy] = this.toScreen(b);
       text(`Δx ${Math.abs(b[0] - a[0]).toFixed(1)}  Δy ${Math.abs(b[1] - a[1]).toFixed(1)}`, [sx, sy + 18], 12, '#d0021b', false, 'ltr');
+    }
+  }
+
+  // sketch {mirror:{from:[x0,y0,x1,y1], to:[x,y], skip:[groups or names]}}: the furniture standing inside `from`, drawn again (plan only, nothing is built)
+  // turned a quarter anticlockwise (its west side faces south), with the turned rectangle's south-west corner at `to`
+  drawMirror(ctx, { from: [x0, y0, x1, y1], to: [tx, ty], skip = [], turn, shift }, noPlan, poly) {
+    const app = this.app, S = this.scale;
+    const all = [...app.furniture.map((i) => i.data), ...(app.pendingPlan || []).filter((d) => !app.items.has(d.id))];
+    for (const s of all) {
+      const inside = s.x >= x0 && s.x <= x1 && s.y >= y0 && s.y <= y1;
+      if (!inside || s.lazy || s.opening || noPlan(s) || skip.includes(s.group) || skip.includes(s.name)) continue;
+      const d = { ...s, x: tx + (s.y - y0), y: ty - (s.x - x0), angle: (s.angle || 0) - Math.PI / 2 };
+      // turn: {group, about:[x,y], to:[x,y]} turns that group a quarter clockwise around `about` and moves `about` to `to`
+      if (turn && s.group === turn.group) Object.assign(d, { x: turn.to[0] - (d.y - turn.about[1]), y: turn.to[1] + (d.x - turn.about[0]), angle: d.angle + Math.PI / 2 });
+      // shift: [{match, by:[dx,dy]}] moves the items whose name matches `match`
+      for (const m of shift || []) if (new RegExp(m.match).test(s.name || '')) { d.x += m.by[0]; d.y += m.by[1]; }
+      const c = Math.cos(d.angle), n = Math.sin(d.angle), w = d.width || 0, h = d.depth || 0;
+      const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [d.x + (u * w / 2) * c - (v * h / 2) * n, d.y + (u * w / 2) * n + (v * h / 2) * c]);
+      if (!drawSymbol(ctx, { data: d }, (q) => this.toScreen(q), S)) poly(corners, 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
+      if (d.planColor) poly(corners, d.planOutline ? null : d.planColor, d.planOutline ? d.planColor : null, 3);
     }
   }
 
