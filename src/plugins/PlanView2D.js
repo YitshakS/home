@@ -180,11 +180,15 @@ export class PlanView2D extends Plugin {
     // options (data.house.options = [{name, points}]): rooms that are only a possibility, drawn dashed in the plan and not built
     for (const o of app.house.options || []) {
       ctx.save(); ctx.setLineDash([10, 7]);
-      poly(o.points, null, '#b06a1a', 2); ctx.restore();
+      // o.lines: only these sides are dashed (the rest of the outline is already walls)
+      if (o.lines) for (const l of o.lines) poly(l, null, '#b06a1a', 2);
+      else poly(o.points, null, '#b06a1a', 2);
+      ctx.restore();
       const xs = o.points.map((q) => q[0]), ys = o.points.map((q) => q[1]);
       const c = this.toScreen([(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]);
       const fs = Math.max(9, Math.min(14, S * 20));
-      text(o.name, [c[0], c[1] - fs * 1.1], fs, '#8a4f12', true);
+      const names = String(o.name).split('\n');
+      names.forEach((t, i) => text(t, [c[0], c[1] - fs * 1.1 * (names.length - i)], fs, '#8a4f12', true));
       text(`${(Math.max(...xs) - Math.min(...xs)).toFixed(0)}x${(Math.max(...ys) - Math.min(...ys)).toFixed(0)}`, c, fs * 0.85, '#8a4f12', false, 'ltr');
       text(`${((Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)) / 10000).toFixed(2)} מ"ר`, [c[0], c[1] + fs * 1.1], fs * 0.85, '#8a4f12');
     }
