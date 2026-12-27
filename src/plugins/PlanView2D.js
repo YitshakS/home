@@ -93,9 +93,9 @@ export class PlanView2D extends Plugin {
       if (fill) { ctx.fillStyle = fill; ctx.fill(); }
       if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
     };
-    const text = (s, [x, y], size = 12, color = '#222', bold = false, dir = 'rtl') => {
+    const text = (s, [x, y], size = 12, color = '#222', bold = false, dir = 'rtl', align = 'center') => {
       ctx.font = `${bold ? 'bold ' : ''}${size * (this.fontScale || 1)}px Arial`;
-      ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = dir;
+      ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.direction = dir;
       ctx.fillText(s, x, y);
     };
 
@@ -154,9 +154,9 @@ export class PlanView2D extends Plugin {
           text(k.label, [(a0 + a1) / 2, (b0 + b1) / 2 - fs * 0.6], fs, '#1d2b36', false);
           text(k.sub, [(a0 + a1) / 2, (b0 + b1) / 2 + fs * 0.6], fs, k.subColor || '#e03131', true, 'ltr');
         } else if (k.label) {
-          // a label may hold several lines ("\n"), centred one under the other
+          // a label may hold several lines ("\n"), one under the other: centred, or ending at the rect's right side (align: 'right')
           const ls = String(k.label).split('\n');
-          ls.forEach((t, i) => text(t, [(a0 + a1) / 2, (b0 + b1) / 2 + (i - (ls.length - 1) / 2) * fs * 1.2], fs, '#1d2b36', false));
+          ls.forEach((t, i) => text(t, [k.align === 'right' ? a1 : (a0 + a1) / 2, (b0 + b1) / 2 + (i - (ls.length - 1) / 2) * fs * 1.2], fs, '#1d2b36', false, 'rtl', k.align || 'center'));
         }
       } else if (k.swing && !/^mid/.test(k.tag || '')) {
         const [hx, hy] = this.toScreen(k.swing.hinge), r = k.swing.r * S;

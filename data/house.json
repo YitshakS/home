@@ -15375,42 +15375,6 @@
    "thick": 8
   },
   {
-   "rect": [
-    1835,
-    -22,
-    2235,
-    98
-   ],
-   "color": "transparent",
-   "label": "287 מ\"ר",
-   "plain": true,
-   "tag": "area"
-  },
-  {
-   "rect": [
-    -1030,
-    -22,
-    -630,
-    98
-   ],
-   "color": "transparent",
-   "label": "234 מ\"ר",
-   "plain": true,
-   "tag": "area"
-  },
-  {
-   "rect": [
-    -3895,
-    -22,
-    -3495,
-    98
-   ],
-   "color": "transparent",
-   "label": "263 מ\"ר",
-   "plain": true,
-   "tag": "area"
-  },
-  {
    "image": {
     "src": "textures/plans/plan-lot2.jpg",
     "rect": [
@@ -15422,18 +15386,6 @@
     "rotate": -90
    },
    "tag": "plan2"
-  },
-  {
-   "rect": [
-    -6760,
-    -22,
-    -6360,
-    98
-   ],
-   "color": "transparent",
-   "label": "255 מ\"ר",
-   "plain": true,
-   "tag": "area"
   },
   {
    "image": {
@@ -15449,15 +15401,68 @@
   },
   {
    "rect": [
-    -9625,
+    -9825,
     -22,
-    -9225,
-    98
+    -9245,
+    198
    ],
    "color": "transparent",
-   "label": "261 מ\"ר",
+   "label": "מלבן חוסם: 261 מ\"ר\nבפועל: 217 מ\"ר",
    "plain": true,
-   "tag": "area"
+   "tag": "area",
+   "align": "right"
+  },
+  {
+   "rect": [
+    -6960,
+    -22,
+    -6380,
+    198
+   ],
+   "color": "transparent",
+   "label": "מלבן חוסם: 255 מ\"ר\nבפועל: 185 מ\"ר",
+   "plain": true,
+   "tag": "area",
+   "align": "right"
+  },
+  {
+   "rect": [
+    -4095,
+    -22,
+    -3515,
+    198
+   ],
+   "color": "transparent",
+   "label": "מלבן חוסם: 263 מ\"ר\nבפועל: 235 מ\"ר",
+   "plain": true,
+   "tag": "area",
+   "align": "right"
+  },
+  {
+   "rect": [
+    -1230,
+    -22,
+    -650,
+    198
+   ],
+   "color": "transparent",
+   "label": "מלבן חוסם: 234 מ\"ר\nבפועל: 234 מ\"ר",
+   "plain": true,
+   "tag": "area",
+   "align": "right"
+  },
+  {
+   "rect": [
+    1635,
+    -22,
+    2215,
+    198
+   ],
+   "color": "transparent",
+   "label": "מלבן חוסם: 287 מ\"ר\nבפועל: 287 מ\"ר",
+   "plain": true,
+   "tag": "area",
+   "align": "right"
   }
  ],
  "extraLots": [
