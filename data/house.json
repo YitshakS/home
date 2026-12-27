@@ -16836,6 +16836,54 @@
    "color": "#e02020",
    "thick": 20,
    "tag": "mid2"
+  },
+  {
+   "rect": [
+    1835,
+    -22,
+    2235,
+    98
+   ],
+   "color": "transparent",
+   "label": "287 מ\"ר",
+   "plain": true,
+   "tag": "area"
+  },
+  {
+   "rect": [
+    -1030,
+    -22,
+    -630,
+    98
+   ],
+   "color": "transparent",
+   "label": "234 מ\"ר",
+   "plain": true,
+   "tag": "area"
+  },
+  {
+   "rect": [
+    -1030,
+    -2561,
+    -630,
+    -2441
+   ],
+   "color": "transparent",
+   "label": "254 מ\"ר",
+   "plain": true,
+   "tag": "area"
+  },
+  {
+   "rect": [
+    -3895,
+    -22,
+    -3495,
+    98
+   ],
+   "color": "transparent",
+   "label": "263 מ\"ר",
+   "plain": true,
+   "tag": "area"
   }
  ],
  "extraLots": [
