@@ -13555,40 +13555,13 @@
   "name": "ארגז תריס חשמלי",
   "model": "models/obj/doors-windows/electric-shutter-box/_______________.obj",
   "x": 2003.5,
-  "y": -2427,
+  "y": -2364.5,
   "elevation": 220,
-  "width": 250,
+  "width": 125,
   "depth": 14,
   "height": 28,
   "angle": 1.5707963267948966,
   "color": "#383b3e",
-  "group": "ויטרינה 5 מ׳",
-  "planOnly": true,
-  "mirrored": true
- },
- {
-  "id": "7df9f35d-386c-433e-b734-ecd33dc6d039",
-  "type": "model",
-  "name": "Huge Window",
-  "model": "models/obj/doors-windows/huge-window/huge-window.obj",
-  "x": 1987,
-  "y": -2489.5,
-  "elevation": 0,
-  "width": 125,
-  "depth": 20,
-  "height": 230,
-  "angle": 1.5707963267948966,
-  "materials": {
-   "Frame": {
-    "color": "#293133",
-    "shininess": 0.7
-   }
-  },
-  "opening": {
-   "wallThickness": 1,
-   "wallDistance": 0,
-   "bothSides": true
-  },
   "group": "ויטרינה 5 מ׳",
   "planOnly": true,
   "mirrored": true
@@ -17558,13 +17531,13 @@
   "type": "model",
   "name": "לוח חשמל",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1971,
-  "y": -2597,
+  "x": 1889,
+  "y": -2636,
   "elevation": 120,
   "width": 80,
   "depth": 12,
   "height": 60,
-  "angle": 1.5707963267948966,
+  "angle": 0,
   "color": "#cfd6dc",
   "group": "תוכנית חדשה",
   "planOnly": true,
@@ -17814,13 +17787,13 @@
   "type": "model",
   "name": "דלת כניסה (Embellished 2)",
   "model": "models/glb/processed/embellished-front-door-2-notrim.glb",
-  "x": 1889,
-  "y": -2655,
+  "x": 1990,
+  "y": -2562,
   "elevation": 0,
   "width": 159.3,
   "depth": 13.7,
   "height": 207.2,
-  "angle": -7.320510331254582e-8,
+  "angle": 1.5707962535897932,
   "group": "דלת חדשה",
   "materials": {
    "color_de_puertas__ventanas_y_ms": {
@@ -17842,12 +17815,12 @@
   "mirrored": true,
   "swingMark": {
    "hinge": [
-    1968.65,
-    -2642
+    1977,
+    -2482
    ],
    "r": 159.3,
-   "from": -4.71238898038469,
-   "to": -3.141592653589793
+   "from": -3.141592653589793,
+   "to": -1.5707963267948966
   }
  },
  {
