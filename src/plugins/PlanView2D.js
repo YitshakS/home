@@ -207,9 +207,12 @@ export class PlanView2D extends Plugin {
     for (const k of app.house.sketch || []) {
       if (!k.over || !k.line) continue;
       const [a0, b0] = this.toScreen(k.line[0]), [a1, b1] = this.toScreen(k.line[1]);
-      ctx.save(); ctx.beginPath(); ctx.rect(Math.min(a0, a1), Math.min(b0, b1) - 3, Math.abs(a1 - a0) || 6, Math.abs(b1 - b0) + 6); ctx.clip();
+      ctx.save(); ctx.beginPath(); // widened only across the line and pulled in at its ends, so the colour never spills onto the side around a corner
+      const up = Math.abs(a1 - a0) < Math.abs(b1 - b0), pad = up ? [3, -2] : [-2, 3];
+      ctx.rect(Math.min(a0, a1) - pad[0], Math.min(b0, b1) - pad[1], Math.abs(a1 - a0) + 2 * pad[0], Math.abs(b1 - b0) + 2 * pad[1]); ctx.clip();
       ctx.setLineDash([10, 7]);
-      for (const o of app.house.options || []) poly(o.points, null, k.color, 2);
+      // a touch wider than the orange underneath, so none of it shows through at the edges and muddies the colour
+      for (const o of app.house.options || []) poly(o.points, null, k.color, 3);
       ctx.restore();
     }
 
