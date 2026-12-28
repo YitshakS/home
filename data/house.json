@@ -885,6 +885,543 @@
    ],
    "thickness": 20,
    "height": 250
+  },
+  {
+   "id": "c7dd8b4f-45e5-4e8c-af1a-17c63076145a",
+   "start": [
+    1987,
+    -1372
+   ],
+   "end": [
+    1987,
+    -2652
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinEnd": "92587cd4-b937-4cca-8795-0cc6f9430444",
+   "planOnly": true
+  },
+  {
+   "id": "92587cd4-b937-4cca-8795-0cc6f9430444",
+   "start": [
+    1987,
+    -2652
+   ],
+   "end": [
+    1367,
+    -2652
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": "c7dd8b4f-45e5-4e8c-af1a-17c63076145a",
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "37252a04-7166-4a86-83e4-8394e4e44019",
+   "start": [
+    1367,
+    -1382
+   ],
+   "end": [
+    1367,
+    -1372
+   ],
+   "thickness": 20,
+   "height": 250,
+   "planOnly": true
+  },
+  {
+   "id": "e36c8d4b-6ec1-4654-b27f-7292b1865e45",
+   "start": [
+    1372,
+    -1382
+   ],
+   "end": [
+    1372,
+    -1592
+   ],
+   "thickness": 20,
+   "height": 250,
+   "planOnly": true
+  },
+  {
+   "id": "67b6d60b-74bd-4f36-a6b5-07bd25a365bc",
+   "start": [
+    1357,
+    -1532
+   ],
+   "end": [
+    1357,
+    -1572
+   ],
+   "thickness": 40,
+   "height": 250,
+   "planOnly": true
+  },
+  {
+   "id": "3b8e5ba1-dd93-4e2f-9040-debf69991fd6",
+   "start": [
+    1342,
+    -1572
+   ],
+   "end": [
+    1342,
+    -2042
+   ],
+   "thickness": 10,
+   "height": 250,
+   "planOnly": true
+  },
+  {
+   "id": "5e1f3301-4313-4f28-8518-79855efa1949",
+   "start": [
+    1357,
+    -2042
+   ],
+   "end": [
+    1357,
+    -2062
+   ],
+   "thickness": 40,
+   "height": 250,
+   "planOnly": true
+  },
+  {
+   "id": "c289772c-e353-442c-a514-27fdcd53cce5",
+   "start": [
+    1372,
+    -2332
+   ],
+   "end": [
+    1372,
+    -2532
+   ],
+   "thickness": 10,
+   "height": 250,
+   "planOnly": true
+  },
+  {
+   "id": "31640c60-07eb-4dc3-ad5d-f78670bb8252",
+   "start": [
+    1372,
+    -1357
+   ],
+   "end": [
+    1982,
+    -1357
+   ],
+   "thickness": 30,
+   "height": 250,
+   "joinStart": "df5d5693-96a2-4038-a757-6edff9a50025",
+   "joinEnd": "7e7338e0-4c5d-4dda-bcb3-30e5d95c75be",
+   "planOnly": true
+  },
+  {
+   "id": "7e7338e0-4c5d-4dda-bcb3-30e5d95c75be",
+   "start": [
+    1982,
+    -1357
+   ],
+   "end": [
+    1982,
+    -977
+   ],
+   "thickness": 30,
+   "height": 250,
+   "joinStart": "31640c60-07eb-4dc3-ad5d-f78670bb8252",
+   "joinEnd": "8f505f94-a474-412e-b5a3-2fcba837b2bd",
+   "planOnly": true
+  },
+  {
+   "id": "8f505f94-a474-412e-b5a3-2fcba837b2bd",
+   "start": [
+    1982,
+    -977
+   ],
+   "end": [
+    1372,
+    -977
+   ],
+   "thickness": 30,
+   "height": 250,
+   "joinStart": "7e7338e0-4c5d-4dda-bcb3-30e5d95c75be",
+   "joinEnd": "df5d5693-96a2-4038-a757-6edff9a50025",
+   "planOnly": true
+  },
+  {
+   "id": "df5d5693-96a2-4038-a757-6edff9a50025",
+   "start": [
+    1372,
+    -977
+   ],
+   "end": [
+    1372,
+    -1357
+   ],
+   "thickness": 30,
+   "height": 250,
+   "joinStart": "8f505f94-a474-412e-b5a3-2fcba837b2bd",
+   "joinEnd": "31640c60-07eb-4dc3-ad5d-f78670bb8252",
+   "planOnly": true
+  },
+  {
+   "id": "fd0f0063-d7e2-4361-9650-79bfba817e0b",
+   "start": [
+    1357,
+    -972
+   ],
+   "end": [
+    310,
+    -972
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "94cd0d16-58ad-49b2-ac1a-594a218b879c",
+   "start": [
+    1357,
+    -1442
+   ],
+   "end": [
+    987,
+    -1442
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "2ff5aed5-fa35-4ddf-85e8-8e838cec97ee",
+   "start": [
+    997,
+    -972
+   ],
+   "end": [
+    997,
+    -1442
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "83b7ccb2-0173-465c-88f1-6f025262325d",
+   "start": [
+    320,
+    -972
+   ],
+   "end": [
+    320,
+    -1352
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "84cbefd2-ccc3-4dc8-806d-744c9ec55524",
+   "start": [
+    790,
+    -1342
+   ],
+   "end": [
+    790,
+    -1722
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "dd19aa4a-ff4c-458e-a207-e19f3fa51b7a",
+   "start": [
+    1367,
+    -2182
+   ],
+   "end": [
+    987,
+    -2182
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "f9701505-0712-48fa-a00c-d2a084cae48a",
+   "start": [
+    1367,
+    -2652
+   ],
+   "end": [
+    310,
+    -2652
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "e6218a1c-4c63-4f48-911f-8a818ccb017b",
+   "start": [
+    1367,
+    -2172
+   ],
+   "end": [
+    1367,
+    -2532
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "82c24547-e173-4cf5-a35c-0811ce06f550",
+   "start": [
+    997,
+    -2182
+   ],
+   "end": [
+    997,
+    -2662
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "3d22987f-631a-44c4-92f9-4b1ac9836e24",
+   "start": [
+    800,
+    -1342
+   ],
+   "end": [
+    310,
+    -1342
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "2522592b-986f-4ca4-aa04-f6bc03b51577",
+   "start": [
+    790,
+    -2282
+   ],
+   "end": [
+    310,
+    -2282
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "e9942db5-4c14-44c5-acac-d445a66eef60",
+   "start": [
+    320,
+    -2272
+   ],
+   "end": [
+    320,
+    -2652
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "af6b9222-e324-424e-ac03-b07f64067e04",
+   "start": [
+    790,
+    -1902
+   ],
+   "end": [
+    790,
+    -2292
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "94675ab1-b89e-421c-aa91-ed34c34224ca",
+   "start": [
+    800,
+    -1712
+   ],
+   "end": [
+    310,
+    -1712
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "971b5001-f2d7-4bef-8a08-089dfcce7e31",
+   "start": [
+    790,
+    -1912
+   ],
+   "end": [
+    310,
+    -1912
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "f6dd23f5-ddde-477f-8335-db49a1a26e4f",
+   "start": [
+    320,
+    -1342
+   ],
+   "end": [
+    320,
+    -1722
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "0643ef6d-e88d-42c9-afb7-78d6b38ad221",
+   "start": [
+    320,
+    -1912
+   ],
+   "end": [
+    320,
+    -2292
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "2c6c113c-0d93-4ff0-ab01-e28398da208f",
+   "start": [
+    997,
+    -2404
+   ],
+   "end": [
+    790,
+    -2404
+   ],
+   "thickness": 20,
+   "height": 250,
+   "planOnly": true
+  },
+  {
+   "id": "0dc712ec-fef6-451c-8e34-b4835ceb5d9f",
+   "start": [
+    790,
+    -2272
+   ],
+   "end": [
+    790,
+    -2662
+   ],
+   "thickness": 20,
+   "height": 250,
+   "planOnly": true
+  },
+  {
+   "id": "eba8586f-c0ac-4b67-8e00-757039ebbd07",
+   "start": [
+    1367,
+    -2642
+   ],
+   "end": [
+    1367,
+    -2662
+   ],
+   "thickness": 20,
+   "height": 250,
+   "planOnly": true
+  },
+  {
+   "id": "099d31ba-5656-4516-90a7-702448f1008b",
+   "start": [
+    1372,
+    -2642
+   ],
+   "end": [
+    1372,
+    -2652
+   ],
+   "thickness": 10,
+   "height": 250,
+   "planOnly": true
+  },
+  {
+   "id": "1bd1c420-9439-4b35-8c30-5396ee8f7a5d",
+   "start": [
+    790,
+    -972
+   ],
+   "end": [
+    790,
+    -1342
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "planOnly": true
+  },
+  {
+   "id": "b185e17e-7c62-4b0a-ad84-19f714b94bde",
+   "start": [
+    997,
+    -1220
+   ],
+   "end": [
+    790,
+    -1220
+   ],
+   "thickness": 20,
+   "height": 250,
+   "planOnly": true
   }
  ],
  "rooms": [
@@ -1778,6 +2315,598 @@
     ]
    ],
    "floorColor": "#d0c8ba"
+  },
+  {
+   "id": "e33b10dc-cb41-4549-80ef-7d73fd38919b",
+   "name": "סלון / מטבח / פינת אוכל",
+   "points": [
+    [
+     1977,
+     -1372
+    ],
+    [
+     1977,
+     -2642
+    ],
+    [
+     1377,
+     -2642
+    ],
+    [
+     1377,
+     -1372
+    ]
+   ],
+   "floorColor": "#d0c8ba",
+   "planOnly": true
+  },
+  {
+   "id": "2e9b76b9-c969-4702-88f2-8f003fda7958",
+   "name": "",
+   "points": [
+    [
+     1377,
+     -2022
+    ],
+    [
+     1377,
+     -2292
+    ],
+    [
+     1367,
+     -2292
+    ],
+    [
+     1367,
+     -2022
+    ]
+   ],
+   "floorColor": "#d0c8ba",
+   "planOnly": true
+  },
+  {
+   "id": "94795fde-8dce-4206-a1aa-129bb87b9cf3",
+   "name": "",
+   "points": [
+    [
+     1382,
+     -1572
+    ],
+    [
+     1382,
+     -2042
+    ],
+    [
+     1347,
+     -2042
+    ],
+    [
+     1347,
+     -1572
+    ]
+   ],
+   "floorColor": "#d0c8ba",
+   "planOnly": true
+  },
+  {
+   "id": "8347170f-ca56-4a14-bd69-7c4cb08c3226",
+   "name": "ממ\"ד",
+   "points": [
+    [
+     1967,
+     -992
+    ],
+    [
+     1967,
+     -1342
+    ],
+    [
+     1387,
+     -1342
+    ],
+    [
+     1387,
+     -992
+    ]
+   ],
+   "floorColor": "#d9d3c8",
+   "planOnly": true
+  },
+  {
+   "id": "0ec3c1a7-f202-4218-b025-eb4605b02557",
+   "name": "",
+   "points": [
+    [
+     1487,
+     -1372
+    ],
+    [
+     1487,
+     -1402
+    ],
+    [
+     1387,
+     -1402
+    ],
+    [
+     1387,
+     -1372
+    ]
+   ],
+   "floorColor": "#d9d3c8",
+   "planOnly": true
+  },
+  {
+   "id": "f714f527-9164-4292-8c97-6d27d60c613c",
+   "name": "חדר 4.5×3.5 (ו)",
+   "points": [
+    [
+     1357,
+     -982
+    ],
+    [
+     1357,
+     -1432
+    ],
+    [
+     1007,
+     -1432
+    ],
+    [
+     1007,
+     -982
+    ]
+   ],
+   "floorColor": "#d3d3d3",
+   "planOnly": true
+  },
+  {
+   "id": "74458a67-d429-4295-9ca3-15c5bff3af87",
+   "name": "חדר 3.5×4.5 (ה)",
+   "points": [
+    [
+     780,
+     -982
+    ],
+    [
+     780,
+     -1332
+    ],
+    [
+     330,
+     -1332
+    ],
+    [
+     330,
+     -982
+    ]
+   ],
+   "floorColor": "#d3d3d3",
+   "planOnly": true
+  },
+  {
+   "id": "2b68807b-58f0-45cb-a96c-8769cc71314f",
+   "name": "חדר 3.5×4.5 (ד)",
+   "points": [
+    [
+     780,
+     -1352
+    ],
+    [
+     780,
+     -1702
+    ],
+    [
+     330,
+     -1702
+    ],
+    [
+     330,
+     -1352
+    ]
+   ],
+   "floorColor": "#d3d3d3",
+   "planOnly": true
+  },
+  {
+   "id": "023d8e1e-f357-40a1-b188-6ec9cb804849",
+   "name": "חדר 3.5×4.5 (ג)",
+   "points": [
+    [
+     780,
+     -1922
+    ],
+    [
+     780,
+     -2272
+    ],
+    [
+     330,
+     -2272
+    ],
+    [
+     330,
+     -1922
+    ]
+   ],
+   "floorColor": "#d3d3d3",
+   "planOnly": true
+  },
+  {
+   "id": "242d68b5-b92c-4973-9ed1-d61980b0f075",
+   "name": "חדר 4.5×3.5 (א)",
+   "points": [
+    [
+     1357,
+     -2192
+    ],
+    [
+     1357,
+     -2642
+    ],
+    [
+     1007,
+     -2642
+    ],
+    [
+     1007,
+     -2192
+    ]
+   ],
+   "floorColor": "#d3d3d3",
+   "planOnly": true
+  },
+  {
+   "id": "cc6dc15d-0056-45e1-b7e9-fec1c92d91b2",
+   "name": "חדר 3.5×4.5 (ב)",
+   "points": [
+    [
+     780,
+     -2292
+    ],
+    [
+     780,
+     -2642
+    ],
+    [
+     330,
+     -2642
+    ],
+    [
+     330,
+     -2292
+    ]
+   ],
+   "floorColor": "#d3d3d3",
+   "planOnly": true
+  },
+  {
+   "id": "9405d902-8841-48fb-a8d8-de97b9bfa821",
+   "name": "",
+   "points": [
+    [
+     1969,
+     -2640
+    ],
+    [
+     1969,
+     -2664
+    ],
+    [
+     1809,
+     -2664
+    ],
+    [
+     1809,
+     -2640
+    ]
+   ],
+   "floorColor": "#efe8d8",
+   "planOnly": true
+  },
+  {
+   "id": "3ee47cdf-13c6-4ba5-a5e1-81fa144c02e5",
+   "name": "",
+   "points": [
+    [
+     1377,
+     -2532
+    ],
+    [
+     1377,
+     -2642
+    ],
+    [
+     1357,
+     -2642
+    ],
+    [
+     1357,
+     -2532
+    ]
+   ],
+   "floorColor": "#d0c8ba",
+   "planOnly": true
+  },
+  {
+   "id": "9757430a-8a5e-4fca-b3a6-b1fa3e214f5c",
+   "name": "",
+   "points": [
+    [
+     1377,
+     -2207
+    ],
+    [
+     1377,
+     -2287
+    ],
+    [
+     1357,
+     -2287
+    ],
+    [
+     1357,
+     -2207
+    ]
+   ],
+   "floorColor": "#d0c8ba",
+   "planOnly": true
+  },
+  {
+   "id": "b25b68c6-b268-4ba2-94cd-7065dc0ebd17",
+   "name": "",
+   "points": [
+    [
+     987,
+     -2414
+    ],
+    [
+     987,
+     -2642
+    ],
+    [
+     800,
+     -2642
+    ],
+    [
+     800,
+     -2414
+    ]
+   ],
+   "floorColor": "#cfd3d6",
+   "planOnly": true
+  },
+  {
+   "id": "a893788c-becf-458d-a851-335655ae9e19",
+   "name": "",
+   "points": [
+    [
+     1007,
+     -2484
+    ],
+    [
+     1007,
+     -2564
+    ],
+    [
+     987,
+     -2564
+    ],
+    [
+     987,
+     -2484
+    ]
+   ],
+   "floorColor": "#cfd3d6",
+   "planOnly": true
+  },
+  {
+   "id": "904a96c5-9529-4380-9ed3-d28603ab5cf8",
+   "name": "",
+   "points": [
+    [
+     800,
+     -2474
+    ],
+    [
+     800,
+     -2554
+    ],
+    [
+     780,
+     -2554
+    ],
+    [
+     780,
+     -2474
+    ]
+   ],
+   "floorColor": "#cfd3d6",
+   "planOnly": true
+  },
+  {
+   "id": "d6859806-93a1-494f-b22b-7bf6e69371a0",
+   "name": "",
+   "points": [
+    [
+     927,
+     -2394
+    ],
+    [
+     927,
+     -2414
+    ],
+    [
+     847,
+     -2414
+    ],
+    [
+     847,
+     -2394
+    ]
+   ],
+   "floorColor": "#cfd3d6",
+   "planOnly": true
+  },
+  {
+   "id": "b72609b4-3ba7-45f2-8711-11aceb782f4f",
+   "name": "",
+   "points": [
+    [
+     800,
+     -1210
+    ],
+    [
+     800,
+     -982
+    ],
+    [
+     987,
+     -982
+    ],
+    [
+     987,
+     -1210
+    ]
+   ],
+   "floorColor": "#cfd3d6",
+   "planOnly": true
+  },
+  {
+   "id": "76e94ad4-69a8-4ca7-b72a-6d7942900b97",
+   "name": "",
+   "points": [
+    [
+     987,
+     -1140
+    ],
+    [
+     987,
+     -1060
+    ],
+    [
+     1007,
+     -1060
+    ],
+    [
+     1007,
+     -1140
+    ]
+   ],
+   "floorColor": "#cfd3d6",
+   "planOnly": true
+  },
+  {
+   "id": "971fabe9-a2a6-4b8d-8a41-f30a6c5f05aa",
+   "name": "",
+   "points": [
+    [
+     780,
+     -1150
+    ],
+    [
+     780,
+     -1070
+    ],
+    [
+     800,
+     -1070
+    ],
+    [
+     800,
+     -1150
+    ]
+   ],
+   "floorColor": "#cfd3d6",
+   "planOnly": true
+  },
+  {
+   "id": "3d8dc5d1-abdb-4663-9e72-aaba754d214e",
+   "name": "",
+   "points": [
+    [
+     847,
+     -1230
+    ],
+    [
+     847,
+     -1210
+    ],
+    [
+     927,
+     -1210
+    ],
+    [
+     927,
+     -1230
+    ]
+   ],
+   "floorColor": "#cfd3d6",
+   "planOnly": true
+  },
+  {
+   "id": "8ec4590c-bf68-46fe-9a06-32f7107b07fe",
+   "name": "",
+   "points": [
+    [
+     1367,
+     -1432
+    ],
+    [
+     1367,
+     -1572
+    ],
+    [
+     1347,
+     -1572
+    ],
+    [
+     1347,
+     -2042
+    ],
+    [
+     1367,
+     -2042
+    ],
+    [
+     1367,
+     -2192
+    ],
+    [
+     987,
+     -2192
+    ],
+    [
+     987,
+     -2394
+    ],
+    [
+     780,
+     -2394
+    ],
+    [
+     780,
+     -1230
+    ],
+    [
+     987,
+     -1230
+    ],
+    [
+     987,
+     -982
+    ],
+    [
+     1007,
+     -982
+    ],
+    [
+     1007,
+     -1432
+    ]
+   ],
+   "floorColor": "#d0c8ba",
+   "planOnly": true
   }
  ],
  "dimensions": [
@@ -2477,6 +3606,127 @@
    ],
    "offset": 20,
    "tag": "plan1"
+  },
+  {
+   "start": [
+    10,
+    -3001
+   ],
+   "end": [
+    2265,
+    -3001
+   ],
+   "offset": -60
+  },
+  {
+   "start": [
+    10,
+    -3001
+   ],
+   "end": [
+    10,
+    -662
+   ],
+   "offset": 60
+  },
+  {
+   "start": [
+    1977,
+    -1372
+   ],
+   "end": [
+    1977,
+    -2642
+   ],
+   "offset": 12
+  },
+  {
+   "start": [
+    1977,
+    -1392
+   ],
+   "end": [
+    1377,
+    -1392
+   ],
+   "offset": -12
+  },
+  {
+   "start": [
+    310,
+    -2662
+   ],
+   "end": [
+    1997,
+    -2662
+   ],
+   "offset": -60
+  },
+  {
+   "start": [
+    1997,
+    -2662
+   ],
+   "end": [
+    1997,
+    -962
+   ],
+   "offset": -40
+  },
+  {
+   "start": [
+    1143.5,
+    -3001
+   ],
+   "end": [
+    1143.5,
+    -2662
+   ],
+   "offset": 20
+  },
+  {
+   "start": [
+    1143.5,
+    -962
+   ],
+   "end": [
+    1143.5,
+    -662
+   ],
+   "offset": 20
+  },
+  {
+   "start": [
+    1997,
+    -1811.5
+   ],
+   "end": [
+    2265,
+    -1811.5
+   ],
+   "offset": 20
+  },
+  {
+   "start": [
+    10,
+    -1811.5
+   ],
+   "end": [
+    310,
+    -1811.5
+   ],
+   "offset": 20
+  },
+  {
+   "start": [
+    547,
+    -1722
+   ],
+   "end": [
+    547,
+    -1902
+   ],
+   "offset": -20
   }
  ],
  "notes": "הערות לתכנון\nמגרש: 22.55 × 23.39 מ' (527.44 מ\"ר)\nממ\"ד: אחד מחדרי הילדים - לתאם מול איש מקצוע\nמקלחת + שירותים צמודים לחדר הורים\nחדרי ילדים: כ-4.5 × 3.5 מ' (לבדוק מול ריהוט)\nממ\"ד: הדלת (100 ס\"מ, ציר דרומי) חוסמת כרגע מזווה ועמוד תנור במטבח - החלטה על שינוי המטבח בהמשך",
@@ -2616,6 +3866,48 @@
       -1602,
       1568
      ]
+    ]
+   ]
+  },
+  {
+   "name": "אפשרות: חדר 8",
+   "points": [
+    [
+     1357,
+     -1452
+    ],
+    [
+     1357,
+     -1802
+    ],
+    [
+     907,
+     -1802
+    ],
+    [
+     907,
+     -1452
+    ]
+   ]
+  },
+  {
+   "name": "אפשרות: חדר 7",
+   "points": [
+    [
+     1357,
+     -1822
+    ],
+    [
+     1357,
+     -2172
+    ],
+    [
+     907,
+     -2172
+    ],
+    [
+     907,
+     -1822
     ]
    ]
   }
@@ -15463,6 +16755,365 @@
    "plain": true,
    "tag": "area",
    "align": "right"
+  },
+  {
+   "rect": [
+    800,
+    -2642,
+    987,
+    -2414
+   ],
+   "label": "",
+   "color": "#e8e4dc"
+  },
+  {
+   "rect": [
+    800,
+    -2474,
+    847,
+    -2414
+   ],
+   "label": "ארון 60x47\n+\nכיור",
+   "color": "#7fb9d4"
+  },
+  {
+   "rect": [
+    927,
+    -2484,
+    987,
+    -2419
+   ],
+   "label": "מכונת כביסה\n+\nמייבש כביסה",
+   "color": "#a9c4d6"
+  },
+  {
+   "rect": [
+    800,
+    -2642,
+    890,
+    -2552
+   ],
+   "label": "מקלחון\n90x90",
+   "color": "#7fb9d4"
+  },
+  {
+   "line": [
+    [
+     880,
+     -2552
+    ],
+    [
+     820,
+     -2552
+    ]
+   ],
+   "label": "",
+   "color": "#2a6fb0",
+   "dx": -28,
+   "dy": 0,
+   "thick": 2
+  },
+  {
+   "line": [
+    [
+     855,
+     -2544
+    ],
+    [
+     807,
+     -2544
+    ]
+   ],
+   "label": "",
+   "color": "#2a6fb0",
+   "dx": 0,
+   "dy": 0,
+   "thick": 1.5,
+   "dash": true
+  },
+  {
+   "line": [
+    [
+     807,
+     -2544
+    ],
+    [
+     814.8,
+     -2548.5
+    ]
+   ],
+   "label": "",
+   "color": "#2a6fb0",
+   "dx": 0,
+   "dy": 0,
+   "thick": 1.5
+  },
+  {
+   "line": [
+    [
+     807,
+     -2544
+    ],
+    [
+     814.8,
+     -2539.5
+    ]
+   ],
+   "label": "",
+   "color": "#2a6fb0",
+   "dx": 0,
+   "dy": 0,
+   "thick": 1.5
+  },
+  {
+   "swing": {
+    "hinge": [
+     927,
+     -2484
+    ],
+    "r": 45,
+    "from": -7.853981633974483,
+    "to": -6.283185307179586
+   },
+   "color": "#7a8794"
+  },
+  {
+   "rect": [
+    800,
+    -1210,
+    987,
+    -982
+   ],
+   "label": "",
+   "color": "#e8e4dc"
+  },
+  {
+   "rect": [
+    800,
+    -1210,
+    847,
+    -1150
+   ],
+   "label": "ארון 60x47\n+\nכיור",
+   "color": "#7fb9d4"
+  },
+  {
+   "rect": [
+    927,
+    -1205,
+    987,
+    -1140
+   ],
+   "label": "מכונת כביסה\n+\nמייבש כביסה",
+   "color": "#a9c4d6"
+  },
+  {
+   "rect": [
+    800,
+    -1072,
+    890,
+    -982
+   ],
+   "label": "מקלחון\n90x90",
+   "color": "#7fb9d4"
+  },
+  {
+   "line": [
+    [
+     880,
+     -1072
+    ],
+    [
+     820,
+     -1072
+    ]
+   ],
+   "label": "",
+   "color": "#2a6fb0",
+   "dx": 28,
+   "dy": 0,
+   "thick": 2
+  },
+  {
+   "line": [
+    [
+     855,
+     -1080
+    ],
+    [
+     807,
+     -1080
+    ]
+   ],
+   "label": "",
+   "color": "#2a6fb0",
+   "dx": 0,
+   "dy": 0,
+   "thick": 1.5,
+   "dash": true
+  },
+  {
+   "line": [
+    [
+     807,
+     -1080
+    ],
+    [
+     814.8,
+     -1075.5
+    ]
+   ],
+   "label": "",
+   "color": "#2a6fb0",
+   "dx": 0,
+   "dy": 0,
+   "thick": 1.5
+  },
+  {
+   "line": [
+    [
+     807,
+     -1080
+    ],
+    [
+     814.8,
+     -1084.5
+    ]
+   ],
+   "label": "",
+   "color": "#2a6fb0",
+   "dx": 0,
+   "dy": 0,
+   "thick": 1.5
+  },
+  {
+   "swing": {
+    "hinge": [
+     927,
+     -1140
+    ],
+    "r": 45,
+    "from": 0,
+    "to": 1.5707963267948966
+   },
+   "color": "#7a8794"
+  },
+  {
+   "swing": {
+    "hinge": [
+     802,
+     -1712
+    ],
+    "r": 100,
+    "from": -4.71238898038469,
+    "to": -6.283185307179586,
+    "ccw": true
+   },
+   "color": "#b06a1a",
+   "dash": true
+  },
+  {
+   "swing": {
+    "hinge": [
+     802,
+     -1912
+    ],
+    "r": 100,
+    "from": -1.5707963267948966,
+    "to": 0
+   },
+   "color": "#b06a1a",
+   "dash": true
+  },
+  {
+   "line": [
+    [
+     907,
+     -1722
+    ],
+    [
+     907,
+     -1802
+    ]
+   ],
+   "color": "#2a6fb0",
+   "dash": true,
+   "over": true
+  },
+  {
+   "line": [
+    [
+     907,
+     -1822
+    ],
+    [
+     907,
+     -1902
+    ]
+   ],
+   "color": "#2a6fb0",
+   "dash": true,
+   "over": true
+  },
+  {
+   "rect": [
+    827,
+    -2570,
+    957,
+    -2470
+   ],
+   "label": "שירותים\nמקלחת\n⁦228×187⁩",
+   "color": "transparent",
+   "plain": true
+  },
+  {
+   "rect": [
+    827,
+    -1152,
+    957,
+    -1052
+   ],
+   "label": "שירותים\nמקלחת\n⁦228×187⁩",
+   "color": "transparent",
+   "plain": true
+  },
+  {
+   "line": [
+    [
+     821,
+     -2680
+    ],
+    [
+     821,
+     -2724
+    ]
+   ],
+   "color": "#e02020",
+   "thick": 8
+  },
+  {
+   "rect": [
+    1635,
+    -2971,
+    2215,
+    -2751
+   ],
+   "color": "transparent",
+   "label": "מלבן חוסם: 287 מ\"ר\nבפועל: 287 מ\"ר",
+   "plain": true,
+   "tag": "area",
+   "align": "right"
+  },
+  {
+   "rect": [
+    10,
+    -3091,
+    2265,
+    -3011
+   ],
+   "color": "#ffffff",
+   "plain": true,
+   "label": "עותק של הבית המזרחי, למשחק"
   }
  ],
  "extraLots": [
@@ -15549,6 +17200,28 @@
      2287
     ]
    ]
+  },
+  {
+   "name": "עותק למשחק",
+   "points": [
+    [
+     10,
+     -3001
+    ],
+    [
+     2265,
+     -3001
+    ],
+    [
+     2265,
+     -662
+    ],
+    [
+     10,
+     -662
+    ]
+   ],
+   "planOnly": true
   }
  ]
 }

@@ -107,7 +107,7 @@ export class PlanView2D extends Plugin {
     const noPlan = (d) => d.type === 'person' || d.type === 'light' || d.name === 'פח אשפה' || d.name === 'נייר טואלט';
     for (const it of app.furniture) {
       if (it.data.opening || noPlan(it.data)) continue;
-      if (!drawSymbol(ctx, it, (p) => this.toScreen(p), S)) poly(it.footprint(), 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
+      if (!it.data.planDash && !drawSymbol(ctx, it, (p) => this.toScreen(p), S)) poly(it.footprint(), 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
     }
     // items whose models are still loading (data only): a plain outline, replaced by the real symbol once built
     let waiting = false;
@@ -220,7 +220,7 @@ export class PlanView2D extends Plugin {
       const [px, py] = this.toScreen([it.data.x, it.data.y]);
       const w = it.data.width * this.scale, h = it.data.depth * this.scale;
       ctx.save(); ctx.translate(px, py); ctx.rotate(it.data.angle || 0);
-      if (it.data.planOutline) { ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.strokeRect(-w / 2, -h / 2, w, h); } else { ctx.fillStyle = c; ctx.fillRect(-w / 2, -h / 2, w, h); }
+      if (it.data.planOutline) { ctx.strokeStyle = c; ctx.lineWidth = it.data.planDash ? 2 : 3; if (it.data.planDash) ctx.setLineDash([10, 7]); ctx.strokeRect(-w / 2, -h / 2, w, h); } else { ctx.fillStyle = c; ctx.fillRect(-w / 2, -h / 2, w, h); }
       ctx.restore();
     }
     // door swing drawn for doors that are not wall openings (data.swingMark = {hinge:[x,y], r, from, to} in plan cm / radians)

@@ -31,6 +31,8 @@ export class Item {
   }
 
   async rebuild() {
+    // data.planOnly: a copy to play with in the 2D plan; nothing is built for it in 3D
+    if (this.data.planOnly) { this.clear(); this.place(); return; }
     this.clear();
     await this.build();
     this.place();

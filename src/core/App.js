@@ -249,7 +249,7 @@ export class App extends EventTarget {
 
     // lot boundary as a thin line on the grass
     const line = new THREE.Group();
-    for (const lot of this.lots) {
+    for (const lot of this.lots.filter((q) => !q.planOnly)) {
       const pts = lot.points.map(([x, y]) => new THREE.Vector3(x, 0.3, y));
       line.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffffff })));
     }
@@ -264,7 +264,7 @@ export class App extends EventTarget {
   // the rectangle around all the walls (plan coordinates, cm)
   wallBounds() {
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-    for (const w of this.house.walls) for (const [x, y] of [w.start, w.end]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    for (const w of this.house.walls.filter((q) => !q.planOnly)) for (const [x, y] of [w.start, w.end]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     return { x0, x1, y0, y1 };
   }
 
