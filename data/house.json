@@ -118,13 +118,13 @@
    "id": "80b753d6-f99b-4112-ba94-a53b36882b8c",
    "start": [
     920,
-    955
+    960
    ],
    "end": [
     1390,
-    955
+    960
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -617,7 +617,7 @@
     -4685,
     1968
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -630,7 +630,7 @@
     -4375,
     1968
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250,
    "joinStart": "6d1bbcc7-e2e3-4334-a134-7f8f41d5c32e"
   },
@@ -673,7 +673,7 @@
     -5030,
     873
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -699,7 +699,7 @@
     -4520,
     903
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -725,7 +725,7 @@
     -4030,
     873
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -738,7 +738,7 @@
     -3910,
     873
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -751,7 +751,7 @@
     -5030,
     903
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -777,7 +777,7 @@
     -4685,
     1253
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -790,7 +790,7 @@
     -4685,
     1603
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -803,7 +803,7 @@
     -3920,
     1253
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -816,7 +816,7 @@
     -3920,
     1603
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -829,7 +829,7 @@
     -4530,
     1743
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -842,7 +842,7 @@
     -4375,
     1743
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -855,7 +855,7 @@
     -4230,
     873
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250
   },
   {
@@ -962,14 +962,14 @@
   {
    "id": "3b8e5ba1-dd93-4e2f-9040-debf69991fd6",
    "start": [
-    1342,
+    1337,
     -1572
    ],
    "end": [
-    1342,
+    1337,
     -2042
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250,
    "planOnly": true
   },
