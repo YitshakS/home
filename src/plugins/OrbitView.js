@@ -83,7 +83,17 @@ export class OrbitView extends Plugin {
     if (Math.abs(this.zoomLeft - step) < 0.001) step = this.zoomLeft;
     this.zoomLeft -= step;
     const cam = this.app.camera, t = this.controls.target;
-    cam.position.sub(t).multiplyScalar(Math.exp(step)).add(t);
+    const dir = cam.position.clone().sub(t), dist = dir.length();
+    dir.normalize();
+    // a share of the distance, but close up it is taken of at least 150 cm, so the wheel never stops moving;
+    // nearer than 50 cm the looked-at point is pushed ahead instead (not down through the ground)
+    let next = dist + Math.max(dist, 150) * (Math.exp(step) - 1);
+    if (next < 50) {
+      const push = 50 - next;
+      if (t.y + dir.y * (50 - push) > 20) t.addScaledVector(dir, -push);
+      next = 50;
+    }
+    cam.position.copy(t).addScaledVector(dir, next);
   }
 
   // glide to half the distance, looking at the given point
