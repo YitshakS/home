@@ -263,11 +263,12 @@ export class PlanView2D extends Plugin {
     }
   }
 
-  // sketch {mirror:{from:[x0,y0,x1,y1], to:[x,y], skip:[groups or names]}}: the furniture standing inside `from`, drawn again (plan only, nothing is built)
+  // sketch {mirror:{from:[x0,y0,x1,y1], to:[x,y], skip:[groups or names]}}: the furniture that stood inside `from` (snapshot in items), drawn there (plan only, nothing is built)
   // turned a quarter anticlockwise (its west side faces south), with the turned rectangle's south-west corner at `to`
-  drawMirror(ctx, { from: [x0, y0, x1, y1], to: [tx, ty], skip = [], turn, shift }, noPlan, poly) {
+  drawMirror(ctx, { from: [x0, y0, x1, y1], to: [tx, ty], skip = [], turn, shift, items = [] }, noPlan, poly) {
     const app = this.app, S = this.scale;
-    const all = [...app.furniture.map((i) => i.data), ...(app.pendingPlan || []).filter((d) => !app.items.has(d.id))];
+    // items: a frozen copy of the furniture (in house.json), so moving things in the source house does not move them here
+    const all = items;
     for (const s of all) {
       // countertops are outlines (points), not a box around s.x, s.y
       if (s.points && !s.lazy && !skip.includes(s.group) && !skip.includes(s.name)) {
