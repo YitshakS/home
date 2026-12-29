@@ -3637,7 +3637,7 @@
   "type": "model",
   "name": "ספה Modern",
   "model": "models/glb/modern-sofa.glb",
-  "x": 1714.5,
+  "x": 1704.5,
   "y": 760,
   "elevation": 0,
   "width": 221,
@@ -8957,49 +8957,207 @@
   "group": "חדר א' - חלון"
  },
  {
-  "id": "a30ab6a4-025a-4398-95e5-b4eecf9d61e4",
-  "type": "model",
-  "name": "שירותים - קיר צפוני (מערב)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1830,
-  "y": 705,
+  "type": "countertop",
+  "name": "שירותים - קירות (גוף)",
+  "group": "שירותי אורחים",
+  "id": "5f9dc451-16c0-4125-9d89-b696401002ef",
   "elevation": 0,
-  "width": 10,
-  "depth": 10,
-  "height": 216.5,
-  "angle": 0,
+  "thickness": 207,
+  "points": [
+   [
+    1815,
+    700.3
+   ],
+   [
+    1840,
+    700.3
+   ],
+   [
+    1840,
+    720
+   ],
+   [
+    1835,
+    720
+   ],
+   [
+    1835,
+    800
+   ],
+   [
+    1990,
+    800
+   ],
+   [
+    1990,
+    820
+   ],
+   [
+    1815,
+    820
+   ]
+  ],
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0,
+  "wall": 20
  },
  {
-  "id": "b63c2086-625d-4bd1-98c2-4bcb07345663",
-  "type": "model",
-  "name": "שירותים - קיר מערבי",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1830,
-  "y": 755,
+  "type": "countertop",
+  "name": "שירותים - קיר צפוני מזרחי (גוף)",
+  "group": "שירותי אורחים",
+  "id": "d00e8e93-af78-4781-bb80-85463a5ddc5a",
   "elevation": 0,
-  "width": 10,
-  "depth": 90,
-  "height": 234.5,
-  "angle": 0,
+  "thickness": 207,
+  "points": [
+   [
+    1910,
+    700.3
+   ],
+   [
+    1990,
+    700.3
+   ],
+   [
+    1990,
+    720
+   ],
+   [
+    1910,
+    720
+   ]
+  ],
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0,
+  "wall": 20
  },
  {
-  "id": "00b3d29f-9edc-4d11-ab11-548e7651b3a9",
-  "type": "model",
-  "name": "שירותים - סגירה מתחת למדרגות (צפון)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1838.75,
-  "y": 705,
+  "type": "countertop",
+  "name": "שירותים - קירות מעל הדלת",
+  "group": "שירותי אורחים",
+  "id": "d9ef1b1d-c728-443b-8385-82bf4485a69c",
+  "elevation": 207,
+  "thickness": 9.5,
+  "points": [
+   [
+    1815,
+    700.3
+   ],
+   [
+    1990,
+    700.3
+   ],
+   [
+    1990,
+    720
+   ],
+   [
+    1835,
+    720
+   ],
+   [
+    1835,
+    800
+   ],
+   [
+    1990,
+    800
+   ],
+   [
+    1990,
+    820
+   ],
+   [
+    1815,
+    820
+   ]
+  ],
+  "color": "#ece9e2",
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0,
+  "planHide": true
+ },
+ {
+  "type": "countertop",
+  "name": "שירותים - השלמה מתחת למדרגות",
+  "group": "שירותי אורחים",
+  "id": "b0498540-977c-415a-bd45-1f1200525f56",
   "elevation": 216.5,
-  "width": 27.5,
-  "depth": 10,
-  "height": 18,
-  "angle": 0,
+  "thickness": 18,
+  "points": [
+   [
+    1815,
+    700.3
+   ],
+   [
+    1852.5,
+    700.3
+   ],
+   [
+    1852.5,
+    720
+   ],
+   [
+    1835,
+    720
+   ],
+   [
+    1835,
+    800
+   ],
+   [
+    1852.5,
+    800
+   ],
+   [
+    1852.5,
+    820
+   ],
+   [
+    1815,
+    820
+   ]
+  ],
   "color": "#ece9e2",
-  "group": "שירותי אורחים"
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0,
+  "planHide": true
+ },
+ {
+  "type": "countertop",
+  "name": "שירותים - השלמה עד המדרגה",
+  "group": "שירותי אורחים",
+  "id": "49e5fb28-ee85-45be-996d-c651f824052a",
+  "elevation": 234.5,
+  "thickness": 16.75,
+  "points": [
+   [
+    1815,
+    700.3
+   ],
+   [
+    1825,
+    700.3
+   ],
+   [
+    1825,
+    810
+   ],
+   [
+    1815,
+    810
+   ]
+  ],
+  "color": "#ece9e2",
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0,
+  "planHide": true
  },
  {
   "id": "addadc00-75e7-4e7c-bf14-7d8350c72ddf",
@@ -9007,26 +9165,11 @@
   "name": "שירותים - סגירה מתחת למדרגות (צפון)",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
   "x": 1866.25,
-  "y": 705,
+  "y": 710.15,
   "elevation": 216.5,
   "width": 27.5,
-  "depth": 10,
+  "depth": 19.7,
   "height": 1.25,
-  "angle": 0,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים"
- },
- {
-  "id": "d522a4a6-53ac-4ff1-837f-aeb1618925ba",
-  "type": "model",
-  "name": "שירותים - סגירה מתחת למדרגות (דרום)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1838.75,
-  "y": 805,
-  "elevation": 216.5,
-  "width": 27.5,
-  "depth": 10,
-  "height": 18,
   "angle": 0,
   "color": "#ece9e2",
   "group": "שירותי אורחים"
@@ -9037,10 +9180,10 @@
   "name": "שירותים - סגירה מתחת למדרגות (דרום)",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
   "x": 1866.25,
-  "y": 805,
+  "y": 810,
   "elevation": 216.5,
   "width": 27.5,
-  "depth": 10,
+  "depth": 20,
   "height": 1.25,
   "angle": 0,
   "color": "#ece9e2",
@@ -9052,71 +9195,11 @@
   "name": "שירותים - קיר מסגרת המיכל",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
   "x": 1978,
-  "y": 757.5,
+  "y": 760,
   "elevation": 0,
   "width": 20,
   "depth": 60,
   "height": 120,
-  "angle": 0,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים"
- },
- {
-  "id": "4e190aa1-3cf5-4f68-a7d0-357316f04c80",
-  "type": "model",
-  "name": "שירותים - קיר צפוני (מזרח)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1952.5,
-  "y": 705,
-  "elevation": 0,
-  "width": 75,
-  "depth": 10,
-  "height": 216.5,
-  "angle": 0,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים"
- },
- {
-  "id": "09bcf76a-4893-4648-9c19-192c2b32f4b9",
-  "type": "model",
-  "name": "שירותים - משקוף",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1875,
-  "y": 705,
-  "elevation": 207,
-  "width": 80,
-  "depth": 10,
-  "height": 9.5,
-  "angle": 0,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים"
- },
- {
-  "id": "87a35ce5-4618-446d-a31c-eb76f5beeafc",
-  "type": "model",
-  "name": "שירותים - משקוף (צד)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1837.5,
-  "y": 705,
-  "elevation": 0,
-  "width": 5,
-  "depth": 10,
-  "height": 207,
-  "angle": 0,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים"
- },
- {
-  "id": "4d1ecc84-59d7-409d-a1a9-d9d9def776e4",
-  "type": "model",
-  "name": "שירותים - משקוף (צד)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1912.5,
-  "y": 705,
-  "elevation": 0,
-  "width": 5,
-  "depth": 10,
-  "height": 207,
   "angle": 0,
   "color": "#ece9e2",
   "group": "שירותי אורחים"
@@ -9127,7 +9210,7 @@
   "name": "אסלה תלויה",
   "model": "models/glb/sensia-wall-hung-toilet.glb",
   "x": 1940,
-  "y": 757.5,
+  "y": 760,
   "elevation": 4,
   "width": 37,
   "depth": 56,
@@ -9148,7 +9231,7 @@
   "type": "light",
   "name": "מנורה - שירותי אורחים",
   "x": 1940,
-  "y": 757.5,
+  "y": 760,
   "elevation": 211.5,
   "width": 18,
   "depth": 30,
@@ -9165,7 +9248,7 @@
   "name": "פח אשפה",
   "model": "models/glb/trash-can.glb",
   "x": 1945,
-  "y": 725.5,
+  "y": 730.5,
   "elevation": 0,
   "width": 21,
   "depth": 25,
@@ -9179,7 +9262,7 @@
   "name": "נייר טואלט",
   "model": "models/glb/toilet-paper-holder.glb",
   "x": 1925,
-  "y": 715.5,
+  "y": 725.5,
   "elevation": 68,
   "width": 9.5,
   "depth": 10.7,
@@ -9776,7 +9859,7 @@
   "name": "אדם (בדיקת מרווחים)",
   "model": "models/glb/cool_man.glb",
   "x": 1944,
-  "y": 757.5,
+  "y": 760,
   "elevation": 0,
   "angle": 1.5707963267948966,
   "height": 175,
@@ -10093,21 +10176,6 @@
   "color": "#ece9e2"
  },
  {
-  "id": "8af89865-2f44-4a21-9446-b5a0c37ffdb9",
-  "type": "model",
-  "name": "שירותים - קיר דרומי (המשך קיר גרם המדרגות)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1907.5,
-  "y": 805,
-  "elevation": 0,
-  "width": 165,
-  "depth": 10,
-  "height": 216.5,
-  "angle": 0,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים"
- },
- {
   "id": "bb4840b8-73d1-4bc9-9659-e11cf8e59c76",
   "type": "model",
   "name": "Double window",
@@ -10200,7 +10268,7 @@
   "name": "מקלחון 90x90 - שירותי הורים",
   "model": "models/glb/shower-cabin.glb",
   "x": 1852,
-  "y": 855,
+  "y": 865,
   "elevation": 0,
   "width": 90,
   "depth": 90,
@@ -17934,45 +18002,219 @@
   "mirrored": true
  },
  {
-  "id": "ae24753e-b132-4075-b2db-d40e3946cd70",
-  "type": "model",
-  "name": "שירותים - קיר צפוני (מערב)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1372,
-  "y": -2482,
-  "elevation": 0,
-  "width": 10,
-  "depth": 10,
-  "height": 216.5,
-  "angle": 1.5707963267948966,
-  "color": "#ece9e2",
+  "type": "countertop",
+  "name": "שירותים - קירות (גוף)",
   "group": "שירותי אורחים",
-  "planOnly": true,
-  "mirrored": true
+  "id": "e4c4740e-c085-4833-8d92-cd2c2535a4e9",
+  "elevation": 0,
+  "thickness": 207,
+  "points": [
+   [
+    1376.7,
+    -2467
+   ],
+   [
+    1376.7,
+    -2492
+   ],
+   [
+    1357,
+    -2492
+   ],
+   [
+    1357,
+    -2487
+   ],
+   [
+    1277,
+    -2487
+   ],
+   [
+    1277,
+    -2642
+   ],
+   [
+    1257,
+    -2642
+   ],
+   [
+    1257,
+    -2467
+   ]
+  ],
+  "color": "#ece9e2",
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0,
+  "wall": 20,
+  "planOnly": true
  },
  {
-  "id": "9327c7a4-46c8-485d-bfec-3a955439f2a1",
-  "type": "model",
-  "name": "שירותים - קיר מערבי",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1322,
-  "y": -2482,
-  "elevation": 0,
-  "width": 10,
-  "depth": 90,
-  "height": 234.5,
-  "angle": 1.5707963267948966,
-  "color": "#ece9e2",
+  "type": "countertop",
+  "name": "שירותים - קיר צפוני מזרחי (גוף)",
   "group": "שירותי אורחים",
-  "planOnly": true,
-  "mirrored": true
+  "id": "64112e02-48ee-4722-92c1-3fa98117ad2d",
+  "elevation": 0,
+  "thickness": 207,
+  "points": [
+   [
+    1376.7,
+    -2562
+   ],
+   [
+    1376.7,
+    -2642
+   ],
+   [
+    1357,
+    -2642
+   ],
+   [
+    1357,
+    -2562
+   ]
+  ],
+  "color": "#ece9e2",
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0,
+  "wall": 20,
+  "planOnly": true
+ },
+ {
+  "type": "countertop",
+  "name": "שירותים - קירות מעל הדלת",
+  "group": "שירותי אורחים",
+  "id": "277a0f90-e2e4-4dcd-be82-a5fc0c782c42",
+  "elevation": 207,
+  "thickness": 9.5,
+  "points": [
+   [
+    1376.7,
+    -2467
+   ],
+   [
+    1376.7,
+    -2642
+   ],
+   [
+    1357,
+    -2642
+   ],
+   [
+    1357,
+    -2487
+   ],
+   [
+    1277,
+    -2487
+   ],
+   [
+    1277,
+    -2642
+   ],
+   [
+    1257,
+    -2642
+   ],
+   [
+    1257,
+    -2467
+   ]
+  ],
+  "color": "#ece9e2",
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0,
+  "planHide": true,
+  "planOnly": true
+ },
+ {
+  "type": "countertop",
+  "name": "שירותים - השלמה מתחת למדרגות",
+  "group": "שירותי אורחים",
+  "id": "b96eaffc-cbd5-4957-8578-e4928876ba0a",
+  "elevation": 216.5,
+  "thickness": 18,
+  "points": [
+   [
+    1376.7,
+    -2467
+   ],
+   [
+    1376.7,
+    -2504.5
+   ],
+   [
+    1357,
+    -2504.5
+   ],
+   [
+    1357,
+    -2487
+   ],
+   [
+    1277,
+    -2487
+   ],
+   [
+    1277,
+    -2504.5
+   ],
+   [
+    1257,
+    -2504.5
+   ],
+   [
+    1257,
+    -2467
+   ]
+  ],
+  "color": "#ece9e2",
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0,
+  "planHide": true,
+  "planOnly": true
+ },
+ {
+  "type": "countertop",
+  "name": "שירותים - השלמה עד המדרגה",
+  "group": "שירותי אורחים",
+  "id": "3d502340-2847-4c32-a527-2eac4e6721f5",
+  "elevation": 234.5,
+  "thickness": 16.75,
+  "points": [
+   [
+    1376.7,
+    -2467
+   ],
+   [
+    1376.7,
+    -2477
+   ],
+   [
+    1267,
+    -2477
+   ],
+   [
+    1267,
+    -2467
+   ]
+  ],
+  "color": "#ece9e2",
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0,
+  "planHide": true,
+  "planOnly": true
  },
  {
   "id": "05b8a381-44f7-4216-8d9d-eba980c79f80",
   "type": "model",
   "name": "שירותים - קיר מסגרת המיכל",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1319.5,
+  "x": 1317,
   "y": -2630,
   "elevation": 0,
   "width": 20,
@@ -17985,45 +18227,11 @@
   "mirrored": true
  },
  {
-  "id": "8c85390d-7f6d-42f8-8b64-80a0e811b8f2",
-  "type": "model",
-  "name": "שירותים - קיר צפוני (מזרח)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1372,
-  "y": -2604.5,
-  "elevation": 0,
-  "width": 75,
-  "depth": 10,
-  "height": 216.5,
-  "angle": 1.5707963267948966,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים",
-  "planOnly": true,
-  "mirrored": true
- },
- {
-  "id": "679c47ac-6d03-4445-86f5-bfc3bd5938ab",
-  "type": "model",
-  "name": "שירותים - משקוף",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1372,
-  "y": -2527,
-  "elevation": 207,
-  "width": 80,
-  "depth": 10,
-  "height": 9.5,
-  "angle": 1.5707963267948966,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים",
-  "planOnly": true,
-  "mirrored": true
- },
- {
   "id": "e69ef429-7ac4-422f-81bd-fe715015102e",
   "type": "model",
   "name": "אסלה תלויה",
   "model": "models/glb/sensia-wall-hung-toilet.glb",
-  "x": 1319.5,
+  "x": 1317,
   "y": -2592,
   "elevation": 4,
   "width": 37,
@@ -18046,7 +18254,7 @@
   "id": "464b6afa-8ecf-493c-90e2-9da94ba33e29",
   "type": "light",
   "name": "מנורה - שירותי אורחים",
-  "x": 1319.5,
+  "x": 1317,
   "y": -2592,
   "elevation": 211.5,
   "width": 18,
@@ -18066,7 +18274,7 @@
   "type": "model",
   "name": "פח אשפה",
   "model": "models/glb/trash-can.glb",
-  "x": 1351.5,
+  "x": 1346.5,
   "y": -2597,
   "elevation": 0,
   "width": 21,
@@ -18082,7 +18290,7 @@
   "type": "model",
   "name": "נייר טואלט",
   "model": "models/glb/toilet-paper-holder.glb",
-  "x": 1361.5,
+  "x": 1351.5,
   "y": -2577,
   "elevation": 68,
   "width": 9.5,
@@ -18756,7 +18964,7 @@
   "type": "person",
   "name": "אדם (בדיקת מרווחים)",
   "model": "models/glb/cool_man.glb",
-  "x": 1319.5,
+  "x": 1317,
   "y": -2596,
   "elevation": 0,
   "angle": 0,
@@ -18884,65 +19092,16 @@
   "mirrored": true
  },
  {
-  "id": "3ab4af00-b239-4ce6-a90c-88075c766ab6",
-  "type": "model",
-  "name": "שירותים - קיר דרומי (המשך קיר גרם המדרגות)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1272,
-  "y": -2559.5,
-  "elevation": 0,
-  "width": 165,
-  "depth": 10,
-  "height": 216.5,
-  "angle": 1.5707963267948966,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים",
-  "planOnly": true,
-  "mirrored": true
- },
- {
-  "id": "6a4dd08b-bffd-4b16-8da7-5ebafcdfdf95",
-  "type": "model",
-  "name": "שירותים - סגירה מתחת למדרגות (צפון)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1372,
-  "y": -2490.75,
-  "elevation": 216.5,
-  "width": 27.5,
-  "depth": 10,
-  "height": 18,
-  "angle": 1.5707963267948966,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים",
-  "planOnly": true
- },
- {
   "id": "d05a7ad3-6f30-4743-bd08-1e8ebe3b3197",
   "type": "model",
   "name": "שירותים - סגירה מתחת למדרגות (צפון)",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1372,
+  "x": 1366.85,
   "y": -2518.25,
   "elevation": 216.5,
   "width": 27.5,
-  "depth": 10,
+  "depth": 19.7,
   "height": 1.25,
-  "angle": 1.5707963267948966,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים",
-  "planOnly": true
- },
- {
-  "id": "a9aa08b7-9f0b-44d6-b39a-425f02e20eaa",
-  "type": "model",
-  "name": "שירותים - סגירה מתחת למדרגות (דרום)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1272,
-  "y": -2490.75,
-  "elevation": 216.5,
-  "width": 27.5,
-  "depth": 10,
-  "height": 18,
   "angle": 1.5707963267948966,
   "color": "#ece9e2",
   "group": "שירותי אורחים",
@@ -18953,44 +19112,12 @@
   "type": "model",
   "name": "שירותים - סגירה מתחת למדרגות (דרום)",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1272,
+  "x": 1267,
   "y": -2518.25,
   "elevation": 216.5,
   "width": 27.5,
-  "depth": 10,
+  "depth": 20,
   "height": 1.25,
-  "angle": 1.5707963267948966,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים",
-  "planOnly": true
- },
- {
-  "id": "17c7be50-2c41-4864-ad10-d64a5e510a2f",
-  "type": "model",
-  "name": "שירותים - משקוף (צד)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1372,
-  "y": -2489.5,
-  "elevation": 0,
-  "width": 5,
-  "depth": 10,
-  "height": 207,
-  "angle": 1.5707963267948966,
-  "color": "#ece9e2",
-  "group": "שירותי אורחים",
-  "planOnly": true
- },
- {
-  "id": "0a97f6f5-4107-42c7-9398-b97f515adc6d",
-  "type": "model",
-  "name": "שירותים - משקוף (צד)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1372,
-  "y": -2564.5,
-  "elevation": 0,
-  "width": 5,
-  "depth": 10,
-  "height": 207,
   "angle": 1.5707963267948966,
   "color": "#ece9e2",
   "group": "שירותי אורחים",
@@ -19097,7 +19224,7 @@
   "type": "model",
   "name": "מקלחון 90x90 - שירותי הורים",
   "model": "models/glb/shower-cabin.glb",
-  "x": 1222,
+  "x": 1212,
   "y": -2504,
   "elevation": 0,
   "width": 90,

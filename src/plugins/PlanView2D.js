@@ -6,6 +6,16 @@ import { assetURL } from '../core/assets.js';
 // Floor plan drawn from the same data: rooms with areas, walls, doors/windows, furniture outlines,
 // dimension lines. Edit by dragging (furniture, walls, room corners), measure between any two points,
 // and print to PDF.
+// walls are coloured by their thickness (cm), with a legend in the corner
+const WALL_COLORS = { 5: '#f2b705', 6: '#868e96', 8: '#15aabf', 10: '#1c7ed6', 12: '#e64980', 14: '#8d5524', 15: '#f76707', 20: '#2f9e44', 30: '#e03131', 40: '#7048e8' };
+// wall pieces that are items: an east or west wall is as thick as its width, any other as its depth (a long 'thickness' means the piece lies the other way)
+const itemWall = (d) => {
+  if (d.wall) return d.wall; // a wall drawn as one outline says its thickness
+  if (!/קיר/.test(d.name || '')) return 0;
+  const t = /קיר (מערבי|מזרחי)/.test(d.name) ? d.width : d.depth;
+  return Math.round(t > 20 ? Math.min(d.width, d.depth) : t);
+};
+
 export class PlanView2D extends Plugin {
   static id = 'plan';
 
@@ -99,14 +109,19 @@ export class PlanView2D extends Plugin {
       ctx.fillText(s, x, y);
     };
 
+    const used = new Set(); // wall thicknesses drawn, for the legend
+    const wallColor = (th) => { const n = Math.round(th); used.add(n); return WALL_COLORS[n] || '#000000'; };
+    const itemColor = (d, pts) => { const th = itemWall(d); if (!th) return false; const col = wallColor(th); poly(pts, col, col, 1); return true; };
+
     for (const lot of app.lots) poly(lot.points, '#eef6e8', '#5c8f45', 1.5);
     for (const r of app.rooms) {
       poly(r.data.points, app.floorOverride || r.data.floorColor, null);
     }
     // not drawn on the plan: people (clearance test), ceiling lights, bins and toilet-paper holders
-    const noPlan = (d) => d.type === 'person' || d.type === 'light' || d.name === 'פח אשפה' || d.name === 'נייר טואלט';
+    const noPlan = (d) => d.planHide || d.type === 'person' || d.type === 'light' || d.name === 'פח אשפה' || d.name === 'נייר טואלט';
     for (const it of app.furniture) {
       if (it.data.opening || noPlan(it.data)) continue;
+      if (itemColor(it.data, it.footprint())) continue;
       if (!it.data.planDash && !drawSymbol(ctx, it, (p) => this.toScreen(p), S)) poly(it.footprint(), 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
     }
     // items whose models are still loading (data only): a plain outline, replaced by the real symbol once built
@@ -115,7 +130,8 @@ export class PlanView2D extends Plugin {
       if (d.opening || noPlan(d) || app.items.has(d.id)) continue;
       waiting = true;
       const { x = 0, y = 0, width = 0, depth = 0, angle = 0 } = d, c = Math.cos(angle), s = Math.sin(angle);
-      poly([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + (u * width / 2) * c - (v * depth / 2) * s, y + (u * width / 2) * s + (v * depth / 2) * c]), 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
+      const pts = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [x + (u * width / 2) * c - (v * depth / 2) * s, y + (u * width / 2) * s + (v * depth / 2) * c]);
+      if (!itemColor(d, pts)) poly(pts, 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
     }
     if (waiting && !forPrint && !this.waitTimer) this.waitTimer = setTimeout(() => { this.waitTimer = null; if (this.isOpen) this.draw(); }, 700);
     // room names, areas and sizes are drawn after the furniture, so they stay on top of it
@@ -131,7 +147,7 @@ export class PlanView2D extends Plugin {
       text(`${cm(d0)}x${cm(d1)}`, c, fs * 0.85, '#33464f', false, 'ltr');
       text(`${(r.area() / 10000).toFixed(2)} מ"ר`, [c[0], c[1] + fs * 1.1], fs * 0.85, '#33464f');
     }
-    for (const w of app.walls) poly(w.footprint(), '#3c3f42', '#3c3f42', 1); // the thin outline closes the hairline gaps where two walls meet
+    for (const w of app.walls) { const col = wallColor(w.data.thickness); poly(w.footprint(), col, col, 1); } // the thin outline closes the hairline gaps where two walls meet
     for (const w of app.walls) this.drawOpenings(ctx, w);
     // sketch (data.house.sketch = [{rect:[x0,y0,x1,y1], label, color} | {line:[[x,y],[x,y]], label, color}]): a proposal drawn over the plan, not built
     for (const k of app.house.sketch || []) {
@@ -170,10 +186,11 @@ export class PlanView2D extends Plugin {
         ctx.fillStyle = '#ffffff'; ctx.fillRect(0, -t / 2, len, t); ctx.strokeStyle = '#1d2226'; ctx.lineWidth = 1; ctx.strokeRect(0, -t / 2, len, t);
         ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(len, 0); ctx.stroke(); ctx.restore();
       } else if (k.mirror) {
-        this.drawMirror(ctx, k.mirror, noPlan, poly);
+        this.drawMirror(ctx, k.mirror, noPlan, poly, itemColor);
       } else if (k.line && !k.over) {
         const [a0, b0] = this.toScreen(k.line[0]), [a1, b1] = this.toScreen(k.line[1]);
-        ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = k.thick ? k.thick * S : 4; ctx.lineCap = k.thick ? 'butt' : 'round'; if (k.dash) ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.moveTo(a0, b0); ctx.lineTo(a1, b1); ctx.stroke(); ctx.restore();
+        const isWall = !k.dash && (k.thick >= 10 || (k.thick >= 5 && k.color === '#3c3f42'));
+        ctx.save(); ctx.strokeStyle = isWall ? wallColor(k.thick) : col; ctx.lineWidth = k.thick ? k.thick * S : 4; ctx.lineCap = k.thick ? 'butt' : 'round'; if (k.dash) ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.moveTo(a0, b0); ctx.lineTo(a1, b1); ctx.stroke(); ctx.restore();
         if (k.label) text(k.label, [(a0 + a1) / 2 + (k.dx || 0), (b0 + b1) / 2 + (k.dy ?? 12)], fs, col, true);
       }
     }
@@ -261,11 +278,20 @@ export class PlanView2D extends Plugin {
       const [sx, sy] = this.toScreen(b);
       text(`Δx ${Math.abs(b[0] - a[0]).toFixed(1)}  Δy ${Math.abs(b[1] - a[1]).toFixed(1)}`, [sx, sy + 18], 12, '#d0021b', false, 'ltr');
     }
+
+    const list = [...used].sort((a, b) => a - b);
+    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(8, 8, 118, 30 + list.length * 20);
+    ctx.strokeStyle = '#9a9a9a'; ctx.lineWidth = 1; ctx.strokeRect(8, 8, 118, 30 + list.length * 20);
+    text('עובי קיר (ס"מ)', [67, 22], 12, '#222', true);
+    list.forEach((th, i) => {
+      ctx.fillStyle = WALL_COLORS[th] || '#000000'; ctx.fillRect(86, 37 + i * 20, 30, 12);
+      text(String(th), [70, 43 + i * 20], 12, '#222', false, 'ltr');
+    });
   }
 
   // sketch {mirror:{from:[x0,y0,x1,y1], to:[x,y], skip:[groups or names]}}: the furniture that stood inside `from` (snapshot in items), drawn there (plan only, nothing is built)
   // turned a quarter anticlockwise (its west side faces south), with the turned rectangle's south-west corner at `to`
-  drawMirror(ctx, { from: [x0, y0, x1, y1], to: [tx, ty], skip = [], turn, shift, items = [] }, noPlan, poly) {
+  drawMirror(ctx, { from: [x0, y0, x1, y1], to: [tx, ty], skip = [], turn, shift, items = [] }, noPlan, poly, itemColor) {
     const app = this.app, S = this.scale;
     // items: a frozen copy of the furniture (in house.json), so moving things in the source house does not move them here
     const all = items;
@@ -285,6 +311,7 @@ export class PlanView2D extends Plugin {
       for (const m of shift || []) if (new RegExp(m.match).test(s.name || '')) { d.x += m.by[0]; d.y += m.by[1]; }
       const c = Math.cos(d.angle), n = Math.sin(d.angle), w = d.width || 0, h = d.depth || 0;
       const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [d.x + (u * w / 2) * c - (v * h / 2) * n, d.y + (u * w / 2) * n + (v * h / 2) * c]);
+      if (itemColor(d, corners)) continue;
       if (!drawSymbol(ctx, { data: d }, (q) => this.toScreen(q), S)) poly(corners, 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
       if (d.planColor) poly(corners, d.planOutline ? null : d.planColor, d.planOutline ? d.planColor : null, 3);
     }

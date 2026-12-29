@@ -33,8 +33,8 @@ export class Light extends Item {
       light.shadow.mapSize.set(512, 512);
       light.shadow.camera.near = 2;
       light.shadow.camera.far = d.range;
-      light.shadow.bias = -0.002;
-      light.shadow.normalBias = 0.5;
+      light.shadow.bias = 0.004; // a negative bias let a hairline of light through outside, along the corner of two walls
+      light.shadow.normalBias = 0;
     }
     this.object.add(light);
   }

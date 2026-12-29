@@ -226,7 +226,7 @@ export class App extends EventTarget {
     const half = this.houseHalfSpan();
     sc.left = -half; sc.right = half; sc.top = half; sc.bottom = -half; sc.near = 100; sc.far = 5000;
     sun.shadow.bias = -0.0004;
-    sun.shadow.normalBias = 0.6;
+    sun.shadow.normalBias = 2.5; // at this shadow-map resolution less than this stripes the walls with their own shadow
     this.scene.add(sun, sun.target);
 
     // ground: grass all around, the lot itself is the same grass
