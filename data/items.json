@@ -5,7 +5,7 @@
   "name": "Double window",
   "model": "models/obj/doors-windows/double-window/model.obj",
   "x": 1995.4999,
-  "y": 757.5,
+  "y": 706.5,
   "elevation": 120,
   "width": 60,
   "depth": 34.00075,
@@ -3637,7 +3637,7 @@
   "type": "model",
   "name": "ספה Modern",
   "model": "models/glb/modern-sofa.glb",
-  "x": 1714.5,
+  "x": 1676.5,
   "y": 760,
   "elevation": 0,
   "width": 221,
@@ -6893,13 +6893,13 @@
   "type": "model",
   "name": "מתלה מגבת",
   "model": "models/glb/towel_rack.glb",
-  "x": 1985.6,
-  "y": 661,
+  "x": 1959,
+  "y": 644.6,
   "elevation": 76,
   "width": 8.8,
   "depth": 60,
   "height": 47.9,
-  "angle": 3.141592653589793,
+  "angle": -1.5707963267948966,
   "group": "נטילה",
   "squeeze": {
    "by": 20,
@@ -7081,7 +7081,8 @@
   "group": "הצעת מדרגות",
   "planColor": "#1d9e75",
   "planOutline": true,
-  "planDash": true
+  "planDash": true,
+  "planOnly": true
  },
  {
   "id": "ffcbba14-8dd5-44d1-b6d9-09f9a223c909",
@@ -7117,7 +7118,7 @@
   "id": "fc448df6-3f43-4a1a-9776-4da0386694d2",
   "type": "armchair",
   "name": "כורסה",
-  "x": 1533.5,
+  "x": 1495.5,
   "y": 715,
   "elevation": 0,
   "angle": 3.9269908,
@@ -7412,7 +7413,8 @@
    "bothSides": true
   },
   "hinge": -1,
-  "swing": 1
+  "swing": 1,
+  "planOnly": true
  },
  {
   "id": "83ec3f55-814c-4b6f-b437-6e20b7ea0e14",
@@ -7430,7 +7432,8 @@
    "wallThickness": 0.7352941,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "32ad71e6-42b2-486f-a1c5-b98d06ff49b0",
@@ -7448,7 +7451,8 @@
    "wallThickness": 0.7352941,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "323da7ad-5f1b-4579-bd39-24af3dfae53b",
@@ -7466,7 +7470,8 @@
    "wallThickness": 0.7352941,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "8eb5c8ee-ef80-418c-8dab-aa0f857ed277",
@@ -7484,7 +7489,8 @@
    "wallThickness": 0.7352941,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "81ff9aab-f36e-481e-8b3b-70641d7c62ad",
@@ -7502,7 +7508,8 @@
    "wallThickness": 0.7352941,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "abae7193-4f04-4d52-a324-3d77abdd7b92",
@@ -7520,7 +7527,8 @@
    "wallThickness": 0.7352941,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "fae05e13-7ddd-49d5-81aa-3ff61df3e709",
@@ -7538,7 +7546,8 @@
    "wallThickness": 0.7352941,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "cc192158-b6f4-4836-92a0-12d0b9ae0d97",
@@ -8585,7 +8594,8 @@
    "wallThickness": 0.51724136,
    "wallDistance": 0.06896552,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "2df2e49b-1e92-4617-ab01-0f6e2d013b99",
@@ -8603,7 +8613,8 @@
    "wallThickness": 0.51724136,
    "wallDistance": 0.06896552,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "99114ec5-b2b4-4ed8-b17f-fa0650c56ae6",
@@ -8621,7 +8632,8 @@
    "wallThickness": 0.51724136,
    "wallDistance": 0.06896552,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "8dd85194-1a1e-4eb4-9d83-4b289cfc9d8c",
@@ -8639,7 +8651,8 @@
    "wallThickness": 0.51724136,
    "wallDistance": 0.06896552,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "d9700198-7ef0-4684-aa8d-d0c35866657e",
@@ -8657,7 +8670,8 @@
    "wallThickness": 0.51724136,
    "wallDistance": 0.06896552,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "de1ac033-f0cf-48f8-8b5c-db62e2a5a56d",
@@ -8675,7 +8689,8 @@
    "wallThickness": 0.51724136,
    "wallDistance": 0.06896552,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "9f6f5dce-052b-406d-a4df-5d22874f392d",
@@ -8693,7 +8708,8 @@
    "wallThickness": 0.51724136,
    "wallDistance": 0.06896552,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "59c84301-2f15-4b2b-ab2d-74ab17c65000",
@@ -8711,7 +8727,8 @@
    "wallThickness": 0.51724136,
    "wallDistance": 0.06896552,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "6210d836-0a24-4e46-8e06-052a74542e6d",
@@ -8729,7 +8746,8 @@
    "wallThickness": 0.51724136,
    "wallDistance": 0.06896552,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "6dc480fa-2ebe-4577-b3c4-61c87efefd7f",
@@ -8747,7 +8765,8 @@
    "wallThickness": 0.51724136,
    "wallDistance": 0.06896552,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "c86620fb-4bbd-48c0-b312-a98e31faa0b8",
@@ -8765,7 +8784,8 @@
    "wallThickness": 0.51724136,
    "wallDistance": 0.06896552,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "86e1b43d-aec6-4a73-ae64-be6de166f1c6",
@@ -8783,7 +8803,8 @@
    "wallThickness": 0.7352941,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "c220f726-8e2d-4e12-b7b9-55bf5a04e60f",
@@ -8801,7 +8822,8 @@
    "wallThickness": 0.7352941,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "4d2d6b75-2fe7-47b6-b9b7-e881ce8fb259",
@@ -8819,7 +8841,8 @@
    "wallThickness": 0.7352941,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "a18d5175-ebfe-4dde-96da-7308f0cf2e48",
@@ -8837,7 +8860,8 @@
    "wallThickness": 0.7352941,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "755cccd2-e757-426e-b611-38917824ece7",
@@ -8855,7 +8879,8 @@
    "wallThickness": 0.7352941,
    "wallDistance": 0,
    "bothSides": true
-  }
+  },
+  "planOnly": true
  },
  {
   "id": "7a88704f-0634-440c-9d1f-ef219dece07e",
@@ -8950,36 +8975,75 @@
   "thickness": 207,
   "points": [
    [
-    1825,
-    700.3
+    1787,
+    649.3
    ],
    [
     1850,
-    700.3
+    649.3
    ],
    [
     1850,
-    720
+    669
    ],
    [
-    1845,
-    720
+    1807,
+    669
    ],
    [
-    1845,
-    800
-   ],
-   [
-    1990,
-    800
+    1807,
+    749
    ],
    [
     1990,
-    820
+    749
    ],
    [
-    1825,
-    820
+    1990,
+    769
+   ],
+   [
+    1807,
+    769
+   ],
+   [
+    1807,
+    810
+   ],
+   [
+    1787,
+    810
+   ]
+  ],
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
+  "x": 0,
+  "y": 0,
+  "wall": 20
+ },
+ {
+  "type": "countertop",
+  "name": "שירותי הורים - קיר מערבי (מתחת למדרגות)",
+  "group": "שירותי אורחים",
+  "id": "b3c4c736-7d05-442b-9af6-f4a15a494f3e",
+  "elevation": 0,
+  "thickness": 150.75,
+  "points": [
+   [
+    1787,
+    810
+   ],
+   [
+    1807,
+    810
+   ],
+   [
+    1807,
+    920
+   ],
+   [
+    1787,
+    920
    ]
   ],
   "color": "#f1eee8",
@@ -8998,19 +9062,19 @@
   "points": [
    [
     1920,
-    700.3
+    649.3
    ],
    [
     1990,
-    700.3
+    649.3
    ],
    [
     1990,
-    720
+    669
    ],
    [
     1920,
-    720
+    669
    ]
   ],
   "color": "#f1eee8",
@@ -9028,36 +9092,44 @@
   "thickness": 9.5,
   "points": [
    [
-    1825,
-    700.3
+    1787,
+    649.3
    ],
    [
     1990,
-    700.3
+    649.3
    ],
    [
     1990,
-    720
+    669
    ],
    [
-    1845,
-    720
+    1807,
+    669
    ],
    [
-    1845,
-    800
-   ],
-   [
-    1990,
-    800
+    1807,
+    749
    ],
    [
     1990,
-    820
+    749
    ],
    [
-    1825,
-    820
+    1990,
+    769
+   ],
+   [
+    1807,
+    769
+   ],
+   [
+    1807,
+    810
+   ],
+   [
+    1787,
+    810
    ]
   ],
   "color": "#f1eee8",
@@ -9072,39 +9144,23 @@
   "group": "שירותי אורחים",
   "id": "b0498540-977c-415a-bd45-1f1200525f56",
   "elevation": 216.5,
-  "thickness": 18,
+  "thickness": 34.75,
   "points": [
    [
-    1825,
-    700.3
+    1787,
+    700
    ],
    [
-    1852.5,
-    700.3
+    1807,
+    700
    ],
    [
-    1852.5,
-    720
+    1807,
+    810
    ],
    [
-    1845,
-    720
-   ],
-   [
-    1845,
-    800
-   ],
-   [
-    1852.5,
-    800
-   ],
-   [
-    1852.5,
-    820
-   ],
-   [
-    1825,
-    820
+    1787,
+    810
    ]
   ],
   "color": "#f1eee8",
@@ -9114,19 +9170,97 @@
   "planHide": true
  },
  {
-  "id": "addadc00-75e7-4e7c-bf14-7d8350c72ddf",
-  "type": "model",
-  "name": "שירותים - סגירה מתחת למדרגות (צפון)",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1866.25,
-  "y": 710.15,
+  "type": "countertop",
+  "name": "שירותים - השלמה מתחת למדרגות 2",
+  "group": "שירותי אורחים",
+  "id": "d3621ee1-0fca-4f6f-978b-f935a1a2ded5",
   "elevation": 216.5,
-  "width": 27.5,
-  "depth": 19.7,
-  "height": 1.25,
-  "angle": 0,
+  "thickness": 34.75,
+  "points": [
+   [
+    1807,
+    749
+   ],
+   [
+    1825,
+    749
+   ],
+   [
+    1825,
+    769
+   ],
+   [
+    1807,
+    769
+   ]
+  ],
   "color": "#f1eee8",
-  "group": "שירותי אורחים"
+  "edgeColor": "#f1eee8",
+  "x": 0,
+  "y": 0,
+  "planHide": true
+ },
+ {
+  "type": "countertop",
+  "name": "שירותים - השלמה מתחת למדרגות 3",
+  "group": "שירותי אורחים",
+  "id": "3be46f56-ae43-4e49-ae06-1cef8e350385",
+  "elevation": 216.5,
+  "thickness": 18,
+  "points": [
+   [
+    1825,
+    749
+   ],
+   [
+    1852.5,
+    749
+   ],
+   [
+    1852.5,
+    769
+   ],
+   [
+    1825,
+    769
+   ]
+  ],
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
+  "x": 0,
+  "y": 0,
+  "planHide": true
+ },
+ {
+  "type": "countertop",
+  "name": "שירותים - תקרת הבליטה",
+  "group": "שירותי אורחים",
+  "id": "59becc50-42ed-402c-8edb-e8254ddd11a9",
+  "elevation": 216.5,
+  "thickness": 34.75,
+  "points": [
+   [
+    1787,
+    649.3
+   ],
+   [
+    1990,
+    649.3
+   ],
+   [
+    1990,
+    700
+   ],
+   [
+    1787,
+    700
+   ]
+  ],
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
+  "x": 0,
+  "y": 0,
+  "planHide": true
  },
  {
   "id": "1d23b1aa-3cd3-46dc-a3c0-5da78dd5563c",
@@ -9134,7 +9268,7 @@
   "name": "שירותים - סגירה מתחת למדרגות (דרום)",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
   "x": 1866.25,
-  "y": 810,
+  "y": 759,
   "elevation": 216.5,
   "width": 27.5,
   "depth": 20,
@@ -9149,7 +9283,7 @@
   "name": "שירותים - קיר מסגרת המיכל",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
   "x": 1982.5,
-  "y": 760,
+  "y": 709,
   "elevation": 0,
   "width": 15,
   "depth": 60,
@@ -9165,7 +9299,7 @@
   "name": "אסלה תלויה",
   "model": "models/glb/sensia-wall-hung-toilet.glb",
   "x": 1947,
-  "y": 760,
+  "y": 709,
   "elevation": 4,
   "width": 37,
   "depth": 56,
@@ -9186,7 +9320,7 @@
   "type": "light",
   "name": "מנורה - שירותי אורחים",
   "x": 1940,
-  "y": 760,
+  "y": 709,
   "elevation": 211.5,
   "width": 18,
   "depth": 30,
@@ -9203,7 +9337,7 @@
   "name": "פח אשפה",
   "model": "models/glb/trash-can.glb",
   "x": 1945,
-  "y": 730.5,
+  "y": 679.5,
   "elevation": 0,
   "width": 21,
   "depth": 25,
@@ -9217,7 +9351,7 @@
   "name": "נייר טואלט",
   "model": "models/glb/toilet-paper-holder.glb",
   "x": 1925,
-  "y": 725.5,
+  "y": 674.5,
   "elevation": 68,
   "width": 9.5,
   "depth": 10.7,
@@ -9231,7 +9365,7 @@
   "name": "דלת שירותים",
   "model": "models/glb/interior-door.glb",
   "x": 1885,
-  "y": 705,
+  "y": 654,
   "elevation": 0,
   "width": 70,
   "depth": 10,
@@ -9554,19 +9688,44 @@
   "group": "מדרגות"
  },
  {
-  "id": "cc48ed4d-118f-4394-ab88-8259ebbce87c",
-  "type": "model",
+  "type": "countertop",
   "name": "בסיס מדרגה 11",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1811.154,
-  "y": 865,
-  "elevation": 0,
-  "width": 27.538,
-  "depth": 110,
-  "height": 181.25,
-  "angle": 0,
+  "group": "מדרגות",
+  "id": "cc48ed4d-118f-4394-ab88-8259ebbce87c",
+  "elevation": 146.9,
+  "thickness": 34.35,
+  "points": [
+   [
+    1797,
+    810
+   ],
+   [
+    1825,
+    810
+   ],
+   [
+    1825,
+    920
+   ],
+   [
+    1797,
+    920
+   ]
+  ],
+  "underside": [
+   [
+    1797,
+    146.9
+   ],
+   [
+    1825,
+    163.97
+   ]
+  ],
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0
  },
  {
   "id": "01c9d212-1abe-472f-88ad-cce8d44a8ec3",
@@ -9584,19 +9743,44 @@
   "group": "מדרגות"
  },
  {
-  "id": "579972d9-8506-4a4e-a2ad-50effdd47db1",
-  "type": "model",
+  "type": "countertop",
   "name": "בסיס מדרגה 12",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1838.692,
-  "y": 865,
-  "elevation": 0,
-  "width": 27.538,
-  "depth": 110,
-  "height": 198,
-  "angle": 0,
+  "group": "מדרגות",
+  "id": "579972d9-8506-4a4e-a2ad-50effdd47db1",
+  "elevation": 163.97,
+  "thickness": 34.03,
+  "points": [
+   [
+    1825,
+    810
+   ],
+   [
+    1852,
+    810
+   ],
+   [
+    1852,
+    920
+   ],
+   [
+    1825,
+    920
+   ]
+  ],
+  "underside": [
+   [
+    1825,
+    163.97
+   ],
+   [
+    1852,
+    180.43
+   ]
+  ],
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0
  },
  {
   "id": "702ea716-d1ca-4179-bf15-737cece93d88",
@@ -9614,19 +9798,84 @@
   "group": "מדרגות"
  },
  {
-  "id": "92a1a96a-7d75-4feb-a559-8d29d92bf0a6",
-  "type": "model",
+  "type": "countertop",
   "name": "בסיס מדרגה 13",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1866.231,
-  "y": 865,
-  "elevation": 0,
-  "width": 27.538,
-  "depth": 110,
-  "height": 214.75,
-  "angle": 0,
+  "group": "מדרגות",
+  "id": "92a1a96a-7d75-4feb-a559-8d29d92bf0a6",
+  "elevation": 180.43,
+  "thickness": 34.32,
+  "points": [
+   [
+    1852,
+    810
+   ],
+   [
+    1880,
+    810
+   ],
+   [
+    1880,
+    920
+   ],
+   [
+    1852,
+    920
+   ]
+  ],
+  "underside": [
+   [
+    1852,
+    180.43
+   ],
+   [
+    1880,
+    197.5
+   ]
+  ],
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0
+ },
+ {
+  "type": "countertop",
+  "name": "בסיס פודסט - המשך השיפוע",
+  "group": "מדרגות",
+  "id": "9c8e5ad3-a1c1-4774-9b9b-08f8ca1128d8",
+  "elevation": 197.5,
+  "thickness": 19,
+  "points": [
+   [
+    1880,
+    810
+   ],
+   [
+    1911,
+    810
+   ],
+   [
+    1911,
+    920
+   ],
+   [
+    1880,
+    920
+   ]
+  ],
+  "underside": [
+   [
+    1880,
+    197.5
+   ],
+   [
+    1911,
+    216.49
+   ]
+  ],
+  "color": "#ece9e2",
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0
  },
  {
   "id": "80658b95-11f5-430a-a70e-ad92860a7bce",
@@ -9814,14 +10063,14 @@
   "name": "אדם (בדיקת מרווחים)",
   "model": "models/glb/cool_man.glb",
   "x": 1944,
-  "y": 760,
+  "y": 709,
   "elevation": 0,
   "angle": 1.5707963267948966,
   "height": 175,
   "sitLift": -4,
   "stand": {
-   "x": 1875,
-   "y": 665,
+   "x": 1872,
+   "y": 585,
    "angle": 0
   },
   "clips": {
@@ -9831,6 +10080,30 @@
   "sitting": false,
   "group": "שירותי אורחים",
   "toilet": "54e76f06-7759-41b7-9db9-c37ba1c1201c"
+ },
+ {
+  "id": "667bf3fe-a69e-40cc-85ef-bbe9a4fecae4",
+  "type": "person",
+  "name": "אדם (בדיקת מרווחים)",
+  "model": "models/glb/cool_man.glb",
+  "x": 1853.5,
+  "y": 809,
+  "elevation": 0,
+  "angle": 0,
+  "height": 177,
+  "sitLift": -4,
+  "stand": {
+   "x": 1853.5,
+   "y": 862,
+   "angle": 3.141592653589793
+  },
+  "clips": {
+   "stand": "Pose",
+   "sit": "sit"
+  },
+  "sitting": false,
+  "group": "שירותי אורחים",
+  "toilet": "289e9bdd-697e-4a85-829a-b1efe7a60437"
  },
  {
   "id": "928eb88f-36a5-41ac-a462-bbadbb447890",
@@ -10101,8 +10374,8 @@
   "type": "model",
   "name": "אסלה תלויה",
   "model": "models/glb/sensia-wall-hung-toilet.glb",
-  "x": 1942,
-  "y": 863,
+  "x": 1853.5,
+  "y": 812,
   "elevation": 4,
   "width": 37,
   "depth": 56,
@@ -10122,8 +10395,8 @@
   "type": "model",
   "name": "שירותים - קיר מסגרת המיכל",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1942,
-  "y": 827.5,
+  "x": 1853.5,
+  "y": 776.5,
   "elevation": 0,
   "width": 60,
   "depth": 15,
@@ -10138,9 +10411,9 @@
   "name": "Double window",
   "model": "models/obj/doors-windows/double-window/model.obj",
   "x": 1995.4999,
-  "y": 865,
+  "y": 889.5,
   "elevation": 120,
-  "width": 60,
+  "width": 40,
   "depth": 34.00075,
   "height": 60,
   "angle": 1.5707964,
@@ -10224,13 +10497,13 @@
   "type": "model",
   "name": "מקלחון 90x90 - שירותי הורים",
   "model": "models/glb/shower-cabin.glb",
-  "x": 1852,
-  "y": 865,
+  "x": 1945,
+  "y": 814,
   "elevation": 0,
   "width": 90,
   "depth": 90,
-  "height": 168,
-  "angle": -1.5707963267948966,
+  "height": 190,
+  "angle": 0,
   "hinges": [
    {
     "names": [

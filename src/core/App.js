@@ -236,10 +236,10 @@ export class App extends EventTarget {
       const t = new THREE.TextureLoader().load(assetURL(tex.image));
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.colorSpace = THREE.SRGBColorSpace;
-      t.repeat.set(16000 / tex.width, 16000 / tex.height);
+      t.repeat.set(7000 / tex.width, 7000 / tex.height);
       mat.map = t;
     }
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(16000, 16000), mat);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(7000, 7000), mat);
     ground.rotation.x = -Math.PI / 2;
     ground.position.set(c.x, -1, c.z);
     ground.receiveShadow = true;
@@ -261,24 +261,16 @@ export class App extends EventTarget {
   // the main lot and any further lots (house.extraLots: [{name, points}])
   get lots() { return [this.house.lot, ...(this.house.extraLots || [])]; }
 
-  // the rectangle around all the walls (plan coordinates, cm)
-  wallBounds() {
-    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-    for (const w of this.house.walls.filter((q) => !q.planOnly)) for (const [x, y] of [w.start, w.end]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-    return { x0, x1, y0, y1 };
-  }
-
-  // half the span of the walls (cm) plus a margin: how far from the centre the sun's shadows must reach
+  // how far from the house the world has to reach (cm): the alternatives beside it included
   houseHalfSpan() {
-    if (!this.house) return 1400;
-    const { x0, x1, y0, y1 } = this.wallBounds();
-    return Math.max(1400, Math.max(x1 - x0, y1 - y0) / 2 + 300);
+    return 3200;
   }
 
+  // the middle of the house's lot
   houseCenter() {
     if (!this.house) return new THREE.Vector3();
-    const { x0, x1, y0, y1 } = this.wallBounds();
-    return new THREE.Vector3((x0 + x1) / 2, 0, (y0 + y1) / 2);
+    const xs = this.house.lot.points.map((p) => p[0]), ys = this.house.lot.points.map((p) => p[1]);
+    return new THREE.Vector3((Math.min(...xs) + Math.max(...xs)) / 2, 0, (Math.min(...ys) + Math.max(...ys)) / 2);
   }
 
   resize() {

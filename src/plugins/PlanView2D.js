@@ -27,7 +27,6 @@ export class PlanView2D extends Plugin {
     wrap.hidden = true;
     wrap.innerHTML = `<div class="plan-bar">
       <button data-mode="edit" class="on">בחירה והזזה</button><button data-mode="measure">מדידה</button>
-      <label><input type="checkbox" data-thick> עובי קירות</label>
       <button data-act="fit">התאם למסך</button><button data-act="print">הדפסה / PDF</button><button data-act="close">חזרה לתלת-ממד</button>
       <span class="plan-hint"></span></div><canvas></canvas>`;
     document.body.appendChild(wrap);
@@ -44,25 +43,16 @@ export class PlanView2D extends Plugin {
       if (b.dataset.act === 'print') this.print();
       if (b.dataset.act === 'close') this.close();
     });
-    wrap.querySelector('[data-thick]').addEventListener('change', (e) => { this.showThickness = e.target.checked; this.draw(); });
     this.bindPointer();
     addEventListener('resize', () => this.isOpen && this.draw());
     addEventListener('keydown', (e) => this.onKey(e));
     app.on('change', () => this.isOpen && this.draw());
     app.on('select', () => this.isOpen && this.draw());
-    const f = app.panel?.folder('תצוגה');
-    if (f) {
-      // first in the view list (the default view stays the 3D overview, which is second)
-      const c = f.add({ 'תוכנית קומה (שרטוט דו מימד)': () => this.open() }, 'תוכנית קומה (שרטוט דו מימד)');
-      f.$children.prepend(c.domElement);
-      // choosing any other view leaves the plan, otherwise the change happens hidden behind it
-      f.$children.addEventListener('click', (e) => { if (this.isOpen && !c.domElement.contains(e.target) && e.target.closest('.controller')) this.close(); });
-    }
   }
 
   get isOpen() { return !this.wrap.hidden; }
-  open() { this.wrap.hidden = false; this.fit(); this.setMode(this.mode); }
-  close() { this.wrap.hidden = true; }
+  open() { this.wrap.hidden = false; this.fit(); this.setMode(this.mode); this.app.emit('plan-view', true); }
+  close() { this.wrap.hidden = true; this.app.emit('plan-view', false); }
   setMode(m) {
     this.mode = m;
     this.wrap.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('on', b.dataset.mode === m));
@@ -270,7 +260,9 @@ export class PlanView2D extends Plugin {
         const [x, y] = this.toScreen(p);
         ctx.fillStyle = '#ff7a00'; ctx.fillRect(x - 4, y - 4, 8, 8);
       }
-      if (sel.constructor.type === 'wall') {
+      if (!app.showDims) {
+        // the panel box "dimensions on click" is off
+      } else if (sel.constructor.type === 'wall') {
         const fp = sel.footprint();
         this.drawDimension(ctx, fp[0], fp[1], -25, '#ff7a00');
       } else if (sel.constructor.type !== 'room') {

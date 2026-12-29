@@ -30,7 +30,7 @@ export class Selection3D extends Plugin {
       app.select(o ? o.userData.item : null);
     });
     app.on('select', (it) => {
-      this.box.visible = !!it;
+      this.box.visible = !!it && !!app.showDims; // the outline box comes with the sizes
       if (it) { this.box.setFromObject(it.object); }
     });
     app.on('change', () => { if (app.selected) this.box.setFromObject(app.selected.object); });

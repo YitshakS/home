@@ -535,7 +535,8 @@
    "thickness": 20,
    "height": 250,
    "joinStart": "25b9f2ac-1b2c-4e71-92eb-ca81d9c2c034",
-   "joinEnd": "3feb771c-2c52-4bc0-ac5a-5c053d44589c"
+   "joinEnd": "3feb771c-2c52-4bc0-ac5a-5c053d44589c",
+   "planOnly": true
   },
   {
    "id": "3feb771c-2c52-4bc0-ac5a-5c053d44589c",
@@ -550,7 +551,8 @@
    "thickness": 20,
    "height": 250,
    "joinStart": "7ea0eadd-f2b5-4f03-99b4-ab6deedf98dd",
-   "joinEnd": "41a633a1-1edc-417d-9680-5bcf440827dc"
+   "joinEnd": "41a633a1-1edc-417d-9680-5bcf440827dc",
+   "planOnly": true
   },
   {
    "id": "41a633a1-1edc-417d-9680-5bcf440827dc",
@@ -565,7 +567,8 @@
    "thickness": 20,
    "height": 250,
    "joinStart": "3feb771c-2c52-4bc0-ac5a-5c053d44589c",
-   "joinEnd": "cdbd6609-9cb1-4541-8229-bea5b35a3f4d"
+   "joinEnd": "cdbd6609-9cb1-4541-8229-bea5b35a3f4d",
+   "planOnly": true
   },
   {
    "id": "cdbd6609-9cb1-4541-8229-bea5b35a3f4d",
@@ -579,7 +582,8 @@
    ],
    "thickness": 20,
    "height": 250,
-   "joinStart": "41a633a1-1edc-417d-9680-5bcf440827dc"
+   "joinStart": "41a633a1-1edc-417d-9680-5bcf440827dc",
+   "planOnly": true
   },
   {
    "id": "4a00539d-a4fc-4454-b4d5-a2ec19e88f6c",
@@ -592,7 +596,8 @@
     1968
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "209b66e1-8a33-4adc-863f-5b6f3b055894",
@@ -606,7 +611,8 @@
    ],
    "thickness": 20,
    "height": 250,
-   "joinStart": "6d1bbcc7-e2e3-4334-a134-7f8f41d5c32e"
+   "joinStart": "6d1bbcc7-e2e3-4334-a134-7f8f41d5c32e",
+   "planOnly": true
   },
   {
    "id": "25b9f2ac-1b2c-4e71-92eb-ca81d9c2c034",
@@ -621,7 +627,8 @@
    "thickness": 20,
    "height": 250,
    "joinStart": "626907fe-0478-4c03-863d-b0db62518837",
-   "joinEnd": "7ea0eadd-f2b5-4f03-99b4-ab6deedf98dd"
+   "joinEnd": "7ea0eadd-f2b5-4f03-99b4-ab6deedf98dd",
+   "planOnly": true
   },
   {
    "id": "626907fe-0478-4c03-863d-b0db62518837",
@@ -635,7 +642,8 @@
    ],
    "thickness": 20,
    "height": 250,
-   "joinEnd": "25b9f2ac-1b2c-4e71-92eb-ca81d9c2c034"
+   "joinEnd": "25b9f2ac-1b2c-4e71-92eb-ca81d9c2c034",
+   "planOnly": true
   },
   {
    "id": "1e38e6da-4a1b-4559-ae73-7d0c969bc1c5",
@@ -648,7 +656,8 @@
     873
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "fda3104a-c95e-45f6-b8ee-b33413d1610d",
@@ -661,7 +670,8 @@
     888
    ],
    "thickness": 40,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "5f4cfd3e-b885-421a-bfdb-8217bf882636",
@@ -674,7 +684,8 @@
     903
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "7f781584-1893-4a3c-b44f-b8528a5c4c3f",
@@ -687,7 +698,8 @@
     888
    ],
    "thickness": 40,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "21c3c84d-372d-4965-b09c-7c466ca16eea",
@@ -700,7 +712,8 @@
     873
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "0a2c4f92-bc91-4361-909f-edcf92c3ecf1",
@@ -713,7 +726,8 @@
     903
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "12a6fb0a-ca3e-456c-a176-3841cb9fee45",
@@ -726,7 +740,8 @@
     1968
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "c7b5df4d-4ec4-4ab0-85d5-b241815ac83d",
@@ -739,7 +754,8 @@
     1253
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "94ac2a08-1590-472c-a9e9-7241ddd1e217",
@@ -752,7 +768,8 @@
     1603
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "fda808b9-a29b-4297-b9c8-49dd53b3be26",
@@ -765,7 +782,8 @@
     1253
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "97ea9612-3313-49da-9c57-de2981101f15",
@@ -778,7 +796,8 @@
     1603
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "3ff0e310-9da5-4e95-925d-2d314ad74f87",
@@ -791,7 +810,8 @@
     1743
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "37265d8c-e966-4fa7-b22c-c687fe735ce9",
@@ -804,7 +824,8 @@
     1743
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "6d1bbcc7-e2e3-4334-a134-7f8f41d5c32e",
@@ -817,7 +838,8 @@
     873
    ],
    "thickness": 20,
-   "height": 250
+   "height": 250,
+   "planOnly": true
   },
   {
    "id": "6dd4d8d7-2416-4cfd-a3b8-c1c5d4a0b9fb",
@@ -1713,7 +1735,8 @@
      868
     ]
    ],
-   "floorColor": "#d0c8ba"
+   "floorColor": "#d0c8ba",
+   "planOnly": true
   },
   {
    "id": "0a517e4a-ba34-49d4-b033-1ce5acf4758f",
@@ -1736,7 +1759,8 @@
      883
     ]
    ],
-   "floorColor": "#d0c8ba"
+   "floorColor": "#d0c8ba",
+   "planOnly": true
   },
   {
    "id": "01732f4b-3d91-486d-b51d-68cd17eaeec0",
@@ -1759,7 +1783,8 @@
      898
     ]
    ],
-   "floorColor": "#d0c8ba"
+   "floorColor": "#d0c8ba",
+   "planOnly": true
   },
   {
    "id": "31a74286-4893-4d90-beb8-4ef660ab954f",
@@ -1782,7 +1807,8 @@
      1248
     ]
    ],
-   "floorColor": "#cfcfca"
+   "floorColor": "#cfcfca",
+   "planOnly": true
   },
   {
    "id": "17fbd9aa-7906-48cf-8061-93005439fe96",
@@ -1805,7 +1831,8 @@
      1598
     ]
    ],
-   "floorColor": "#cfcfca"
+   "floorColor": "#cfcfca",
+   "planOnly": true
   },
   {
    "id": "41cb2398-fe19-46d0-8c7c-7d0ce4c59986",
@@ -1828,7 +1855,8 @@
      1958
     ]
    ],
-   "floorColor": "#cfcfca"
+   "floorColor": "#cfcfca",
+   "planOnly": true
   },
   {
    "id": "caebca51-a272-45e9-b683-29e2a8c89677",
@@ -1851,7 +1879,8 @@
      1738
     ]
    ],
-   "floorColor": "#cfcfca"
+   "floorColor": "#cfcfca",
+   "planOnly": true
   },
   {
    "id": "705e4719-6d9d-4bde-9465-5b06d3034b25",
@@ -1874,7 +1903,8 @@
      1958
     ]
    ],
-   "floorColor": "#d5e4ea"
+   "floorColor": "#d5e4ea",
+   "planOnly": true
   },
   {
    "id": "0ca30b10-98bc-4495-ad32-2f987fd0a08d",
@@ -1897,7 +1927,8 @@
      1248
     ]
    ],
-   "floorColor": "#cfcfca"
+   "floorColor": "#cfcfca",
+   "planOnly": true
   },
   {
    "id": "703cd8e6-1732-4088-a1be-d0e21a45f09b",
@@ -1920,7 +1951,8 @@
      1598
     ]
    ],
-   "floorColor": "#cfcfca"
+   "floorColor": "#cfcfca",
+   "planOnly": true
   },
   {
    "id": "35fbab17-d632-4af0-a83b-fb9be58022a4",
@@ -1943,7 +1975,8 @@
      1958
     ]
    ],
-   "floorColor": "#cfcfca"
+   "floorColor": "#cfcfca",
+   "planOnly": true
   },
   {
    "id": "be21dbf7-900c-4026-8e42-ae66b42f4540",
@@ -1966,7 +1999,8 @@
      1738
     ]
    ],
-   "floorColor": "#cfcfca"
+   "floorColor": "#cfcfca",
+   "planOnly": true
   },
   {
    "id": "96623033-1b77-4fb6-ae36-cdbc17487e6e",
@@ -1989,7 +2023,8 @@
      1958
     ]
    ],
-   "floorColor": "#d5e4ea"
+   "floorColor": "#d5e4ea",
+   "planOnly": true
   },
   {
    "id": "92c2b7f2-02c7-493b-8918-000ac75ce26d",
@@ -2012,7 +2047,8 @@
      888
     ]
    ],
-   "floorColor": "#d0c8ba"
+   "floorColor": "#d0c8ba",
+   "planOnly": true
   },
   {
    "id": "0ab6c03f-18bb-49eb-88c6-1fe217625b31",
@@ -20513,7 +20549,8 @@
      -5720,
      2287
     ]
-   ]
+   ],
+   "planOnly": true
   },
   {
    "name": "מגרש ריק",
@@ -20534,7 +20571,8 @@
      -2855,
      2287
     ]
-   ]
+   ],
+   "planOnly": true
   },
   {
    "name": "מגרש ריק",
@@ -20555,7 +20593,8 @@
      -8585,
      2287
     ]
-   ]
+   ],
+   "planOnly": true
   },
   {
    "name": "מגרש ריק",
@@ -20576,7 +20615,8 @@
      -11450,
      2287
     ]
-   ]
+   ],
+   "planOnly": true
   },
   {
    "name": "עותק למשחק",

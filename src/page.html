@@ -48,6 +48,14 @@
   .walk-height > :first-child { cursor: pointer; font-weight: 600; }
   .walk-height > :first-child::before { font-family: "lil-gui"; content: "\25BE"; padding-right: 2px; display: inline-block; } /* the arrow of the main menu title */
   .walk-height.collapsed > :not(:first-child) { display: none; }
+  /* the camera height inside the menu: one horizontal line */
+  .walk-height.in-menu { position: static; flex-direction: row; justify-content: flex-end; gap: 6px; background: none; border-radius: 0; padding: 3px 6px 3px 28px; font-size: 11px; white-space: nowrap; flex-wrap: wrap; row-gap: 0; }
+  .walk-height.in-menu.off { display: none; }
+  .walk-height.in-menu > :first-child { cursor: default; font-weight: normal; pointer-events: none; }
+  .walk-height.in-menu > :first-child::before { content: none; }
+  .walk-height.in-menu > span:not(:first-child) { display: none; }
+  .walk-height.in-menu input { writing-mode: horizontal-tb; direction: rtl; order: 1; flex: 0 0 100%; width: 100%; height: 18px; }
+  .walk-height.in-menu b { min-width: 46px; text-align: left; }
   .walk-height.collapsed { padding-bottom: 8px; }
   .walk-height.collapsed > :first-child::before { content: "\25B8"; }
   .walk-height input { writing-mode: vertical-lr; direction: rtl; height: 180px; width: 28px; margin: 0; touch-action: none; }

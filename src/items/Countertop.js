@@ -31,6 +31,14 @@ export class Countertop extends Item {
     const g = new THREE.ExtrudeGeometry(shape, { depth: d.thickness, bevelEnabled: false });
     g.rotateX(Math.PI / 2);
     g.translate(0, d.thickness, 0);
+    // underside: [[x0, h0], [x1, h1]] - a sloped bottom face (absolute heights at two plan x), e.g. under a stair flight
+    if (d.underside) {
+      const [[ax, ah], [bx, bh]] = d.underside, p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        if (p.getY(i) < 1e-3) p.setY(i, ah + (bh - ah) * (p.getX(i) - ax) / (bx - ax) - d.elevation);
+      }
+      g.computeVertexNormals();
+    }
 
     const top = new THREE.MeshStandardMaterial({ color: d.color, roughness: 0.85 });
     if (d.texture) {
