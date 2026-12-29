@@ -6649,7 +6649,7 @@
   "depth": 20,
   "height": 179.65,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -6666,7 +6666,7 @@
   "depth": 20,
   "height": 196.12,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -6683,7 +6683,7 @@
   "depth": 20,
   "height": 212.59,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -6700,7 +6700,7 @@
   "depth": 20,
   "height": 229.06,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -6717,7 +6717,7 @@
   "depth": 186,
   "height": 250,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -6727,14 +6727,14 @@
   "type": "model",
   "name": "שירותים - קיר צפוני (מזרח)",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 3407.5,
+  "x": 3405,
   "y": 700,
   "elevation": 0,
-  "width": 5,
+  "width": 10,
   "depth": 20,
   "height": 250,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -6744,14 +6744,14 @@
   "type": "model",
   "name": "שירותים - משקוף",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 3367.5,
+  "x": 3365,
   "y": 700,
   "elevation": 207,
-  "width": 75,
+  "width": 70,
   "depth": 20,
   "height": 43,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -6830,7 +6830,7 @@
   "type": "model",
   "name": "דלת שירותים",
   "model": "models/glb/interior-door.glb",
-  "x": 3367.5,
+  "x": 3365,
   "y": 705,
   "elevation": 0,
   "width": 70,
@@ -7095,7 +7095,7 @@
   "depth": 20,
   "height": 250,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -8196,14 +8196,14 @@
   "type": "model",
   "name": "שירותים - קיר צפוני (מערב)",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 2760,
+  "x": 2762.5,
   "y": 700,
   "elevation": 0,
-  "width": 20,
+  "width": 25,
   "depth": 20,
   "height": 213,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -8220,7 +8220,7 @@
   "depth": 166,
   "height": 213,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -8237,7 +8237,7 @@
   "depth": 20,
   "height": 180,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -8254,7 +8254,7 @@
   "depth": 15,
   "height": 120,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "wall": 15,
   "lazy": "stairs"
@@ -8271,7 +8271,7 @@
   "depth": 15,
   "height": 120,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "wall": 15,
   "lazy": "stairs"
@@ -8288,7 +8288,7 @@
   "depth": 100,
   "height": 120,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "wall": 15,
   "lazy": "stairs"
@@ -8305,7 +8305,7 @@
   "depth": 120,
   "height": 146,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "wall": 20,
   "lazy": "stairs"
@@ -8315,14 +8315,14 @@
   "type": "model",
   "name": "שירותים - קיר צפוני (מזרח)",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 2855,
+  "x": 2852.5,
   "y": 700,
   "elevation": 0,
-  "width": 10,
+  "width": 15,
   "depth": 20,
   "height": 213,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -8335,11 +8335,11 @@
   "x": 2810,
   "y": 700,
   "elevation": 207,
-  "width": 80,
+  "width": 70,
   "depth": 20,
   "height": 6,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
   "wall": 20
@@ -8982,8 +8982,8 @@
     820
    ]
   ],
-  "color": "#ece9e2",
-  "edgeColor": "#ece9e2",
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
   "x": 0,
   "y": 0,
   "wall": 20
@@ -9013,8 +9013,8 @@
     720
    ]
   ],
-  "color": "#ece9e2",
-  "edgeColor": "#ece9e2",
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
   "x": 0,
   "y": 0,
   "wall": 20
@@ -9060,8 +9060,8 @@
     820
    ]
   ],
-  "color": "#ece9e2",
-  "edgeColor": "#ece9e2",
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
   "x": 0,
   "y": 0,
   "planHide": true
@@ -9107,8 +9107,8 @@
     820
    ]
   ],
-  "color": "#ece9e2",
-  "edgeColor": "#ece9e2",
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
   "x": 0,
   "y": 0,
   "planHide": true
@@ -9125,7 +9125,7 @@
   "depth": 19.7,
   "height": 1.25,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים"
  },
  {
@@ -9140,7 +9140,7 @@
   "depth": 20,
   "height": 1.25,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים"
  },
  {
@@ -9155,7 +9155,7 @@
   "depth": 60,
   "height": 120,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "wall": 15
  },
@@ -10093,7 +10093,7 @@
   "depth": 60,
   "height": 120,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "wall": 15
  },
  {
@@ -10129,7 +10129,7 @@
   "depth": 15,
   "height": 120,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "wall": 15
  },
  {
@@ -10182,28 +10182,28 @@
   "type": "model",
   "name": "שירותי הורים - קיר דרומי (מערב)",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1887.5,
+  "x": 1890,
   "y": 930,
   "elevation": 0,
-  "width": 15,
+  "width": 20,
   "depth": 20,
   "height": 250,
   "angle": 0,
-  "color": "#ece9e2"
+  "color": "#f1eee8"
  },
  {
   "id": "b8d88862-cb48-47ce-af8c-f8fa8e2be036",
   "type": "model",
   "name": "שירותי הורים - קיר דרומי (מזרח)",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1982.5,
+  "x": 1980,
   "y": 930,
   "elevation": 0,
-  "width": 15,
+  "width": 20,
   "depth": 20,
   "height": 250,
   "angle": 0,
-  "color": "#ece9e2"
+  "color": "#f1eee8"
  },
  {
   "id": "d3842263-7109-49cd-b468-7abb910c3f38",
@@ -10213,11 +10213,11 @@
   "x": 1935,
   "y": 930,
   "elevation": 207,
-  "width": 80,
+  "width": 70,
   "depth": 20,
   "height": 43,
   "angle": 0,
-  "color": "#ece9e2"
+  "color": "#f1eee8"
  },
  {
   "id": "92291272-209d-4fb2-8b84-891a528119c3",
@@ -10485,7 +10485,7 @@
   "depth": 60,
   "height": 120,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "mirrored": true,
   "wall": 15
  },
@@ -18000,8 +18000,8 @@
     -2467
    ]
   ],
-  "color": "#ece9e2",
-  "edgeColor": "#ece9e2",
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
   "x": 0,
   "y": 0,
   "wall": 20,
@@ -18032,8 +18032,8 @@
     -2562
    ]
   ],
-  "color": "#ece9e2",
-  "edgeColor": "#ece9e2",
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
   "x": 0,
   "y": 0,
   "wall": 20,
@@ -18080,8 +18080,8 @@
     -2467
    ]
   ],
-  "color": "#ece9e2",
-  "edgeColor": "#ece9e2",
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
   "x": 0,
   "y": 0,
   "planHide": true,
@@ -18128,8 +18128,8 @@
     -2467
    ]
   ],
-  "color": "#ece9e2",
-  "edgeColor": "#ece9e2",
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
   "x": 0,
   "y": 0,
   "planHide": true,
@@ -18160,8 +18160,8 @@
     -2467
    ]
   ],
-  "color": "#ece9e2",
-  "edgeColor": "#ece9e2",
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
   "x": 0,
   "y": 0,
   "planHide": true,
@@ -18179,7 +18179,7 @@
   "depth": 60,
   "height": 120,
   "angle": 1.5707963267948966,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "planOnly": true,
   "mirrored": true,
@@ -19046,7 +19046,7 @@
   "depth": 15,
   "height": 120,
   "angle": 1.5707963267948966,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "planOnly": true,
   "mirrored": true,
   "wall": 15
@@ -19063,7 +19063,7 @@
   "depth": 19.7,
   "height": 1.25,
   "angle": 1.5707963267948966,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "planOnly": true
  },
@@ -19079,7 +19079,7 @@
   "depth": 20,
   "height": 1.25,
   "angle": 1.5707963267948966,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "group": "שירותי אורחים",
   "planOnly": true
  },
@@ -19137,13 +19137,13 @@
   "name": "שירותי הורים - קיר דרומי (מערב)",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
   "x": 1147,
-  "y": -2539.5,
+  "y": -2542,
   "elevation": 0,
-  "width": 15,
+  "width": 20,
   "depth": 20,
   "height": 250,
   "angle": 1.5707963267948966,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "planOnly": true,
   "mirrored": true
  },
@@ -19153,13 +19153,13 @@
   "name": "שירותי הורים - קיר דרומי (מזרח)",
   "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
   "x": 1147,
-  "y": -2634.5,
+  "y": -2632,
   "elevation": 0,
-  "width": 15,
+  "width": 20,
   "depth": 20,
   "height": 250,
   "angle": 1.5707963267948966,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "planOnly": true,
   "mirrored": true
  },
@@ -19171,11 +19171,11 @@
   "x": 1147,
   "y": -2587,
   "elevation": 207,
-  "width": 80,
+  "width": 70,
   "depth": 20,
   "height": 43,
   "angle": 1.5707963267948966,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "planOnly": true,
   "mirrored": true
  },
@@ -19456,7 +19456,7 @@
   "depth": 60,
   "height": 120,
   "angle": 1.5707963267948966,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "mirrored": false,
   "planOnly": true,
   "wall": 15
@@ -19950,7 +19950,7 @@
   "depth": 60,
   "height": 120,
   "angle": 0,
-  "color": "#ece9e2",
+  "color": "#f1eee8",
   "mirrored": true,
   "planOnly": true,
   "wall": 15
