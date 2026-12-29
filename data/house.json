@@ -485,27 +485,27 @@
    "id": "ca3beece-2bf3-4b7e-9f18-a98e6a8830de",
    "start": [
     2970,
-    814
+    810
    ],
    "end": [
     2970,
     930
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250,
    "lazy": "stairs"
   },
   {
    "id": "3139837c-3c5c-44af-b36e-38090da5102a",
    "start": [
-    2970,
-    814
+    2960,
+    820
    ],
    "end": [
     3002,
-    814
+    820
    ],
-   "thickness": 10,
+   "thickness": 20,
    "height": 250,
    "lazy": "stairs"
   },
