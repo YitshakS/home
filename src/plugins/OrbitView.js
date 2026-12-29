@@ -126,79 +126,7 @@ export class OrbitView extends Plugin {
     };
   }
 
-  // a low look into a small room through its entry wall. Only that wall (the box `hide`: x, height and plan y ranges)
-  // is taken away, everything else in the house stays. dir 1: from the south looking north, -1: from the north looking south
-  peek({ x, z, dir, hide: [[x0, x1], [h0, h1], [z0, z1]] }) {
-    this.app.plugin('walk')?.exit();
-    this.uncut();
-    this.flight = null;
-    this.zoomLeft = 0;
-    const P = (nx, ny, nz, c) => new THREE.Plane(new THREE.Vector3(nx, ny, nz), c);
-    this.clip([P(-1, 0, 0, x0), P(1, 0, 0, -x1), P(0, -1, 0, h0), P(0, 1, 0, -h1), P(0, 0, -1, z0), P(0, 0, 1, -z1)]);
-    this.app.camera.position.set(x, 110, z + dir * 310);
-    this.controls.target.set(x, 118, z);
-    this.controls.update();
-  }
-
-  // a look into a small room with some of what stands around it turned see-through, instead of taken away.
-  // swap: names (or ids) of the items to take out; solid / see: boxes [x0, x1, h0, h1, y0, y1] drawn instead of them, opaque or
-  // see-through; fade: names of items (the door) that stay, see-through
-  ghostPeek({ pos, target, swap, solid, see, fade }) {
-    this.app.plugin('walk')?.exit();
-    this.uncut();
-    this.flight = null;
-    this.zoomLeft = 0;
-    this.app.invalidateMerge(); // the originals are on show again before they are changed
-    const restore = [], group = new THREE.Group();
-    const items = (names) => [...this.app.items.values()].filter((it) => (names.includes(it.data.name) || names.includes(it.data.id)) && !it.data.planOnly);
-    for (const it of items(swap)) { const was = it.object.visible; it.object.visible = false; restore.push(() => { it.object.visible = was; }); }
-    for (const it of items(fade)) it.object.traverse((o) => {
-      if (!o.isMesh) return;
-      const was = o.material, thin = [].concat(was).map((m) => Object.assign(m.clone(), { transparent: true, opacity: 0.12, depthWrite: false }));
-      o.material = Array.isArray(was) ? thin : thin[0];
-      restore.push(() => { o.material = was; thin.forEach((m) => m.dispose()); });
-    });
-    const wall = new THREE.MeshStandardMaterial({ color: 0xf1eee8, roughness: 1 });
-    const glass = new THREE.MeshStandardMaterial({ color: 0xf1eee8, roughness: 1, transparent: true, opacity: 0.08, depthWrite: false });
-    const line = new THREE.LineBasicMaterial({ color: 0x55554f });
-    for (const [boxes, mat] of [[solid, wall], [see, glass]]) for (const [x0, x1, h0, h1, y0, y1] of boxes) {
-      const g = new THREE.BoxGeometry(x1 - x0, h1 - h0, y1 - y0), mesh = new THREE.Mesh(g, mat);
-      mesh.position.set((x0 + x1) / 2, (h0 + h1) / 2, (y0 + y1) / 2);
-      if (mat === glass) mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), line));
-      group.add(mesh);
-    }
-    this.app.scene.add(group);
-    restore.push(() => { this.app.scene.remove(group); group.traverse((o) => o.geometry?.dispose()); });
-    this.restore = restore;
-    this.app.camera.position.set(...pos);
-    this.controls.target.set(...target);
-    this.controls.update();
-    this.app.invalidateMerge();
-  }
-
-  // cut away what is inside all of the planes (a box); the grass is never cut
-  clip(planes) {
-    this.app.renderer.localClippingEnabled = true;
-    this.app.scene.traverse((o) => {
-      if (!o.material || o === this.app.ground) return;
-      for (const m of [].concat(o.material)) { m.clippingPlanes = planes; m.clipIntersection = true; m.needsUpdate = true; }
-    });
-  }
-
-  // back to a whole view: nothing is cut any more
-  uncut() {
-    this.clip(null);
-    if (this.restore) {
-      this.app.dropMerge();
-      this.restore.forEach((undo) => undo());
-      this.restore = null;
-      this.app.invalidateMerge();
-    }
-    this.app.emit('uncut');
-  }
-
   view(name) {
-    this.uncut();
     this.flight = null;
     this.zoomLeft = 0;
     const v = this.views()[name];

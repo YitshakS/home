@@ -312,13 +312,29 @@
     930
    ],
    "end": [
-    1880,
+    1787,
     930
    ],
    "thickness": 20,
    "height": 250,
    "joinStart": null,
    "joinEnd": null
+  },
+  {
+   "id": "ccd285b3-1006-4f51-97ac-1375da51cdd5",
+   "start": [
+    1787,
+    930
+   ],
+   "end": [
+    1880,
+    930
+   ],
+   "thickness": 20,
+   "height": 250,
+   "joinStart": null,
+   "joinEnd": null,
+   "glass": "חזית שירותי הורים"
   },
   {
    "id": "d882dc41-57f4-4beb-8ba0-02de59536246",

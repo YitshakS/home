@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import GUI from 'lil-gui';
 import { Plugin } from '../core/Plugin.js';
 
@@ -61,7 +62,7 @@ export class ControlPanel extends Plugin {
       app.showDims = v;
       app.emit('select', app.selected); // the info box and the outline follow
     };
-    const leave = () => { walk?.exit(); orbit?.uncut(); state.spot = null; };
+    const leave = () => { walk?.exit(); state.spot = null; };
     radio('תוכנית קומה (שרטוט דו מימד)', () => state.plan, () => { leave(); plan()?.open(); });
     // the walls coloured by their thickness: a choice of the 2D plan only
     const thickness = { 'עובי קירות': false };
@@ -79,27 +80,8 @@ export class ControlPanel extends Plugin {
     const sub = (key, label, go) => radio(label, () => state.spot === key, () => { leave(); plan()?.close(); go(); state.spot = key; }, true);
     // walking starts in the middle of the living room
     if (walk) sub('walk', 'הליכה בבית (Esc ליציאה)', () => walk.enter({ x: 1090, z: 575, yaw: -Math.PI / 2 }));
-    if (orbit) {
-      // the two small rooms under the stairs
-      sub('guest', 'שירותי אורחים', () => orbit.ghostPeek({ // from the north-west: the north wall and the ceiling bulge are see-through
-        pos: [1593, 311, 463], target: [1891, 120, 729],
-        swap: ['שירותים - קירות (גוף)', 'שירותים - קיר צפוני מזרחי (גוף)', 'שירותים - קירות מעל הדלת', 'שירותים - תקרת הבליטה'],
-        solid: [[1787, 1807, 0, 216.5, 649.3, 810], [1807, 1990, 0, 216.5, 749, 769]], // the wall shared with the other room stays solid
-        see: [[1807, 1850, 0, 216.5, 649.3, 669], [1920, 1990, 0, 216.5, 649.3, 669], [1850, 1920, 207, 216.5, 649.3, 669], [1787, 1990, 216.5, 251.25, 649.3, 700]],
-        fade: [],
-      }));
-      sub('parents', 'שירותי הורים', () => orbit.ghostPeek({ // from the south: only the south wall is see-through
-        pos: [1855, 235, 1190], target: [1897, 115, 850],
-        swap: ['שירותי הורים - קיר דרומי (מערב)', 'שירותי הורים - קיר דרומי (מזרח)', 'שירותי הורים - משקוף',
-          '04295d45-d4aa-4bda-8530-3fd535a81969'], // the long wall west of the door, of which only the last part is this room's
-        solid: [[1520, 1807, 0, 250, 920, 940], [1807, 1880, -2, 0.4, 920, 940]], // the second: floor where the wall stood
-        see: [[1807, 1880, 0, 250, 920, 940], [1880, 1900, 0, 250, 920, 940], [1970, 1990, 0, 250, 920, 940], [1900, 1970, 207, 250, 920, 940]],
-        fade: [],
-      }));
-    }
     app.on('plan-view', (is2d) => { state.plan = is2d; if (is2d) state.spot = null; sync(); });
     app.on('walk', (on) => { if (on) state.spot = 'walk'; else if (state.spot === 'walk') state.spot = null; sync(); });
-    app.on('uncut', () => { if (state.spot !== 'walk') { state.spot = null; sync(); } });
     state.plan = !!plan()?.isOpen;
 
     // a click on an object shows its size (and its editable fields) only when this is ticked
@@ -112,7 +94,7 @@ export class ControlPanel extends Plugin {
     const setVis = (types, v) => { for (const it of app.items.values()) if (types(it.constructor.type)) it.object.visible = v; };
     lf.add(layers, 'רהיטים').onChange((v) => setVis((t) => t !== 'wall' && t !== 'room' && t !== 'person', v));
     lf.add(layers, 'אנשים').onChange((v) => setVis((t) => t === 'person', v));
-    lf.add(layers, 'קירות').onChange((v) => setVis((t) => t === 'wall', v));
+    lf.add(layers, 'קירות').onChange((v) => this.seeThroughWalls(!v)); // unticked: not gone, only see-through
     lf.add(layers, 'חדרים').onChange((v) => setVis((t) => t === 'room', v));
     lf.add(layers, 'צללים').onChange((v) => { app.sun.castShadow = v; });
     lf.add(layers, 'קווי מגרש').onChange((v) => { app.lotLine.visible = v; });
@@ -171,6 +153,47 @@ export class ControlPanel extends Plugin {
     app.on('change', ({ item } = {}) => { if (item && item === app.selected) this.showSelected(item, true); });
   }
 
+  // the walls (and the parts that build them: pillars, door frames, the bulge of the ceiling) as glass with their
+  // outlines, so the sizes of the rooms stay readable and what is inside them is seen
+  seeThroughWalls(on) {
+    this.glaze(on ? [...this.app.items.values()].filter(isWallPart) : []);
+  }
+
+  toggleGlass(it) {
+    if (!isWallPart(it)) return;
+    const set = new Set(this.glass?.keys());
+    // the parts of one wall (marked with the same `glass` name) turn together
+    const parts = it.data.glass ? [...this.app.items.values()].filter((o) => o.data.glass === it.data.glass) : [it];
+    const was = set.has(it);
+    for (const p of parts) if (was) set.delete(p); else set.add(p);
+    this.glaze([...set]);
+  }
+
+  // make exactly these items glass; the others get their own materials back
+  glaze(list) {
+    const app = this.app, glass = (this.glass ||= new Map()), wanted = new Set(list);
+    const gone = [...glass.keys()].filter((it) => !wanted.has(it)), added = list.filter((it) => !glass.has(it));
+    if (!gone.length && !added.length) return;
+    app.dropMerge(); // the originals are on show again before they are changed
+    for (const it of gone) { glass.get(it).forEach((undo) => undo()); glass.delete(it); }
+    this.glassLine ||= new THREE.LineBasicMaterial({ color: 0x55554f });
+    for (const it of added) {
+      const undo = [], meshes = [];
+      it.object.traverse((o) => o.isMesh && meshes.push(o));
+      for (const o of meshes) {
+        const was = o.material, shadow = o.castShadow;
+        const thin = [].concat(was).map((m) => Object.assign(m.clone(), { transparent: true, opacity: 0.08, depthWrite: false }));
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 30), this.glassLine);
+        o.material = Array.isArray(was) ? thin : thin[0];
+        o.castShadow = false;
+        o.add(edges);
+        undo.push(() => { o.material = was; o.castShadow = shadow; o.remove(edges); edges.geometry.dispose(); thin.forEach((m) => m.dispose()); });
+      }
+      glass.set(it, undo);
+    }
+    app.invalidateMerge();
+  }
+
   folder(name) {
     if (!this.folders.has(name)) this.folders.set(name, this.gui.addFolder(name));
     return this.folders.get(name);
@@ -209,4 +232,8 @@ export class ControlPanel extends Plugin {
     }
     f.open();
   }
+}
+
+function isWallPart(it) {
+  return !it.data.planOnly && (it.constructor.type === 'wall' || /קיר|תקרת|משקוף|^עמוד/.test(it.data.name || ''));
 }

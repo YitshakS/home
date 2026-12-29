@@ -27,6 +27,8 @@ export class Selection3D extends Plugin {
       if (this.measuring) return hit && this.addMeasurePoint(hit.point);
       let o = hit?.object;
       while (o && !o.userData.item) o = o.parent;
+      // a right click on a wall turns it to glass, and another one brings it back
+      if (e.button === 2) return o && app.panel?.toggleGlass(o.userData.item);
       app.select(o ? o.userData.item : null);
     });
     app.on('select', (it) => {
