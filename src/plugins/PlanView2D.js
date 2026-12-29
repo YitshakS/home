@@ -6,7 +6,7 @@ import { assetURL } from '../core/assets.js';
 // Floor plan drawn from the same data: rooms with areas, walls, doors/windows, furniture outlines,
 // dimension lines. Edit by dragging (furniture, walls, room corners), measure between any two points,
 // and print to PDF.
-// walls are coloured by their thickness (cm), with a legend in the corner
+// walls are dark; the 'wall thickness' checkbox colours them by thickness (cm), with a legend in the corner
 const WALL_COLORS = { 5: '#f2b705', 6: '#868e96', 8: '#15aabf', 10: '#1c7ed6', 12: '#e64980', 14: '#8d5524', 15: '#f76707', 20: '#2f9e44', 30: '#e03131', 40: '#7048e8' };
 // wall pieces that are items: an east or west wall is as thick as its width, any other as its depth (a long 'thickness' means the piece lies the other way)
 const itemWall = (d) => {
@@ -26,6 +26,7 @@ export class PlanView2D extends Plugin {
     wrap.hidden = true;
     wrap.innerHTML = `<div class="plan-bar">
       <button data-mode="edit" class="on">בחירה והזזה</button><button data-mode="measure">מדידה</button>
+      <label><input type="checkbox" data-thick> עובי קירות</label>
       <button data-act="fit">התאם למסך</button><button data-act="print">הדפסה / PDF</button><button data-act="close">חזרה לתלת-ממד</button>
       <span class="plan-hint"></span></div><canvas></canvas>`;
     document.body.appendChild(wrap);
@@ -42,6 +43,7 @@ export class PlanView2D extends Plugin {
       if (b.dataset.act === 'print') this.print();
       if (b.dataset.act === 'close') this.close();
     });
+    wrap.querySelector('[data-thick]').addEventListener('change', (e) => { this.showThickness = e.target.checked; this.draw(); });
     this.bindPointer();
     addEventListener('resize', () => this.isOpen && this.draw());
     addEventListener('keydown', (e) => this.onKey(e));
@@ -110,7 +112,7 @@ export class PlanView2D extends Plugin {
     };
 
     const used = new Set(); // wall thicknesses drawn, for the legend
-    const wallColor = (th) => { const n = Math.round(th); used.add(n); return WALL_COLORS[n] || '#000000'; };
+    const wallColor = (th) => { if (!this.showThickness) return '#3c3f42'; const n = Math.round(th); used.add(n); return WALL_COLORS[n] || '#000000'; };
     const itemColor = (d, pts) => { const th = itemWall(d); if (!th) return false; const col = wallColor(th); poly(pts, col, col, 1); return true; };
 
     for (const lot of app.lots) poly(lot.points, '#eef6e8', '#5c8f45', 1.5);
@@ -194,7 +196,7 @@ export class PlanView2D extends Plugin {
       } else if (k.line && !k.over) {
         const [a0, b0] = this.toScreen(k.line[0]), [a1, b1] = this.toScreen(k.line[1]);
         const isWall = !k.dash && (k.thick >= 10 || (k.thick >= 5 && k.color === '#3c3f42'));
-        ctx.save(); ctx.strokeStyle = isWall ? wallColor(k.thick) : col; ctx.lineWidth = k.thick ? k.thick * S : 4; ctx.lineCap = k.thick ? 'butt' : 'round'; if (k.dash) ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.moveTo(a0, b0); ctx.lineTo(a1, b1); ctx.stroke(); ctx.restore();
+        ctx.save(); ctx.strokeStyle = isWall && this.showThickness ? wallColor(k.thick) : col; ctx.lineWidth = k.thick ? k.thick * S : 4; ctx.lineCap = k.thick ? 'butt' : 'round'; if (k.dash) ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.moveTo(a0, b0); ctx.lineTo(a1, b1); ctx.stroke(); ctx.restore();
         if (k.label) text(k.label, [(a0 + a1) / 2 + (k.dx || 0), (b0 + b1) / 2 + (k.dy ?? 12)], fs, col, true);
       }
     }
@@ -284,6 +286,7 @@ export class PlanView2D extends Plugin {
     }
 
     const list = [...used].sort((a, b) => a - b);
+    if (!list.length) return;
     ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(8, 8, 118, 30 + list.length * 20);
     ctx.strokeStyle = '#9a9a9a'; ctx.lineWidth = 1; ctx.strokeRect(8, 8, 118, 30 + list.length * 20);
     text('עובי קיר (ס"מ)', [67, 22], 12, '#222', true);
