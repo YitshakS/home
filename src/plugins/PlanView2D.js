@@ -8,6 +8,7 @@ import { assetURL } from '../core/assets.js';
 // and print to PDF.
 // walls are dark; the 'wall thickness' checkbox colours them by thickness (cm), with a legend in the corner
 const WALL_COLORS = { 5: '#f2b705', 6: '#868e96', 8: '#15aabf', 10: '#1c7ed6', 12: '#e64980', 14: '#8d5524', 15: '#f76707', 20: '#2f9e44', 30: '#e03131', 40: '#7048e8' };
+const WALL_NAMES = { 15: 'כיסוי מיכל', 20: 'קיר רגיל', 30: 'ממ"ד', 40: 'עמוד' };
 // wall pieces that are items: an east or west wall is as thick as its width, any other as its depth (a long 'thickness' means the piece lies the other way)
 const itemWall = (d) => {
   if (d.wall) return d.wall; // a wall drawn as one outline says its thickness
@@ -287,12 +288,13 @@ export class PlanView2D extends Plugin {
 
     const list = [...used].sort((a, b) => a - b);
     if (!list.length) return;
-    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(8, 8, 118, 30 + list.length * 20);
-    ctx.strokeStyle = '#9a9a9a'; ctx.lineWidth = 1; ctx.strokeRect(8, 8, 118, 30 + list.length * 20);
-    text('עובי קיר (ס"מ)', [67, 22], 12, '#222', true);
+    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(8, 8, 160, 30 + list.length * 20);
+    ctx.strokeStyle = '#9a9a9a'; ctx.lineWidth = 1; ctx.strokeRect(8, 8, 160, 30 + list.length * 20);
+    text('עובי קיר (ס"מ)', [88, 22], 12, '#222', true);
     list.forEach((th, i) => {
-      ctx.fillStyle = WALL_COLORS[th] || '#000000'; ctx.fillRect(86, 37 + i * 20, 30, 12);
-      text(String(th), [70, 43 + i * 20], 12, '#222', false, 'ltr');
+      ctx.fillStyle = WALL_COLORS[th] || '#000000'; ctx.fillRect(128, 37 + i * 20, 30, 12);
+      text(String(th), [112, 43 + i * 20], 12, '#222', false, 'ltr');
+      if (WALL_NAMES[th]) text(WALL_NAMES[th], [96, 43 + i * 20], 12, '#222', false, 'rtl', 'right');
     });
   }
 
