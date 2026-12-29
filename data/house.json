@@ -141,19 +141,6 @@
    "height": 250
   },
   {
-   "id": "945f82cf-f26e-4669-8f6e-4958c994aea9",
-   "start": [
-    1680,
-    925
-   ],
-   "end": [
-    1880,
-    925
-   ],
-   "thickness": 10,
-   "height": 250
-  },
-  {
    "id": "498cc585-5f31-4ddc-9bcc-0b8110af27de",
    "start": [
     705,
@@ -536,19 +523,6 @@
    "height": 250
   },
   {
-   "id": "c1624dcc-4efc-4dfc-bf30-fc1ed70a60eb",
-   "start": [
-    1990,
-    925
-   ],
-   "end": [
-    2000,
-    925
-   ],
-   "thickness": 10,
-   "height": 250
-  },
-  {
    "id": "7ea0eadd-f2b5-4f03-99b4-ab6deedf98dd",
    "start": [
     -5410,
@@ -723,19 +697,6 @@
    ],
    "end": [
     -4030,
-    873
-   ],
-   "thickness": 20,
-   "height": 250
-  },
-  {
-   "id": "83f8fd0f-6d6f-4446-8abe-59206ba0f425",
-   "start": [
-    -3920,
-    873
-   ],
-   "end": [
-    -3910,
     873
    ],
    "thickness": 20,
@@ -984,20 +945,6 @@
     -2062
    ],
    "thickness": 40,
-   "height": 250,
-   "planOnly": true
-  },
-  {
-   "id": "c289772c-e353-442c-a514-27fdcd53cce5",
-   "start": [
-    1152,
-    -2332
-   ],
-   "end": [
-    1152,
-    -2532
-   ],
-   "thickness": 10,
    "height": 250,
    "planOnly": true
   },
@@ -1255,34 +1202,6 @@
    "height": 250,
    "joinStart": null,
    "joinEnd": null,
-   "planOnly": true
-  },
-  {
-   "id": "eba8586f-c0ac-4b67-8e00-757039ebbd07",
-   "start": [
-    1147,
-    -2642
-   ],
-   "end": [
-    1147,
-    -2662
-   ],
-   "thickness": 20,
-   "height": 250,
-   "planOnly": true
-  },
-  {
-   "id": "099d31ba-5656-4516-90a7-702448f1008b",
-   "start": [
-    1152,
-    -2642
-   ],
-   "end": [
-    1152,
-    -2652
-   ],
-   "thickness": 10,
-   "height": 250,
    "planOnly": true
   },
   {
@@ -15807,21 +15726,6 @@
   {
    "line": [
     [
-     -2555,
-     1751
-    ],
-    [
-     -2065,
-     1751
-    ]
-   ],
-   "color": "#3c3f42",
-   "thick": 20,
-   "tag": "mid"
-  },
-  {
-   "line": [
-    [
      -2085,
      1568
     ],
@@ -15842,21 +15746,6 @@
     ],
     [
      -2075,
-     2048
-    ]
-   ],
-   "color": "#3c3f42",
-   "thick": 20,
-   "tag": "mid"
-  },
-  {
-   "line": [
-    [
-     -1705,
-     1558
-    ],
-    [
-     -1705,
      2048
     ]
    ],
