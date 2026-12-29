@@ -269,6 +269,12 @@ export class PlanView2D extends Plugin {
     const app = this.app, S = this.scale;
     const all = [...app.furniture.map((i) => i.data), ...(app.pendingPlan || []).filter((d) => !app.items.has(d.id))];
     for (const s of all) {
+      // countertops are outlines (points), not a box around s.x, s.y
+      if (s.points && !s.lazy && !skip.includes(s.group) && !skip.includes(s.name)) {
+        const pts = s.points.map(([px, py]) => [px + (s.x || 0), py + (s.y || 0)]);
+        if (pts.every(([px, py]) => px >= x0 && px <= x1 && py >= y0 && py <= y1)) poly(pts.map(([px, py]) => [tx + (py - y0), ty - (px - x0)]), 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
+        continue;
+      }
       const inside = s.x >= x0 && s.x <= x1 && s.y >= y0 && s.y <= y1;
       if (!inside || s.lazy || s.opening || noPlan(s) || skip.includes(s.group) || skip.includes(s.name)) continue;
       const d = { ...s, x: tx + (s.y - y0), y: ty - (s.x - x0), angle: (s.angle || 0) - Math.PI / 2 };
