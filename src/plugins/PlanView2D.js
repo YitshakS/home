@@ -162,6 +162,10 @@ export class PlanView2D extends Plugin {
     ctx.translate((a0 + a1) / 2, (b0 + b1) / 2); ctx.rotate((k.image.rotate || 0) * Math.PI / 180);
     ctx.drawImage(im, (a0 - a1) / 2, (b0 - b1) / 2, a1 - a0, b1 - b0); ctx.restore();
         }
+      } else if (k.step) {
+        // a stair tread, drawn like the built stairs: the base and the plate on it, one over the other
+        const [x0, y0, x1, y1] = k.rect, pts = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+        for (let i = 0; i < 2; i++) poly(pts, 'rgba(120,120,120,0.08)', '#9a9a9a', 0.7);
       } else if (k.rect) {
         const [a0, b0] = this.toScreen([k.rect[0], k.rect[1]]), [a1, b1] = this.toScreen([k.rect[2], k.rect[3]]);
         ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = col; ctx.fillRect(a0, b0, a1 - a0, b1 - b0); ctx.globalAlpha = 1;
