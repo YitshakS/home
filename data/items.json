@@ -6652,7 +6652,8 @@
   "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
-  "wall": 20
+  "wall": 20,
+  "glass": "קיר מערבי מדורג"
  },
  {
   "id": "4cb5641d-a656-450e-bec1-07dd3bcceb5e",
@@ -6669,7 +6670,8 @@
   "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
-  "wall": 20
+  "wall": 20,
+  "glass": "קיר מערבי מדורג"
  },
  {
   "id": "831fb2d2-a210-45ad-b70b-2f45fc3c065b",
@@ -6686,7 +6688,8 @@
   "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
-  "wall": 20
+  "wall": 20,
+  "glass": "קיר מערבי מדורג"
  },
  {
   "id": "c50d38b3-b793-4102-b038-cfaaa353c41a",
@@ -6703,7 +6706,8 @@
   "color": "#f1eee8",
   "group": "שירותי אורחים",
   "lazy": "stairs",
-  "wall": 20
+  "wall": 20,
+  "glass": "קיר מערבי מדורג"
  },
  {
   "id": "300d4dec-ed36-43b2-869e-2977b05de29e",
@@ -9000,7 +9004,7 @@
  },
  {
   "type": "countertop",
-  "name": "שירותים - קירות (גוף)",
+  "name": "שירותים - קיר מערבי",
   "group": "שירותי אורחים",
   "id": "5f9dc451-16c0-4125-9d89-b696401002ef",
   "elevation": 0,
@@ -9016,22 +9020,6 @@
    ],
    [
     1807,
-    749
-   ],
-   [
-    1990,
-    749
-   ],
-   [
-    1990,
-    769
-   ],
-   [
-    1807,
-    769
-   ],
-   [
-    1807,
     810
    ],
    [
@@ -9043,7 +9031,40 @@
   "edgeColor": "#f1eee8",
   "x": 0,
   "y": 0,
-  "wall": 20
+  "wall": 20,
+  "glass": "קיר מערבי שירותי אורחים"
+ },
+ {
+  "type": "countertop",
+  "name": "שירותים - קיר דרומי",
+  "group": "שירותי אורחים",
+  "id": "8b0085cf-4592-4821-b0d9-bc1a2f09f467",
+  "elevation": 0,
+  "thickness": 207,
+  "points": [
+   [
+    1807,
+    749
+   ],
+   [
+    1990,
+    749
+   ],
+   [
+    1990,
+    769
+   ],
+   [
+    1807,
+    769
+   ]
+  ],
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
+  "x": 0,
+  "y": 0,
+  "wall": 20,
+  "glass": "קיר דרומי שירותי אורחים"
  },
  {
   "type": "countertop",
@@ -9142,7 +9163,7 @@
  },
  {
   "type": "countertop",
-  "name": "שירותים - קירות מעל הדלת",
+  "name": "שירותים - קיר מערבי מעל הדלת",
   "group": "שירותי אורחים",
   "id": "d9ef1b1d-c728-443b-8385-82bf4485a69c",
   "elevation": 207,
@@ -9158,22 +9179,6 @@
    ],
    [
     1807,
-    749
-   ],
-   [
-    1990,
-    749
-   ],
-   [
-    1990,
-    769
-   ],
-   [
-    1807,
-    769
-   ],
-   [
-    1807,
     810
    ],
    [
@@ -9185,7 +9190,40 @@
   "edgeColor": "#f1eee8",
   "x": 0,
   "y": 0,
-  "planHide": true
+  "planHide": true,
+  "glass": "קיר מערבי שירותי אורחים"
+ },
+ {
+  "type": "countertop",
+  "name": "שירותים - קיר דרומי מעל הדלת",
+  "group": "שירותי אורחים",
+  "id": "963fa8a1-0d27-4769-8b5e-3038e03367fb",
+  "elevation": 207,
+  "thickness": 9.5,
+  "points": [
+   [
+    1807,
+    749
+   ],
+   [
+    1990,
+    749
+   ],
+   [
+    1990,
+    769
+   ],
+   [
+    1807,
+    769
+   ]
+  ],
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
+  "x": 0,
+  "y": 0,
+  "planHide": true,
+  "glass": "קיר דרומי שירותי אורחים"
  },
  {
   "type": "countertop",
@@ -9193,7 +9231,7 @@
   "group": "שירותי אורחים",
   "id": "b0498540-977c-415a-bd45-1f1200525f56",
   "elevation": 216.5,
-  "thickness": 34.75,
+  "thickness": 51.5,
   "points": [
    [
     1787,
@@ -9224,7 +9262,7 @@
   "group": "שירותי אורחים",
   "id": "dafb4043-af3c-49d9-b2d5-1431f105f770",
   "elevation": 216.5,
-  "thickness": 34.75,
+  "thickness": 51.5,
   "points": [
    [
     1787,
@@ -9255,7 +9293,7 @@
   "group": "שירותי אורחים",
   "id": "d3621ee1-0fca-4f6f-978b-f935a1a2ded5",
   "elevation": 216.5,
-  "thickness": 34.75,
+  "thickness": 51.5,
   "points": [
    [
     1807,
@@ -9286,54 +9324,23 @@
   "group": "שירותי אורחים",
   "id": "3be46f56-ae43-4e49-ae06-1cef8e350385",
   "elevation": 216.5,
-  "thickness": 18,
-  "points": [
-   [
-    1825,
-    749
-   ],
-   [
-    1852.5,
-    749
-   ],
-   [
-    1852.5,
-    769
-   ],
-   [
-    1825,
-    769
-   ]
-  ],
-  "color": "#f1eee8",
-  "edgeColor": "#f1eee8",
-  "x": 0,
-  "y": 0,
-  "planHide": true
- },
- {
-  "type": "countertop",
-  "name": "שירותים - תקרת הבליטה",
-  "group": "שירותי אורחים",
-  "id": "59becc50-42ed-402c-8edb-e8254ddd11a9",
-  "elevation": 216.5,
   "thickness": 34.75,
   "points": [
    [
-    1787,
-    646.3
+    1825,
+    749
    ],
    [
-    1990,
-    646.3
+    1852.5,
+    749
    ],
    [
-    1990,
-    700
+    1852.5,
+    769
    ],
    [
-    1787,
-    700
+    1825,
+    769
    ]
   ],
   "color": "#f1eee8",
@@ -9352,7 +9359,7 @@
   "elevation": 216.5,
   "width": 27.5,
   "depth": 20,
-  "height": 1.25,
+  "height": 18,
   "angle": 0,
   "color": "#f1eee8",
   "group": "שירותי אורחים"
@@ -9973,19 +9980,43 @@
   "group": "מדרגות"
  },
  {
-  "id": "34a62a75-fcab-4560-84c0-d03b82e5d4e8",
-  "type": "model",
+  "type": "countertop",
   "name": "בסיס פודסט",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1935,
-  "y": 810,
+  "group": "מדרגות",
+  "id": "34a62a75-fcab-4560-84c0-d03b82e5d4e8",
   "elevation": 216.5,
-  "width": 110,
-  "depth": 220,
-  "height": 15,
-  "angle": 0,
+  "thickness": 15,
+  "points": [
+   [
+    1787,
+    646.3
+   ],
+   [
+    1990,
+    646.3
+   ],
+   [
+    1990,
+    920
+   ],
+   [
+    1880,
+    920
+   ],
+   [
+    1880,
+    700
+   ],
+   [
+    1787,
+    700
+   ]
+  ],
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0,
+  "wallPart": true
  },
  {
   "id": "c60a4625-218d-4dd3-b460-df9556c058da",
@@ -10003,19 +10034,44 @@
   "group": "מדרגות"
  },
  {
-  "id": "b641ff8f-9673-450e-8951-da43646aa9ab",
-  "type": "model",
+  "type": "countertop",
   "name": "בסיס מדרגה 15",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1866.231,
-  "y": 755,
+  "group": "מדרגות",
+  "id": "b641ff8f-9673-450e-8951-da43646aa9ab",
   "elevation": 217.75,
-  "width": 27.538,
-  "depth": 109.4,
-  "height": 30.5,
-  "angle": 0,
+  "thickness": 30.5,
+  "points": [
+   [
+    1852.5,
+    700.3
+   ],
+   [
+    1880,
+    700.3
+   ],
+   [
+    1880,
+    809.7
+   ],
+   [
+    1852.5,
+    809.7
+   ]
+  ],
+  "underside": [
+   [
+    1852.5,
+    234.5
+   ],
+   [
+    1880,
+    217.75
+   ]
+  ],
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0
  },
  {
   "id": "928ade0b-6bd1-4975-bc82-4be37446e437",
@@ -10048,19 +10104,44 @@
   "group": "מדרגות"
  },
  {
-  "id": "56ff6f15-e9e9-4676-b240-bd6ae48f0823",
-  "type": "model",
+  "type": "countertop",
   "name": "בסיס מדרגה 16",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1838.692,
-  "y": 755,
+  "group": "מדרגות",
+  "id": "56ff6f15-e9e9-4676-b240-bd6ae48f0823",
   "elevation": 234.5,
-  "width": 27.538,
-  "depth": 109.4,
-  "height": 30.5,
-  "angle": 0,
+  "thickness": 30.5,
+  "points": [
+   [
+    1825,
+    700.3
+   ],
+   [
+    1852.5,
+    700.3
+   ],
+   [
+    1852.5,
+    809.7
+   ],
+   [
+    1825,
+    809.7
+   ]
+  ],
+  "underside": [
+   [
+    1825,
+    251.25
+   ],
+   [
+    1852.5,
+    234.5
+   ]
+  ],
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0
  },
  {
   "id": "138dadab-20dc-4c79-b115-50fd65e26917",
@@ -10093,19 +10174,44 @@
   "group": "מדרגות"
  },
  {
-  "id": "6d4bcf46-89ad-4774-813c-09944a49cce7",
-  "type": "model",
+  "type": "countertop",
   "name": "בסיס מדרגה 17",
-  "model": "models/obj/kitchen/island-back-panel/_____________-____.obj",
-  "x": 1811.154,
-  "y": 755,
+  "group": "מדרגות",
+  "id": "6d4bcf46-89ad-4774-813c-09944a49cce7",
   "elevation": 251.25,
-  "width": 27.538,
-  "depth": 109.4,
-  "height": 30.5,
-  "angle": 0,
+  "thickness": 30.5,
+  "points": [
+   [
+    1797,
+    700.3
+   ],
+   [
+    1825,
+    700.3
+   ],
+   [
+    1825,
+    809.7
+   ],
+   [
+    1797,
+    809.7
+   ]
+  ],
+  "underside": [
+   [
+    1797,
+    268
+   ],
+   [
+    1825,
+    251.25
+   ]
+  ],
   "color": "#ece9e2",
-  "group": "מדרגות"
+  "edgeColor": "#ece9e2",
+  "x": 0,
+  "y": 0
  },
  {
   "id": "9720226f-e603-42a5-be10-5c1081dce29a",
@@ -20328,5 +20434,71 @@
   "group": "חדר ב' - חלון מזרח",
   "planOnly": true,
   "mirrored": true
+ },
+ {
+  "type": "countertop",
+  "name": "שירותים - דופן מתחת לגרם השני",
+  "group": "שירותי אורחים",
+  "id": "eba6e3ff-4b92-4959-ae14-eb29617b95b2",
+  "elevation": 231.5,
+  "thickness": 36,
+  "points": [
+   [
+    1797,
+    700.5
+   ],
+   [
+    1852.5,
+    700.5
+   ],
+   [
+    1852.5,
+    705
+   ],
+   [
+    1797,
+    705
+   ]
+  ],
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
+  "x": 0,
+  "y": 0,
+  "planHide": true,
+  "glass": "דופן מתחת לגרם השני",
+  "wallPart": true
+ },
+ {
+  "type": "countertop",
+  "name": "שירותים - דופן מתחת לגרם השני",
+  "group": "שירותי אורחים",
+  "id": "1cb5aaeb-b7d6-4e6e-9b99-8a9b342b6b5b",
+  "elevation": 231.5,
+  "thickness": 3,
+  "points": [
+   [
+    1852.5,
+    700.5
+   ],
+   [
+    1857.5,
+    700.5
+   ],
+   [
+    1857.5,
+    705
+   ],
+   [
+    1852.5,
+    705
+   ]
+  ],
+  "color": "#f1eee8",
+  "edgeColor": "#f1eee8",
+  "x": 0,
+  "y": 0,
+  "planHide": true,
+  "glass": "דופן מתחת לגרם השני",
+  "wallPart": true
  }
 ]

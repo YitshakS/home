@@ -235,5 +235,5 @@ export class ControlPanel extends Plugin {
 }
 
 function isWallPart(it) {
-  return !it.data.planOnly && (it.constructor.type === 'wall' || /קיר|תקרת|משקוף|^עמוד/.test(it.data.name || ''));
+  return !it.data.planOnly && (it.constructor.type === 'wall' || it.data.wallPart || /קיר|תקרת|משקוף|^עמוד/.test(it.data.name || ''));
 }
